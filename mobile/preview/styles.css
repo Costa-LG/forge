@@ -160,12 +160,34 @@ p {
   height: 2.1rem;
   width: 2.1rem;
 }
-.p-datepicker table td > span.p-highlight {
-  color: white;
-  background: #ad3a16;
+.history .p-datepicker table td.p-datepicker-today > span {
+  background: transparent;
+  color: inherit;
 }
-.p-datepicker table td.p-datepicker-today > span {
-  outline: 1px solid #ad3a16;
+.history td .current,
+.history td .trained {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #ad3a16;
+}
+.history td .current {
+  background: #ad3a16;
+  color: white;
+  font-weight: 700;
+}
+.training {
+  width: min(22rem, 94vw);
+}
+.training p {
+  margin: 0 0 1rem;
+}
+.training .p-button {
+  padding: 0;
+  color: #ad3a16;
+  text-decoration: underline;
 }
 .p-divider.p-divider-horizontal {
   margin: 0;

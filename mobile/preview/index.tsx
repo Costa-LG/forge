@@ -6,6 +6,7 @@ import { Avatar } from 'primereact/avatar';
 import { Button } from 'primereact/button';
 import { Calendar } from 'primereact/calendar';
 import { Card } from 'primereact/card';
+import { Dialog } from 'primereact/dialog';
 import { Divider } from 'primereact/divider';
 import { InputSwitch } from 'primereact/inputswitch';
 import { Menu } from 'primereact/menu';
@@ -20,7 +21,14 @@ import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 import './styles.css';
 import { Sketch } from '../Sketch';
-import { usePractice, sections, path, instructions, format } from '../practice';
+import {
+  usePractice,
+  sections,
+  path,
+  instructions,
+  format,
+  trainingSummary,
+} from '../practice';
 
 const months =
   'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(
@@ -52,8 +60,32 @@ locale('pt-BR');
 function asDate(iso: string) {
   return new Date(iso + 'T12:00:00');
 }
-function History({ day }: { day: Day }) {
+function isoDate(year: number, month: number, day: number) {
+  return [
+    year,
+    String(month + 1).padStart(2, '0'),
+    String(day).padStart(2, '0'),
+  ].join('-');
+}
+function History({ day, onOpen }: { day: Day; onOpen: () => void }) {
+  const [selected, setSelected] = useState<string>();
   const [view, setView] = useState(asDate(day.date));
+  function renderDate(d: { year: number; month: number; day: number }) {
+    const date = isoDate(d.year, d.month, d.day);
+    return (
+      <span
+        className={
+          date === day.date
+            ? 'current'
+            : day.history.includes(date)
+            ? 'trained'
+            : undefined
+        }
+      >
+        {d.day}
+      </span>
+    );
+  }
   const dates = day.history.map(asDate);
   const count = dates.filter(
     d =>
@@ -65,12 +97,36 @@ function History({ day }: { day: Day }) {
       <h3>Seu ritmo</h3>
       <Calendar
         inline
-        selectionMode="multiple"
-        value={dates}
+        onChange={({ value }) => {
+          if (value)
+            setSelected(
+              isoDate(value.getFullYear(), value.getMonth(), value.getDate()),
+            );
+        }}
+        dateTemplate={renderDate}
         viewDate={view}
         onViewDateChange={e => setView(e.value)}
         showOtherMonths={false}
       />
+      <Dialog
+        visible={!!selected}
+        header={selected && format(selected)}
+        onHide={() => setSelected(undefined)}
+        dismissableMask
+        className="training"
+      >
+        {selected && <p>{trainingSummary(day, selected)}</p>}
+        <Button
+          text
+          label={path[2]}
+          icon="pi pi-arrow-right"
+          iconPos="right"
+          onClick={() => {
+            setSelected(undefined);
+            onOpen();
+          }}
+        />
+      </Dialog>
       <Divider />
       <Tag
         icon="pi pi-check-circle"
@@ -197,10 +253,12 @@ function Forge() {
                 />
               )}
             </Card>
-            <History day={day} />
+            <History day={day} onOpen={() => go('Hoje')} />
           </div>
         )}
-        {day && section === 'Calendário' && <History day={day} />}
+        {day && section === 'Calendário' && (
+          <History day={day} onOpen={() => go('Hoje')} />
+        )}
         {section === 'Fluxograma' && (
           <Card className="flow">
             <h3>Trilha atual</h3>

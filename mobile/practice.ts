@@ -52,3 +52,12 @@ export function usePractice() {
   }, []);
   return { day, busy, error, load };
 }
+
+export function trainingSummary(day: Day, date: string) {
+  if (day.history.includes(date)) {
+    return `Treino concluído · +${day.reward} XP`;
+  }
+  return date < day.date
+    ? 'Sem treino registrado · 0 XP'
+    : `Treino previsto · +${day.reward} XP possíveis`;
+}

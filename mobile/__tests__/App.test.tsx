@@ -71,3 +71,27 @@ it('navega pelo histórico e abre o treino pelo fluxograma', async () => {
   fireEvent.press(screen.getByText('Abrir missão'));
   expect(screen.getByText('Concluir missão')).toBeVisible();
 });
+
+it('mostra o resultado de cada dia e abre o exercício sem registrar treino', async () => {
+  request.mockResolvedValueOnce(
+    reply({ ...today, history: ['2026-12-11'], xp: 100 }),
+  );
+  render(<App />);
+  await screen.findByText('Concluir missão');
+  const menu = screen.queryByLabelText('Abrir menu');
+  if (menu) fireEvent.press(menu);
+  fireEvent.press(screen.getByText('Calendário'));
+  fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
+  expect(screen.getByText('Treino concluído · +100 XP')).toBeVisible();
+  fireEvent.press(screen.getByText('Fechar'));
+  fireEvent.press(screen.getByLabelText('24/12/2026'));
+  expect(screen.getByText('Sem treino registrado · 0 XP')).toBeVisible();
+  fireEvent.press(screen.getByText('Fechar'));
+  fireEvent.press(screen.getByLabelText('26/12/2026'));
+  expect(screen.getByText('Treino previsto · +100 XP possíveis')).toBeVisible();
+  fireEvent.press(
+    screen.getByRole('link', { name: 'Cilindros em perspectiva' }),
+  );
+  expect(screen.getByText('Concluir missão')).toBeVisible();
+  expect(request).toHaveBeenCalledTimes(1);
+});

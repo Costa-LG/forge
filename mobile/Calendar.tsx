@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-export function Calendar({
-  today,
-  history,
-}: {
-  today: string;
-  history: string[];
-}) {
+import { type Day, format, path, trainingSummary } from './practice';
+
+export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
+  const { date: today, history } = day;
+  const [selected, setSelected] = useState<string>();
   const [offset, setOffset] = useState(0);
   const [year, month] = today.split('-').map(Number);
   const first = new Date(year, month - 1 + offset, 1);
@@ -51,24 +49,58 @@ export function Calendar({
           return (
             <View key={i} style={s.cell}>
               {n > 0 && (
-                <Text
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => setSelected(date)}
                   accessibilityLabel={
-                    date.split('-').reverse().join('/') +
+                    format(date) +
+                    (date === today ? ', hoje' : '') +
                     (done ? ', treino concluído' : '')
                   }
-                  style={[s.day, date === today && s.today, done && s.done]}
+                  style={[s.day, done && s.done, date === today && s.today]}
                 >
-                  {n}
-                </Text>
+                  <Text style={[s.number, date === today && s.current]}>
+                    {n}
+                  </Text>
+                </Pressable>
               )}
             </View>
           );
         })}
       </View>
       <Text style={s.note}>
-        ● {completed.size}{' '}
+        ○ {completed.size}{' '}
         {completed.size === 1 ? 'dia de treino' : 'dias de treino'} no mês
       </Text>
+      {selected && (
+        <Modal
+          transparent
+          animationType="fade"
+          onRequestClose={() => setSelected(undefined)}
+        >
+          <View style={s.backdrop}>
+            <View style={s.popup} accessibilityViewIsModal>
+              <Text style={s.title}>{format(selected)}</Text>
+              <Text style={s.number}>{trainingSummary(day, selected)}</Text>
+              <Pressable
+                accessibilityRole="link"
+                onPress={() => {
+                  setSelected(undefined);
+                  onOpen();
+                }}
+              >
+                <Text style={s.exercise}>{path[2]}</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setSelected(undefined)}
+              >
+                <Text style={s.close}>Fechar</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
+      )}
     </View>
   );
 }
@@ -98,15 +130,37 @@ const s = StyleSheet.create({
   },
   cell: { width: '14.2857%', alignItems: 'center', paddingVertical: 4 },
   day: {
-    textAlign: 'center',
     width: 32,
-    lineHeight: 30,
-    color: '#192d33',
-    borderWidth: 1,
-    borderColor: 'transparent',
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: 16,
   },
-  today: { borderColor: '#bb461e', fontWeight: '800' },
-  done: { backgroundColor: '#ad3a16', color: 'white' },
+  number: { color: '#192d33' },
+  done: { borderWidth: 2, borderColor: '#ad3a16' },
+  today: { backgroundColor: '#ad3a16' },
+  current: { fontWeight: '800', color: 'white' },
+  backdrop: {
+    flex: 1,
+    backgroundColor: '#192d3366',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  popup: {
+    backgroundColor: 'white',
+    padding: 20,
+    borderRadius: 16,
+    gap: 12,
+    maxWidth: 340,
+    width: '100%',
+  },
+  exercise: {
+    color: '#ad3a16',
+    textDecorationLine: 'underline',
+    fontWeight: '700',
+    paddingVertical: 8,
+  },
+  close: { textAlign: 'right', paddingVertical: 8, color: '#192d33' },
   note: { fontWeight: '600', color: '#ad3a16' },
 });

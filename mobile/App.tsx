@@ -23,6 +23,11 @@ export default function App() {
   const [section, select] = useState('Hoje');
   const [menu, setMenu] = useState(false);
   const [illustration, setIllustration] = useState(true);
+  const scroll = React.useRef<ScrollView>(null);
+  function openMission() {
+    go('Hoje');
+    scroll.current?.scrollTo({ y: 0 });
+  }
   function go(target: string) {
     select(target);
     setMenu(false);
@@ -72,6 +77,7 @@ export default function App() {
         {(wide || menu) && links}
       </View>
       <ScrollView
+        ref={scroll}
         key={section}
         contentContainerStyle={[s.content, wide && s.roomy]}
       >
@@ -136,13 +142,13 @@ export default function App() {
             </View>
             <View style={[s.card, split && s.aside]}>
               <Text style={s.label}>SEU RITMO</Text>
-              <Calendar today={day.date} history={day.history} />
+              <Calendar day={day} onOpen={openMission} />
             </View>
           </View>
         )}
         {day && section === 'Calendário' && (
           <View style={s.card}>
-            <Calendar today={day.date} history={day.history} />
+            <Calendar day={day} onOpen={openMission} />
           </View>
         )}
         {day && section === 'Perfil' && (
