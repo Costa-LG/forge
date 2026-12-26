@@ -29,10 +29,13 @@ export default function App() {
       <PracticeStatus busy={busy} error={error} onRetry={() => load()} />
       {day && section === 'Hoje' && (
         <Today
+          key={day.date}
           day={day}
           illustration={illustration}
           onCalendar={() => go('Calendário')}
-          onComplete={busy || error ? undefined : () => load(day.date)}
+          onComplete={
+            busy || error ? undefined : minutes => load(day.date, minutes)
+          }
         />
       )}
       {day && section === 'Calendário' && (

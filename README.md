@@ -18,6 +18,9 @@ PrimeIcons e o tema gratuito Lara Light Teal. A lógica do treino e o desenho
 dos cilindros são compartilhados com o app nativo. No navegador, React Native
 Web renderiza a ilustração. Android e iOS usam controles do React Native.
 
+Antes de concluir, informe o tempo de prática em minutos, se desejar.
+Com 60 minutos de cilindros, o Perfil mostra 60 minutos de prática e 20 de
+[crédito por habilidade](docs/progressao.md) para cada uma das três habilidades.
 Conclua a missão e recarregue a página.
 O saldo deve permanecer em 100 XP no primeiro dia. Para encerrar, use Ctrl+C.
 Execute `make dev` novamente após alterar o código.
@@ -47,9 +50,16 @@ execute `bundle install`, `(cd ios && bundle exec pod install)` e `npm run ios`.
 
 Para iniciar só a API, execute `cd backend && go run .`. Consulte
 `GET /api/today` e registre a conclusão com `PUT /api/days/AAAA-MM-DD`
-usando a data retornada. O servidor escuta apenas em loopback e usa o dia
+usando a data retornada. O corpo opcional `{"minutes":60}` aceita de 1 a
+1.440 minutos inteiros. A primeira conclusão é definitiva. O envio sem corpo
+registra apenas o dia para o XP, sem atribuir tempo. As duas rotas retornam
+os totais acumulados `minutes` e `skillSeconds` (segundos por habilidade).
+
+O servidor escuta apenas em loopback e usa o dia
 local do computador. Cada conclusão cria uma pasta em `backend/data/days/`,
-fora do Git. Não há conta, sincronização externa nem avaliação de desenhos.
+fora do Git. O arquivo `session.json` da pasta guarda exercício, duração e
+créditos calculados na conclusão. Pastas antigas sem esse arquivo continuam
+valendo para o histórico e o XP. Não há conta, sincronização externa nem avaliação de desenhos.
 
 ## Componentes do frontend
 

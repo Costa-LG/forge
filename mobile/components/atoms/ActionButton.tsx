@@ -6,18 +6,21 @@ export function ActionButton({
   label,
   onPress,
   dimOnPress,
+  disabled,
 }: {
   label: string;
   onPress: () => void;
   dimOnPress?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
+      disabled={disabled}
       style={({ pressed }) => [
         s.button,
-        dimOnPress && pressed && shared.pressed,
+        (disabled || (dimOnPress && pressed)) && shared.pressed,
       ]}
     >
       <Text style={s.action}>{label}</Text>

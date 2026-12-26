@@ -73,10 +73,11 @@ function Forge() {
       <PracticeStatus busy={busy} error={error} onRetry={() => load()} />
       {day && section === 'Hoje' && (
         <Today
+          key={day.date}
           day={day}
           show={show}
           disabled={busy || error}
-          onComplete={() => load(day.date)}
+          onComplete={minutes => load(day.date, minutes)}
           onCalendar={() => go('Calendário')}
         />
       )}

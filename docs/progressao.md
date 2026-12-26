@@ -35,9 +35,13 @@ A sessão soma 60 minutos de prática e gera 36 minutos e 40 segundos de
 crédito entre as habilidades. A diferença não é redistribuída. Se cilindros
 for o único exercício de coordenação motora, ela recebe os 20 minutos inteiros.
 
-Ainda falta decidir se mudanças nos vínculos do catálogo recalculam créditos
-anteriores. Para preservar o histórico, recomendamos usar os vínculos vigentes
-na data da prática.
+A primeira conclusão do dia fixa os créditos conforme os vínculos daquele
+momento. Alterações do catálogo afetam apenas os próximos treinos. O perfil
+soma os créditos armazenados e arredonda para segundos só na exibição.
+
+O [catálogo atual](../backend/practice.go) tem apenas cilindros, associado
+às três habilidades acima. Hoje, 60 minutos geram 20 minutos para cada uma.
+A conclusão sem duração mantém o XP diário sem acrescentar tempo ou crédito.
 
 ## Curva proposta para teste
 

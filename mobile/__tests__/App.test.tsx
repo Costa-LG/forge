@@ -5,6 +5,8 @@ import App from '../App';
 const today = {
   date: '2026-12-25',
   xp: 0,
+  minutes: 0,
+  skillSeconds: {},
   done: false,
   reward: 100,
   history: [] as string[],
@@ -140,4 +142,35 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
   expect(screen.queryByText(/de treino no mês/)).toBeNull();
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
   expect(screen.getByText('Fechar')).toBeVisible();
+});
+
+it('registra minutos e mostra os créditos confirmados no perfil', async () => {
+  request.mockResolvedValueOnce(reply(today)).mockResolvedValueOnce(
+    reply({
+      ...today,
+      done: true,
+      xp: 100,
+      history: [today.date],
+      minutes: 60,
+      skillSeconds: { 'Coordenação motora': 400 },
+    }),
+  );
+  render(<App />);
+  const input = await screen.findByLabelText('Tempo de prática (minutos)');
+  fireEvent.changeText(input, '0');
+  fireEvent.press(screen.getByText('Concluir missão'));
+  expect(request).toHaveBeenCalledTimes(1);
+  fireEvent.changeText(input, '60');
+  fireEvent.press(screen.getByText('Concluir missão'));
+  await screen.findByText('100 XP');
+  expect(request).toHaveBeenLastCalledWith(
+    expect.stringContaining('/api/days/'),
+    expect.objectContaining({ body: JSON.stringify({ minutes: 60 }) }),
+  );
+  const menu = screen.queryByLabelText('Abrir menu');
+  if (menu) fireEvent.press(menu);
+  fireEvent.press(screen.getByText('Perfil'));
+  expect(screen.getByText(/60 min/)).toBeVisible();
+  expect(screen.getByText(/Coordenação motora/)).toBeVisible();
+  expect(screen.getByText(/6 min 40 s/)).toBeVisible();
 });

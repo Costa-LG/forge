@@ -1,8 +1,14 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, View, StyleSheet, TextInput } from 'react-native';
 import { ActionButton } from '../atoms/ActionButton';
 import { Sketch } from '../atoms/Sketch';
-import { type Day, format, path, instructions } from '../../practice';
+import {
+  type Day,
+  useDuration,
+  format,
+  path,
+  instructions,
+} from '../../practice';
 import { shared, rust } from '../styles';
 
 export function Mission({
@@ -12,8 +18,9 @@ export function Mission({
 }: {
   day: Day;
   illustration: boolean;
-  onComplete?: () => void;
+  onComplete?: (minutes?: number) => void;
 }) {
+  const duration = useDuration();
   return (
     <>
       <View style={shared.row}>
@@ -34,19 +41,46 @@ export function Mission({
           <Text style={shared.body}>Treino registrado. Volte amanhã!</Text>
         </View>
       ) : (
-        onComplete && (
-          <ActionButton
-            label="Concluir missão"
-            dimOnPress
-            onPress={onComplete}
-          />
-        )
+        <>
+          <View style={shared.row}>
+            <Text style={shared.body}>Tempo de prática (minutos)</Text>
+            <TextInput
+              accessibilityLabel="Tempo de prática (minutos)"
+              keyboardType="number-pad"
+              placeholder="Opcional"
+              style={[shared.body, s.input]}
+              value={duration.value}
+              editable={!!onComplete}
+              onChangeText={duration.setValue}
+            />
+          </View>
+          {duration.invalid && (
+            <Text accessibilityRole="alert" style={s.reward}>
+              Informe de 1 a 1440 minutos inteiros.
+            </Text>
+          )}
+          {onComplete && (
+            <ActionButton
+              label="Concluir missão"
+              dimOnPress
+              disabled={duration.invalid}
+              onPress={() => onComplete(duration.minutes)}
+            />
+          )}
+        </>
       )}
     </>
   );
 }
 
 const s = StyleSheet.create({
+  input: {
+    borderWidth: 1,
+    borderColor: '#879799',
+    borderRadius: 8,
+    padding: 10,
+    minWidth: 108,
+  },
   reward: { color: rust, fontWeight: '800', fontSize: 15 },
   success: {
     backgroundColor: '#deefe4',

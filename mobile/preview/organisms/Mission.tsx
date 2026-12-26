@@ -1,10 +1,17 @@
 import React from 'react';
+import { InputText } from 'primereact/inputtext';
 import { Button } from 'primereact/button';
 import { Card } from 'primereact/card';
 import { Message } from 'primereact/message';
 import { Tag } from 'primereact/tag';
 import { Sketch } from '../../components/atoms/Sketch';
-import { type Day, path, instructions, format } from '../../practice';
+import {
+  type Day,
+  useDuration,
+  path,
+  instructions,
+  format,
+} from '../../practice';
 
 export function Mission({
   day,
@@ -14,9 +21,10 @@ export function Mission({
 }: {
   day: Day;
   show: boolean;
-  onComplete: () => void;
+  onComplete: (minutes?: number) => void;
   disabled: boolean;
 }) {
+  const duration = useDuration();
   return (
     <Card className="mission">
       <div className="row">
@@ -36,12 +44,29 @@ export function Mission({
       {day.done ? (
         <Message severity="success" text="Missão concluída. Volte amanhã!" />
       ) : (
-        <Button
-          label="Concluir missão"
-          icon="pi pi-check"
-          disabled={disabled}
-          onClick={onComplete}
-        />
+        <>
+          <label className="row">
+            Tempo de prática (minutos)
+            <InputText
+              inputMode="numeric"
+              size={9}
+              placeholder="Opcional"
+              value={duration.value}
+              onChange={e => duration.setValue(e.target.value)}
+              invalid={duration.invalid}
+              disabled={disabled}
+            />
+          </label>
+          {duration.invalid && (
+            <small role="alert">Informe de 1 a 1440 minutos inteiros.</small>
+          )}
+          <Button
+            label="Concluir missão"
+            icon="pi pi-check"
+            disabled={disabled || duration.invalid}
+            onClick={() => onComplete(duration.minutes)}
+          />
+        </>
       )}
     </Card>
   );

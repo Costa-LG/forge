@@ -3,7 +3,7 @@ import { Avatar } from 'primereact/avatar';
 import { Card } from 'primereact/card';
 import { Divider } from 'primereact/divider';
 import { Tag } from 'primereact/tag';
-import { type Day, format } from '../../practice';
+import { type Day, format, formatCredit } from '../../practice';
 
 export function Profile({ day }: { day: Day }) {
   return (
@@ -24,6 +24,21 @@ export function Profile({ day }: { day: Day }) {
             : 'Nenhum treino registrado'}
         </span>
       </div>
+      {day.minutes > 0 && (
+        <>
+          <div className="row">
+            Tempo de prática <strong>{day.minutes} min</strong>
+          </div>
+          <Divider />
+          <h3>Crédito por habilidade</h3>
+          {Object.entries(day.skillSeconds).map(([skill, seconds]) => (
+            <div className="row" key={skill}>
+              {skill}
+              <strong>{formatCredit(seconds)}</strong>
+            </div>
+          ))}
+        </>
+      )}
     </Card>
   );
 }
