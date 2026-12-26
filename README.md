@@ -18,6 +18,15 @@ para renderizar a mesma tela do app. Conclua a missão e recarregue a página.
 O saldo deve permanecer em 100 XP no primeiro dia. Para encerrar, use Ctrl+C.
 Execute `make dev` novamente após alterar o código.
 
+## Navegação
+
+A partir de 800 px, a barra lateral fica visível. Em telas menores, use o menu
+no topo. Em Hoje, a missão e o calendário ficam lado a lado a partir de 1090 px.
+Calendário destaca as datas concluídas e Perfil mostra o total de dias e o
+último treino. Fluxograma apresenta a trilha até a missão atual. Configurações
+permite ocultar a ilustração. A escolha fica salva no navegador e vale durante
+a sessão no aplicativo nativo.
+
 ## Aplicativo nativo
 
 Com a API local em execução, abra outro terminal em `mobile/`. Em Android

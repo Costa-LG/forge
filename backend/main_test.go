@@ -23,13 +23,17 @@ func TestDailyMission(t *testing.T) {
 			return
 		}
 		var state struct {
-			Date   string
-			XP     int
-			Done   bool
-			Reward int
+			Date    string
+			XP      int
+			Done    bool
+			Reward  int
+			History []string
 		}
 		if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || state.Date != day || state.XP != xp || state.Done != done || state.Reward != 100 {
 			t.Fatalf("unexpected state: %s", w.Body)
+		}
+		if state.History == nil || len(state.History)*100 != xp || (done && state.History[len(state.History)-1] != day) {
+			t.Fatalf("unexpected history: %s", w.Body)
 		}
 	}
 	request("GET", "/api/today", 200, 0, false)

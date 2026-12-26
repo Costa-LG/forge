@@ -8,7 +8,7 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "check": "prettier --check App.tsx __tests__ preview && eslint App.tsx __tests__ && tsc --noEmit && jest --runInBand",
+    "check": "prettier --check App.tsx Calendar.tsx __tests__ preview && eslint App.tsx Calendar.tsx __tests__ && tsc --noEmit && jest --runInBand",
     "preview": "esbuild preview/index.jsx --bundle --alias:react-native=react-native-web --outfile=dist/app.js && cp preview/index.html dist/"
   },
   "dependencies": {

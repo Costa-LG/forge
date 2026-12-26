@@ -2,7 +2,13 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import App from '../App';
 
-const today = { date: '2026-12-25', xp: 0, done: false, reward: 100 };
+const today = {
+  date: '2026-12-25',
+  xp: 0,
+  done: false,
+  reward: 100,
+  history: [] as string[],
+};
 const reply = (body: typeof today) => ({ ok: true, json: async () => body });
 const request = jest.fn();
 beforeEach(() => {
@@ -41,4 +47,27 @@ it('confere o saldo após perda da resposta sem repetir a gravação', async () 
   expect(request).toHaveBeenLastCalledWith(
     expect.stringContaining('/api/today'),
   );
+});
+it('navega pelo histórico e abre o treino pelo fluxograma', async () => {
+  request.mockResolvedValueOnce(
+    reply({ ...today, xp: 100, history: ['2026-12-11'] }),
+  );
+  render(<App />);
+  await screen.findByText('Concluir missão');
+  function open(label: string) {
+    const menu = screen.queryByLabelText('Abrir menu');
+    if (menu) {
+      fireEvent.press(menu);
+    }
+    fireEvent.press(screen.getByText(label));
+  }
+  open('Calendário');
+  expect(screen.getByLabelText('11/12/2026, treino concluído')).toBeVisible();
+  open('Perfil');
+  expect(screen.getByText('11/12/2026')).toBeVisible();
+  open('Configurações');
+  expect(screen.getByText('Exibir ilustração')).toBeVisible();
+  open('Fluxograma');
+  fireEvent.press(screen.getByText('Abrir missão'));
+  expect(screen.getByText('Concluir missão')).toBeVisible();
 });

@@ -30,16 +30,17 @@ func api(dir string, today func() string) http.Handler {
 			return
 		}
 		const reward = 100
-		xp, done := 0, false
+		history := make([]string, 0, len(days))
+		done := false
 		for _, entry := range days {
 			if _, err := time.Parse(time.DateOnly, entry.Name()); err == nil && entry.IsDir() {
-				xp += reward
+				history = append(history, entry.Name())
 				done = done || entry.Name() == day
 			}
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
-		json.NewEncoder(w).Encode(map[string]any{"date": day, "done": done, "xp": xp, "reward": reward})
+		json.NewEncoder(w).Encode(map[string]any{"date": day, "done": done, "xp": len(history) * reward, "history": history, "reward": reward})
 	}
 	mux.HandleFunc("GET /api/today", mission)
 	mux.HandleFunc("PUT /api/days/{date}", mission)
