@@ -96,3 +96,35 @@ de atingir o critério de aprovação. O agente só inclui essa exigência quand
 a fonte documenta um critério que a pessoa consegue verificar e registra
 a passagem que o sustenta. Nas demais disciplinas, concluir as atividades
 obrigatórias basta. Os exercícios complementares são opcionais.
+
+### Plano de trabalho do agente
+
+1. Receber o tópico e identificar currículos nacionais, programas de
+   faculdades e cursos com material público pertinente. Registrar por que
+   cada grade foi selecionada e quais áreas do tópico ela cobre.
+2. Começar pelo índice oficial de cada grade. Percorrer as páginas das
+   disciplinas e os documentos vinculados, inclusive PDFs. Registrar país,
+   instituição, curso, versão ou data disponível, URL e localização de cada
+   item. Distinguir material consultado, conteúdo apenas citado e documento
+   inacessível. Conferir a lista extraída com o índice da instituição.
+3. Montar primeiro as grades de origem, preservando títulos, períodos e
+   pré-requisitos declarados. Em seguida, compor a grade Forge. Documentar
+   a contribuição das fontes para cada disciplina e indicar quais escolhas
+   de agrupamento e sequência foram feitas pelo Forge.
+4. Entregar o inventário com a cobertura de cada grade, suas lacunas e um
+   único seed transacional para o tópico. Usar identificadores estáveis.
+   Uma colisão de nome com um registro simulado precisa ser resolvida na
+   migração do catálogo antes de aplicar o seed. O nome, sozinho, é
+   insuficiente para identificar a habilidade ou o exercício.
+5. Validar o seed em um banco temporário com o esquema migrado. Aplicá-lo
+   duas vezes e comparar o conteúdo do catálogo. Conferir as chaves
+   estrangeiras, as fontes por item e a ausência de ciclos. Percorrer um
+   caminho da grade Forge até a atividade e seu documento de origem.
+   Verificar que sessões e créditos anteriores conservam seus registros.
+
+A implementação começa pela migração do esquema. O seed popula o catálogo;
+o registro de conclusão de atividades e avaliações ocorre durante o uso do
+aplicativo. Para testar o desbloqueio, simular uma disciplina com atividades
+concluídas e avaliação pendente, registrar a aprovação e verificar que a
+disciplina dependente fica disponível quando todos os pré-requisitos forem
+atendidos.
