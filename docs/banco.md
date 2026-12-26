@@ -34,8 +34,13 @@ o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 
 ## Curadoria de um seed por tópico
 
-O agente planejado entrega um script SQL por tópico. A descrição do tópico
-deve explicar o recorte e as fontes usadas para montá-lo. O esquema previsto
+A primeira entrega cobre o tópico inteiro em um único script SQL. Para cada
+grade selecionada, o agente inventaria todas as disciplinas e identifica os
+conteúdos, habilidades, exercícios e referências pertinentes ao tópico.
+O inventário acompanha o seed e aponta materiais inacessíveis e itens cuja
+fundamentação ainda precisa ser verificada.
+
+A descrição do tópico deve explicar seu escopo e as fontes usadas para montá-lo. O esquema previsto
 inclui campos de texto anuláveis para referências bibliográficas nas demais
 tabelas. A validação do seed verifica a fundamentação do material novo,
 inclusive quando um exercício reutiliza uma habilidade existente.
