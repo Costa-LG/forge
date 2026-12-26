@@ -9,7 +9,7 @@ O domínio ainda está em aberto. Não invente requisitos de produto.
 - Consulte o usuário antes de mudar requisitos, introduzir um padrão arquitetural ou dependência de produção, quebrar um contrato público ou executar uma ação destrutiva.
 - Preserve alterações alheias. Mantenha cada mudança focada no pedido.
 - Após validar cada mudança, faça um commit local pequeno e coeso seguindo Conventional Commits. Inclua apenas arquivos e trechos da tarefa.
-- Execute `git push` somente com autorização explícita do usuário.
+- Use `$safe-push` antes de cada envio. Execute `git push` somente com autorização explícita do usuário.
 
 ## Desenvolvimento
 

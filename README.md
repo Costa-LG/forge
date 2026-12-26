@@ -12,7 +12,7 @@ Na raiz do repositório, com Git, GNU Make e grep disponíveis, execute
 make check
 ```
 
-O comando confere a presença das instruções e os nomes das cinco skills.
+O comando confere a presença das instruções e os nomes das seis skills.
 O Git verifica espaços indevidos e marcadores de conflito em alterações
 rastreadas, inclusive as preparadas para commit. Arquivos novos entram nessa
 verificação após `git add`.
@@ -45,6 +45,24 @@ sob [licença MIT](.agents/skills/LICENSE). A adaptação local remove o campo
 `argument-hint`, usa chamadas do Codex e deixa o relatório em português.
 Nenhum plugin ou hook global é necessário.
 
-As outras três são adaptações de [Matt Pocock, revisão 688f28b](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills)
+As três seguintes são adaptações de [Matt Pocock, revisão 688f28b](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills)
 sob [licença MIT](.agents/skills/LICENSE-mattpocock). A entrevista exige chamada
 explícita. A modelagem e o diagnóstico podem ser acionados pelo contexto.
+
+## Antes de publicar
+
+A sexta skill, `$safe-push`, orienta a revisão de segurança pelo Codex.
+O hook local verifica segredos no histórico e nas mensagens com
+[Gitleaks](https://github.com/gitleaks/gitleaks) (testado com v8.30.1).
+Se a ferramenta faltar ou detectar um segredo, o envio falha.
+
+Em cada clone novo, instale o Gitleaks no PATH ou em `.git/tools/gitleaks`.
+Se o clone usar os hooks padrão do Git e ainda não tiver um hook pre-push,
+ative a verificação a partir da raiz com
+
+```sh
+ln -s ../../.agents/skills/safe-push/scripts/pre-push .git/hooks/pre-push
+```
+
+Se já houver um hook, integre o script preservando a entrada padrão de ambos.
+A revisão de código pelo Codex só ocorre em envios acompanhados pelo agente.

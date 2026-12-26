@@ -4,9 +4,10 @@ check: check-harness $(addprefix check-,$(wildcard backend mobile))
 
 check-harness:
 	@test -s AGENTS.md
-	@for skill in ponytail ponytail-review grilling domain-modeling diagnosing-bugs; do \
+	@for skill in ponytail ponytail-review grilling domain-modeling diagnosing-bugs safe-push; do \
 		grep -Fxq "name: $$skill" ".agents/skills/$$skill/SKILL.md" || exit 1; \
 	done
+	@test -x .agents/skills/safe-push/scripts/pre-push
 	git diff --cached --check
 	git diff --check
 

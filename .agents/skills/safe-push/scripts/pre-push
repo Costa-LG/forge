@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+scanner=$(git rev-parse --git-path tools/gitleaks)
+if [ ! -x "$scanner" ]; then scanner=gitleaks; fi
+
+while read -r local_ref tip remote_ref base; do
+    case "$tip" in *[!0]*) ;; *) continue ;; esac
+    # Inclui a raiz e os diffs de merges, inclusive em branches novas.
+    "$scanner" git --redact --no-banner --ignore-gitleaks-allow \
+        --log-opts="--root -m --full-history $tip" .
+    git log --format=%B "$tip" | "$scanner" stdin --redact --no-banner
+done
