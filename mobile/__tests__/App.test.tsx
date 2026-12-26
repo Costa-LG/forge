@@ -71,8 +71,9 @@ it('navega pelo histórico e abre o treino pelo fluxograma', async () => {
   const illustration = screen.getByLabelText('Exibir ilustração');
   expect(illustration).toHaveProp('value', true);
   fireEvent(illustration, 'valueChange', false);
+  request.mockResolvedValueOnce({ ok: true, json: async () => [] });
   open('Fluxograma');
-  fireEvent.press(screen.getByText('Abrir missão'));
+  fireEvent.press(await screen.findByText('Abrir missão'));
   expect(screen.getByText('Concluir missão')).toBeVisible();
   open('Configurações');
   expect(screen.getByLabelText('Exibir ilustração')).toHaveProp('value', false);
@@ -173,4 +174,46 @@ it('registra minutos e mostra os créditos confirmados no perfil', async () => {
   expect(screen.getByText(/60 min/)).toBeVisible();
   expect(screen.getByText(/Coordenação motora/)).toBeVisible();
   expect(screen.getByText(/6 min 40 s/)).toBeVisible();
+});
+
+it('mostra a grade e a justificativa do bloqueio', async () => {
+  request.mockResolvedValueOnce(reply(today)).mockResolvedValueOnce({
+    ok: true,
+    json: async () => [
+      {
+        id: 'f',
+        kind: 'forge',
+        name: 'Grade de teste',
+        topic: 'Desenho',
+        subjects: [
+          {
+            id: 'b',
+            name: 'Estudo seguinte',
+            available: 0,
+            complete: 0,
+            skills: [],
+            activities: [],
+            origins: [],
+            requires: [
+              {
+                id: 'a',
+                name: 'Estudo inicial',
+                author: 'Forge',
+                reason: 'O estudo usa o contorno.',
+                source: 'Manual',
+                complete: 0,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  render(<App />);
+  await screen.findByText('Concluir missão');
+  const menu = screen.queryByLabelText('Abrir menu');
+  if (menu) fireEvent.press(menu);
+  fireEvent.press(screen.getByText('Fluxograma'));
+  fireEvent.press(await screen.findByText(/Estudo seguinte/));
+  expect(await screen.findByText(/O estudo usa o contorno/)).toBeVisible();
 });

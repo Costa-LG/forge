@@ -12,7 +12,7 @@ import { AppLayout } from './templates/AppLayout';
 import { Today } from './pages/Today';
 import { Profile } from './pages/Profile';
 import { Settings } from './pages/Settings';
-import { Flow } from './pages/Flow';
+import { Flow } from '../components/pages/Flow';
 
 const months =
   'Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(

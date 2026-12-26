@@ -21,7 +21,8 @@ export type Day = {
   reward: number;
   xp: number;
 };
-const base = String(Platform.OS) === 'web' ? '' : 'http://127.0.0.1:8787';
+export const base =
+  String(Platform.OS) === 'web' ? '' : 'http://127.0.0.1:8787';
 
 export function usePractice() {
   const [day, setDay] = useState<Day>();
