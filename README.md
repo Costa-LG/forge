@@ -49,6 +49,25 @@ usando a data retornada. O servidor escuta apenas em loopback e usa o dia
 local do computador. Cada conclusão cria uma pasta em `backend/data/days/`,
 fora do Git. Não há conta, sincronização externa nem avaliação de desenhos.
 
+## Componentes do frontend
+
+O app segue Atomic Design em `mobile/components/`. A prévia em `mobile/preview/`
+usa a mesma divisão e aproveita os controles do PrimeReact e a ilustração
+compartilhada como átomos.
+
+| Camada | Responsabilidade |
+| --- | --- |
+| `atoms` | Elementos básicos como botão, cartão e ilustração |
+| `molecules` | Combinações de controles, como o aviso de erro com opção de tentar novamente |
+| `organisms` | Blocos funcionais como missão e calendário |
+| `templates` | Estrutura responsiva com navegação, título e saldo de XP |
+| `pages` | Composição das telas, como a missão e o calendário em Hoje |
+
+`mobile/App.tsx` e `mobile/preview/index.tsx` selecionam a tela e mantêm o
+estado compartilhado entre as seções. A comunicação com a API continua em
+`mobile/practice.ts`. Execute `make check-mobile` na raiz para verificar os
+componentes das duas interfaces e rodar os testes do app nativo.
+
 ## Verificar uma mudança
 
 Na raiz do repositório, com Git, GNU Make e grep disponíveis, execute

@@ -6,7 +6,8 @@ export const sections = [
   'Calendário',
   'Perfil',
   'Configurações',
-];
+] as const;
+export type Section = (typeof sections)[number];
 export const path = ['Desenho', 'Estudo de forma', 'Cilindros em perspectiva'];
 export const instructions =
   'Desenhe cilindros em diferentes inclinações. Trace o eixo central e alinhe as elipses das duas extremidades.';

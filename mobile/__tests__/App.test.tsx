@@ -66,10 +66,14 @@ it('navega pelo histórico e abre o treino pelo fluxograma', async () => {
   open('Perfil');
   expect(screen.getByText('11/12/2026')).toBeVisible();
   open('Configurações');
-  expect(screen.getByText('Exibir ilustração')).toBeVisible();
+  const illustration = screen.getByLabelText('Exibir ilustração');
+  expect(illustration).toHaveProp('value', true);
+  fireEvent(illustration, 'valueChange', false);
   open('Fluxograma');
   fireEvent.press(screen.getByText('Abrir missão'));
   expect(screen.getByText('Concluir missão')).toBeVisible();
+  open('Configurações');
+  expect(screen.getByLabelText('Exibir ilustração')).toHaveProp('value', false);
 });
 
 it('mostra o resultado de cada dia e abre o exercício sem registrar treino', async () => {

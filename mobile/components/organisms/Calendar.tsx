@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { type Day, format, path, calendarReward } from './practice';
+import { type Day, format, path, calendarReward } from '../../practice';
 
 export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
   const { date: today, history } = day;
