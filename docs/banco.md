@@ -90,6 +90,15 @@ e libera a disciplina dependente após a conclusão de todas elas. A ordem de
 apresentação, sozinha, não cria uma dependência. O seed deve rejeitar ciclos
 de pré-requisitos, pois impediriam o avanço na grade.
 
+O agente pode estabelecer um pré-requisito obrigatório na grade Forge.
+Para cada bloqueio que criar, deve indicar a habilidade desenvolvida na
+disciplina anterior, identificar a atividade obrigatória da disciplina
+seguinte que exige essa habilidade e explicar a dependência, citando o
+livro e o documento da atividade. O seed registra essa justificativa no
+vínculo. O fluxograma identifica a autoria do Forge ou, para um requisito
+declarado por uma instituição, a instituição e o documento que o estabelece.
+A ordem dos semestres pode orientar a sequência sugerida.
+
 A conclusão de uma disciplina exige completar todas as atividades obrigatórias.
 Quando a disciplina também exigir avaliação de desempenho, a conclusão depende
 de atingir o critério de aprovação. O agente só inclui essa exigência quando
