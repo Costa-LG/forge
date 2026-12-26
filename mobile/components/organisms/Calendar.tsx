@@ -16,16 +16,10 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
   const { date: today, history } = day;
   const [selected, setSelected] = useState<string>();
   const viewport = useWindowDimensions();
-  const [pointer, setPointer] = useState({
-    clientX: 0,
-    clientY: 0,
-    offsetX: 0,
-    offsetY: 0,
-  });
+  const [anchor, setAnchor] = useState({ left: 0, top: 0 });
   const [size, setSize] = useState({ width: 0, height: 0 });
   const position = previewPosition(
-    pointer.clientX,
-    pointer.clientY,
+    { ...anchor, width: s.day.width, height: s.day.height },
     size,
     viewport,
   );
@@ -83,7 +77,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
           function hover({ nativeEvent }: PointerEvent) {
             if (missed || nativeEvent.pointerType === 'touch') return;
             const { clientX, clientY, offsetX, offsetY } = nativeEvent;
-            setPointer({ clientX, clientY, offsetX, offsetY });
+            setAnchor({ left: clientX - offsetX, top: clientY - offsetY });
             setSelected(date);
           }
           const label =
@@ -117,7 +111,6 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                   accessibilityLabel={label}
                   pointerEvents="box-only"
                   onPointerEnter={hover}
-                  onPointerMove={hover}
                   onPointerLeave={() => setSelected(undefined)}
                 >
                   <View style={style}>{number}</View>
@@ -136,9 +129,8 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                         s.preview,
                         {
                           width: Math.min(272, viewport.width - 24),
-                          left:
-                            pointer.offsetX + position.left - pointer.clientX,
-                          top: pointer.offsetY + position.top - pointer.clientY,
+                          left: position.left - anchor.left,
+                          top: position.top - anchor.top,
                         },
                       ]}
                     >

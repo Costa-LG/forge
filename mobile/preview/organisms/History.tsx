@@ -23,8 +23,7 @@ function positionPreview(event: React.PointerEvent<HTMLTableCellElement>) {
     event.currentTarget.querySelector<HTMLElement>('.day-preview');
   if (!preview || event.pointerType === 'touch') return;
   const { left, top } = previewPosition(
-    event.clientX,
-    event.clientY,
+    event.currentTarget.getBoundingClientRect(),
     preview.getBoundingClientRect(),
     { width: document.documentElement.clientWidth, height: window.innerHeight },
   );
@@ -109,14 +108,7 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
         inline
         className={onCalendar ? 'calendar-preview' : undefined}
         pt={
-          onCalendar
-            ? {
-                day: {
-                  onPointerEnter: positionPreview,
-                  onPointerMove: positionPreview,
-                },
-              }
-            : undefined
+          onCalendar ? { day: { onPointerEnter: positionPreview } } : undefined
         }
         disabledDates={disabledDates}
         onChange={({ value }) => {

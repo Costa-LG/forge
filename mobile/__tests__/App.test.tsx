@@ -120,15 +120,15 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
   };
   fireEvent(date, 'pointerEnter', { nativeEvent: pointer });
   expect(screen.getByTestId('day-preview')).toHaveStyle({
-    left: 20,
-    top: 21,
+    left: 44,
+    top: 44,
   });
   fireEvent(date, 'pointerMove', {
     nativeEvent: { ...pointer, clientX: 105, offsetX: 13 },
   });
   expect(screen.getByTestId('day-preview')).toHaveStyle({
-    left: 25,
-    top: 21,
+    left: 44,
+    top: 44,
   });
   expect(screen.getByText('11/12/2026')).toBeVisible();
   expect(screen.getByText('✓ 100 XP')).toBeVisible();
