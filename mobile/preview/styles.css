@@ -253,3 +253,15 @@ p {
     padding: 6px 9px;
   }
 }
+@media (hover: hover) {
+  .p-menuitem-link:hover .p-menuitem-text,
+  .exercise-row .p-button:hover .p-button-label {
+    font-size: 1.1em;
+  }
+  .p-menuitem-link:hover .p-menuitem-text {
+    line-height: 1rem;
+  }
+  .exercise-row .p-button:hover .p-button-label {
+    line-height: 1.125rem;
+  }
+}
