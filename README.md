@@ -1,9 +1,37 @@
 # Forge
 
-Ferramenta pessoal de prática de desenho. Para iniciar só a API, execute
-`cd backend && go run .` (Go 1.23+). Consulte `GET /api/today` e registre
-a conclusão com `PUT /api/days/AAAA-MM-DD` usando a data retornada.
-O servidor usa a data local e grava o histórico em `backend/data/days/`.
+Prática pessoal de desenho com uma missão diária. A primeira versão repete o
+estudo de dez páginas de cilindros. Cada dia concluído vale 100 XP, uma única
+vez. Estes valores são provisórios. A conclusão é autodeclarada.
+
+## Testar no navegador
+
+Use Go 1.23+, Node 22.13+ da série 22, npm e GNU Make. Na raiz, execute
+
+```sh
+cd mobile && npm ci && cd ..
+make dev
+```
+
+Abra [o Forge local](http://127.0.0.1:8787). A prévia usa React Native Web
+para renderizar a mesma tela do app. Conclua a missão e recarregue a página.
+O saldo deve permanecer em 100 XP no primeiro dia. Para encerrar, use Ctrl+C.
+Execute `make dev` novamente após alterar o código.
+
+## Aplicativo nativo
+
+Com a API local em execução, abra outro terminal em `mobile/`. Em Android
+com SDK e aparelho ou emulador conectado, execute `adb reverse tcp:8787 tcp:8787`
+e depois `npm run android`. Para o simulador iOS, em macOS com Xcode,
+execute `bundle install`, `(cd ios && bundle exec pod install)` e `npm run ios`.
+
+## Dados
+
+Para iniciar só a API, execute `cd backend && go run .`. Consulte
+`GET /api/today` e registre a conclusão com `PUT /api/days/AAAA-MM-DD`
+usando a data retornada. O servidor escuta apenas em loopback e usa o dia
+local do computador. Cada conclusão cria uma pasta em `backend/data/days/`,
+fora do Git. Não há conta, sincronização externa nem avaliação de desenhos.
 
 ## Verificar uma mudança
 

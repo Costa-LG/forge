@@ -1,6 +1,10 @@
-.PHONY: check check-harness check-backend check-mobile
+.PHONY: check check-harness check-backend check-mobile dev
 
 check: check-harness $(addprefix check-,$(wildcard backend mobile))
+
+dev:
+	cd mobile && npm run preview
+	cd backend && go run .
 
 check-harness:
 	@test -s AGENTS.md
