@@ -37,6 +37,11 @@ o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 A primeira entrega cobre o tópico inteiro em um único script SQL. Para cada
 grade selecionada, o agente inventaria todas as disciplinas e identifica os
 conteúdos, habilidades, exercícios e referências pertinentes ao tópico.
+O seed deve armazenar no SQLite as grades, suas disciplinas e os vínculos
+que permitem navegar por elas no fluxograma do tópico. Cada disciplina deve
+continuar identificável na grade de origem, inclusive quando os materiais
+disponíveis ainda não permitirem associar um exercício documentado.
+
 O inventário acompanha o seed e aponta materiais inacessíveis e itens cuja
 fundamentação ainda precisa ser verificada.
 
