@@ -84,4 +84,9 @@ e libera a disciplina dependente após a conclusão de todas elas. A ordem de
 apresentação, sozinha, não cria uma dependência. O seed deve rejeitar ciclos
 de pré-requisitos, pois impediriam o avanço na grade.
 
-O critério de conclusão de uma disciplina ainda está em discussão.
+A conclusão de uma disciplina exige completar todas as atividades obrigatórias.
+Quando a disciplina também exigir avaliação de desempenho, a conclusão depende
+de atingir o critério de aprovação. O agente só inclui essa exigência quando
+a fonte documenta um critério que a pessoa consegue verificar e registra
+a passagem que o sustenta. Nas demais disciplinas, concluir as atividades
+obrigatórias basta. Os exercícios complementares são opcionais.
