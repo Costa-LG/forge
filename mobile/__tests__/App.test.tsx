@@ -111,7 +111,25 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
   fireEvent.press(date);
   expect(screen.queryByText('Fechar')).toBeNull();
   expect(screen.queryByText(/de treino no mês/)).toBeNull();
-  fireEvent(date, 'pointerEnter', { nativeEvent: { pointerType: 'mouse' } });
+  const pointer = {
+    pointerType: 'mouse',
+    clientX: 100,
+    clientY: 100,
+    offsetX: 8,
+    offsetY: 9,
+  };
+  fireEvent(date, 'pointerEnter', { nativeEvent: pointer });
+  expect(screen.getByTestId('day-preview')).toHaveStyle({
+    left: 20,
+    top: 21,
+  });
+  fireEvent(date, 'pointerMove', {
+    nativeEvent: { ...pointer, clientX: 105, offsetX: 13 },
+  });
+  expect(screen.getByTestId('day-preview')).toHaveStyle({
+    left: 25,
+    top: 21,
+  });
   expect(screen.getByText('11/12/2026')).toBeVisible();
   expect(screen.getByText('✓ 100 XP')).toBeVisible();
   expect(screen.getAllByText('Cilindros em perspectiva')).toHaveLength(2);

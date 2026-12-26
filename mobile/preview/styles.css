@@ -270,12 +270,7 @@ p {
   width: 2rem;
   height: 2rem;
 }
-.calendar-preview tr {
-  position: relative;
-}
 .history .calendar-preview td > span.p-disabled {
-  position: static;
-  overflow: visible;
   opacity: 1;
   cursor: default;
 }
@@ -284,11 +279,9 @@ p {
 }
 .day-preview {
   display: none;
-  position: absolute;
+  position: fixed;
   z-index: 1;
-  bottom: 100%;
-  left: 0;
-  right: 0;
+  width: min(17rem, 100vw - 24px);
   padding: 12px;
   gap: 6px;
   border-radius: 12px;

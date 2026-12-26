@@ -4,6 +4,7 @@ import { Calendar } from 'primereact/calendar';
 import { Card } from 'primereact/card';
 import { Dialog } from 'primereact/dialog';
 import { Tag } from 'primereact/tag';
+import { previewPosition } from '../../components/previewPosition';
 import { type Day, format, path, calendarReward } from '../../practice';
 
 function asDate(iso: string) {
@@ -15,6 +16,20 @@ function isoDate(year: number, month: number, day: number) {
     String(month + 1).padStart(2, '0'),
     String(day).padStart(2, '0'),
   ].join('-');
+}
+
+function positionPreview(event: React.PointerEvent<HTMLTableCellElement>) {
+  const preview =
+    event.currentTarget.querySelector<HTMLElement>('.day-preview');
+  if (!preview || event.pointerType === 'touch') return;
+  const { left, top } = previewPosition(
+    event.clientX,
+    event.clientY,
+    preview.getBoundingClientRect(),
+    { width: document.documentElement.clientWidth, height: window.innerHeight },
+  );
+  preview.style.left = `${left}px`;
+  preview.style.top = `${top}px`;
 }
 
 type HistoryProps = { day: Day } & (
@@ -93,6 +108,16 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
       <Calendar
         inline
         className={onCalendar ? 'calendar-preview' : undefined}
+        pt={
+          onCalendar
+            ? {
+                day: {
+                  onPointerEnter: positionPreview,
+                  onPointerMove: positionPreview,
+                },
+              }
+            : undefined
+        }
         disabledDates={disabledDates}
         onChange={({ value }) => {
           if (value)

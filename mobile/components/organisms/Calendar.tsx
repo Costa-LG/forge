@@ -1,11 +1,34 @@
 import React, { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  type PointerEvent,
+  useWindowDimensions,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
+import { previewPosition } from '../previewPosition';
 import { type Day, format, path, calendarReward } from '../../practice';
 
 export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
   const { date: today, history } = day;
   const [selected, setSelected] = useState<string>();
+  const viewport = useWindowDimensions();
+  const [pointer, setPointer] = useState({
+    clientX: 0,
+    clientY: 0,
+    offsetX: 0,
+    offsetY: 0,
+  });
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const position = previewPosition(
+    pointer.clientX,
+    pointer.clientY,
+    size,
+    viewport,
+  );
   const [offset, setOffset] = useState(0);
   const reward = calendarReward(day, selected);
   const badge = (
@@ -57,6 +80,12 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
           const date = prefix + '-' + String(n).padStart(2, '0');
           const done = completed.has(date);
           const missed = date < today && !done;
+          function hover({ nativeEvent }: PointerEvent) {
+            if (missed || nativeEvent.pointerType === 'touch') return;
+            const { clientX, clientY, offsetX, offsetY } = nativeEvent;
+            setPointer({ clientX, clientY, offsetX, offsetY });
+            setSelected(date);
+          }
           const label =
             format(date) +
             (date === today ? ', hoje' : '') +
@@ -86,26 +115,40 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                 <View
                   accessible
                   accessibilityLabel={label}
-                  style={style}
-                  onPointerEnter={event => {
-                    if (!missed && event.nativeEvent.pointerType !== 'touch')
-                      setSelected(date);
-                  }}
+                  pointerEvents="box-only"
+                  onPointerEnter={hover}
+                  onPointerMove={hover}
                   onPointerLeave={() => setSelected(undefined)}
                 >
-                  {number}
-                </View>
-              )}
-              {!onOpen && selected === date && (
-                <View
-                  pointerEvents="none"
-                  style={[s.preview, { left: `${(i % 7) * -100}%` }]}
-                >
-                  <Text style={s.title}>{format(date)}</Text>
-                  <View style={s.training}>
-                    <Text style={[s.link, s.title]}>{path[2]}</Text>
-                    {badge}
-                  </View>
+                  <View style={style}>{number}</View>
+                  {selected === date && (
+                    <View
+                      testID="day-preview"
+                      pointerEvents="none"
+                      onLayout={({ nativeEvent: { layout } }) => {
+                        if (
+                          layout.width !== size.width ||
+                          layout.height !== size.height
+                        )
+                          setSize(layout);
+                      }}
+                      style={[
+                        s.preview,
+                        {
+                          width: Math.min(272, viewport.width - 24),
+                          left:
+                            pointer.offsetX + position.left - pointer.clientX,
+                          top: pointer.offsetY + position.top - pointer.clientY,
+                        },
+                      ]}
+                    >
+                      <Text style={s.title}>{format(date)}</Text>
+                      <View style={s.training}>
+                        <Text style={[s.link, s.title]}>{path[2]}</Text>
+                        {badge}
+                      </View>
+                    </View>
+                  )}
                 </View>
               )}
             </View>
@@ -220,8 +263,6 @@ const s = StyleSheet.create({
   hovered: { zIndex: 1 },
   preview: {
     position: 'absolute',
-    bottom: '100%',
-    width: '700%',
     backgroundColor: 'white',
     padding: 12,
     gap: 6,
