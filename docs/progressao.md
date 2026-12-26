@@ -13,6 +13,32 @@ XP que o anterior. Horas e XP, por si só, não comprovam domínio.
 A [revisão da plataforma](plataforma.md) propõe separar níveis de prática e
 evidências de competência. A mudança de significado depende de aprovação.
 
+## Distribuição do tempo entre habilidades
+
+Exercícios e habilidades têm relação muitos para muitos. Para cada exercício
+realizado, registre o tempo efetivo uma única vez. Calcule o crédito de
+progressão de cada habilidade em duas etapas.
+
+1. Divida o tempo do exercício igualmente entre as habilidades associadas.
+2. Divida a parcela de cada habilidade pelo número de exercícios distintos
+   associados a ela no catálogo, incluindo o exercício realizado.
+
+Exemplo hipotético para 60 minutos de cilindros com três habilidades associadas.
+
+| Habilidade | Parcela inicial | Exercícios associados | Crédito |
+| --- | ---: | ---: | ---: |
+| Perspectiva | 20 min | 1 | 20 min |
+| Percepção espacial | 20 min | 2 | 10 min |
+| Coordenação motora | 20 min | 3 | 6 min 40 s |
+
+A sessão soma 60 minutos de prática e gera 36 minutos e 40 segundos de
+crédito entre as habilidades. A diferença não é redistribuída. Se cilindros
+for o único exercício de coordenação motora, ela recebe os 20 minutos inteiros.
+
+Ainda falta decidir se mudanças nos vínculos do catálogo recalculam créditos
+anteriores. Para preservar o histórico, recomendamos usar os vínculos vigentes
+na data da prática.
+
 ## Curva proposta para teste
 
 A proposta do agente aprendizagem distribui as 10.000 horas em **200 níveis**.
