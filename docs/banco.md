@@ -31,3 +31,23 @@ sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste
 `TestPracticeAcrossTopics` demonstra esse fluxo com leitura em Línguas.
+
+## Curadoria de um seed por tópico
+
+O agente planejado entrega um script SQL por tópico. A descrição do tópico
+deve explicar o recorte e as fontes usadas para montá-lo. O esquema previsto
+inclui campos de texto anuláveis para referências bibliográficas nas demais
+tabelas. A validação do seed verifica a fundamentação do material novo,
+inclusive quando um exercício reutiliza uma habilidade existente.
+
+- Cada habilidade precisa de pelo menos um livro consultado. Identifique a
+  obra e o capítulo, seção ou páginas pertinentes e explique o que a passagem
+  fundamenta. Um livro listado na bibliografia de uma disciplina é uma pista
+  para a pesquisa até que a passagem seja consultada.
+- Cada exercício precisa de uma fonte que documente a atividade. Um plano
+  de ensino ou uma lista de trabalhos da universidade pode bastar. Registre
+  a instituição ou autor, o documento e a localização da atividade. Quando
+  houver somente uma menção ao assunto na ementa, registre a lacuna.
+- O agente pode traduzir ou reescrever o enunciado preservando a tarefa e
+  as condições especificadas. Identifique estimativas de duração feitas pelo
+  Forge. Exercícios criados pelo agente exigem pedido explícito do usuário.
