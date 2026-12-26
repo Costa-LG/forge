@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   useWindowDimensions,
   Switch,
   ActivityIndicator,
-  AppState,
   Platform,
   Pressable,
   ScrollView,
@@ -14,118 +13,42 @@ import {
 } from 'react-native';
 
 import { Calendar } from './Calendar';
-const format = (date: string) => date.split('-').reverse().join('/');
-type Day = {
-  history: string[];
-  date: string;
-  done: boolean;
-  reward: number;
-  xp: number;
-};
-const base = String(Platform.OS) === 'web' ? '' : 'http://127.0.0.1:8787';
-
-function Sketch() {
-  return (
-    <View style={s.sketch} accessible={false}>
-      {Array.from({ length: 30 }, (_, i) => (
-        <View key={i} style={[s.grid, { left: i * 30 }]} />
-      ))}
-      {Array.from({ length: 7 }, (_, i) => (
-        <View key={i} style={[s.grid, s.horizontal, { top: i * 30 }]} />
-      ))}
-      {[-24, 0, 32].map((angle, i) => (
-        <View
-          key={angle}
-          style={[
-            s.cylinder,
-            {
-              transform: [
-                { rotate: angle + 'deg' },
-                { scale: i === 1 ? 1 : 0.72 },
-              ],
-            },
-          ]}
-        >
-          <View style={s.axis} />
-          <View style={s.wall} />
-          {[0, 40, 80].map(top => (
-            <View key={top} style={[s.ring, { top }, top === 40 && s.guide]} />
-          ))}
-        </View>
-      ))}
-    </View>
-  );
-}
-export default function App({
-  initialIllustration = true,
-  saveIllustration,
-}: {
-  initialIllustration?: boolean;
-  saveIllustration?: (value: boolean) => void;
-}) {
-  const [day, setDay] = useState<Day>();
-  const [busy, setBusy] = useState(true);
-  const [error, setError] = useState(false);
-  async function load(date?: string) {
-    setBusy(true);
-    setError(false);
-    try {
-      const response = date
-        ? await fetch(base + '/api/days/' + date, { method: 'PUT' })
-        : await fetch(base + '/api/today');
-      if (!response.ok) {
-        throw new Error();
-      }
-      setDay(await response.json());
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
-  }
-  useEffect(() => {
-    load();
-    const listener = AppState.addEventListener('change', state => {
-      if (state === 'active') {
-        load();
-      }
-    });
-    return () => listener.remove();
-  }, []);
+import { Sketch } from './Sketch';
+import { usePractice, sections, path, instructions, format } from './practice';
+export default function App() {
+  const { day, busy, error, load } = usePractice();
   const { width } = useWindowDimensions();
   const wide = width >= 800;
   const split = width >= 1090;
   const [section, select] = useState('Hoje');
   const [menu, setMenu] = useState(false);
-  const [illustration, setIllustration] = useState(initialIllustration);
+  const [illustration, setIllustration] = useState(true);
   function go(target: string) {
     select(target);
     setMenu(false);
   }
   const links = (
     <View style={s.links}>
-      {['Hoje', 'Fluxograma', 'Calendário', 'Perfil', 'Configurações'].map(
-        (title, i) => (
-          <Pressable
-            key={title}
-            accessibilityRole="button"
-            accessibilityState={{ selected: title === section }}
-            style={({ pressed }) => [
-              s.link,
-              section === title && s.active,
-              pressed && s.pressed,
-            ]}
-            onPress={() => go(title)}
-          >
-            <Text style={[s.icon, section === title && s.light]}>
-              {['◉', '⑂', '▦', '◎', '⚙'][i]}
-            </Text>
-            <Text style={[s.linkText, section === title && s.light]}>
-              {title}
-            </Text>
-          </Pressable>
-        ),
-      )}
+      {sections.map((title, i) => (
+        <Pressable
+          key={title}
+          accessibilityRole="button"
+          accessibilityState={{ selected: title === section }}
+          style={({ pressed }) => [
+            s.link,
+            section === title && s.active,
+            pressed && s.pressed,
+          ]}
+          onPress={() => go(title)}
+        >
+          <Text style={[s.icon, section === title && s.light]}>
+            {['◉', '⑂', '▦', '◎', '⚙'][i]}
+          </Text>
+          <Text style={[s.linkText, section === title && s.light]}>
+            {title}
+          </Text>
+        </Pressable>
+      ))}
     </View>
   );
   return (
@@ -185,17 +108,14 @@ export default function App({
                 <Text style={s.label}>MISSÃO DO DIA</Text>
                 <Text style={s.label}>{format(day.date)}</Text>
               </View>
-              <Text style={s.heading}>Estudo de forma</Text>
+              <Text style={s.heading}>{path[1]}</Text>
               {illustration && <Sketch />}
               <View style={s.row}>
                 <Text style={s.label}>DESENHO · 10 PÁGINAS</Text>
                 <Text style={s.reward}>+{day.reward} XP</Text>
               </View>
-              <Text style={s.heading}>Cilindros em perspectiva</Text>
-              <Text style={s.body}>
-                Desenhe cilindros em diferentes inclinações. Trace o eixo
-                central e alinhe as elipses das duas extremidades.
-              </Text>
+              <Text style={s.heading}>{path[2]}</Text>
+              <Text style={s.body}>{instructions}</Text>
               {day.done ? (
                 <View style={s.success}>
                   <Text style={s.confirmed}>✓ Missão concluída</Text>
@@ -247,7 +167,6 @@ export default function App({
                 value={illustration}
                 onValueChange={value => {
                   setIllustration(value);
-                  saveIllustration?.(value);
                 }}
               />
             </View>
@@ -256,14 +175,12 @@ export default function App({
         {section === 'Fluxograma' && (
           <View style={[s.card, s.flow]}>
             <Text style={s.label}>TRILHA ATUAL</Text>
-            {['Desenho', 'Estudo de forma', 'Cilindros em perspectiva'].map(
-              (title, i) => (
-                <React.Fragment key={title}>
-                  <Text style={s.node}>{title}</Text>
-                  {i < 2 && <Text style={s.arrow}>↓</Text>}
-                </React.Fragment>
-              ),
-            )}
+            {path.map((title, i) => (
+              <React.Fragment key={title}>
+                <Text style={s.node}>{title}</Text>
+                {i < 2 && <Text style={s.arrow}>↓</Text>}
+              </React.Fragment>
+            ))}
             <Pressable
               accessibilityRole="button"
               onPress={() => go('Hoje')}
@@ -375,54 +292,6 @@ const s = StyleSheet.create({
     fontWeight: '800',
     color: ink,
     letterSpacing: -1.2,
-  },
-  sketch: {
-    backgroundColor: '#163844',
-    borderRadius: 20,
-    height: 190,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-evenly',
-    overflow: 'hidden',
-    marginBottom: 6,
-  },
-  grid: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: 1,
-    height: 190,
-    backgroundColor: '#204752',
-  },
-  horizontal: { width: '100%', height: 1 },
-  cylinder: { width: 78, height: 114 },
-  wall: {
-    position: 'absolute',
-    top: 17,
-    borderColor: '#dfede9',
-    borderLeftWidth: 2,
-    borderRightWidth: 2,
-    width: 78,
-    height: 80,
-  },
-  ring: {
-    position: 'absolute',
-    width: 78,
-    height: 78,
-    marginTop: -22,
-    transform: [{ scaleY: 34 / 78 }],
-    borderRadius: 50,
-    borderWidth: 2,
-    borderColor: '#dfede9',
-  },
-  guide: { opacity: 0.45, borderWidth: 1 },
-  axis: {
-    position: 'absolute',
-    left: 38,
-    top: -20,
-    width: 2,
-    height: 154,
-    backgroundColor: '#ff975e',
   },
   heading: {
     fontSize: 23,

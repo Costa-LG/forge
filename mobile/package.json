@@ -8,8 +8,8 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "check": "prettier --check App.tsx Calendar.tsx __tests__ preview && eslint App.tsx Calendar.tsx __tests__ && tsc --noEmit && jest --runInBand",
-    "preview": "esbuild preview/index.jsx --bundle --alias:react-native=react-native-web --outfile=dist/app.js && cp preview/index.html dist/"
+    "check": "prettier --check \"*.tsx\" practice.ts __tests__ preview && eslint \"*.tsx\" practice.ts __tests__ preview/index.tsx && tsc --noEmit && tsc -p preview && jest --runInBand",
+    "preview": "esbuild preview/index.tsx --bundle --alias:react-native=react-native-web --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --loader:.eot=file --loader:.svg=file --outfile=dist/app.js && cp preview/index.html dist/"
   },
   "dependencies": {
     "react": "19.2.3",
@@ -30,12 +30,15 @@
     "@testing-library/react-native": "^13.3.3",
     "@types/jest": "^29.5.13",
     "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.3.0",
     "@types/react-test-renderer": "^19.1.0",
     "esbuild": "^0.28.2",
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "prettier": "2.8.8",
-    "react-dom": "^19.2.3",
+    "primeicons": "^7.0.0",
+    "primereact": "^10.9.9",
+    "react-dom": "19.2.3",
     "react-native-web": "^0.22.0",
     "react-test-renderer": "19.2.3",
     "typescript": "^5.8.3"

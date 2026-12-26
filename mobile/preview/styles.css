@@ -1,0 +1,219 @@
+body {
+  margin: 0;
+  color: #192d33;
+  background: #fbf9f3;
+  font-family: var(--font-family);
+}
+#root {
+  display: flex;
+}
+aside,
+.drawer.p-sidebar {
+  background: #133640;
+  color: white;
+  width: 235px;
+}
+aside {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  height: 100dvh;
+  padding: 36px 16px;
+  overflow: auto;
+}
+.logo {
+  display: block;
+  font-size: 2rem;
+  letter-spacing: -1.5px;
+  padding-left: 12px;
+}
+.logo span {
+  color: #ff975e;
+}
+.p-menu {
+  margin-top: 24px;
+  width: auto;
+  background: none;
+  border: 0;
+}
+.p-menu .p-menuitem-content {
+  border-radius: 12px;
+  margin-bottom: 5px;
+}
+.p-menu .p-menuitem-link {
+  gap: 6px;
+  padding: 16px;
+}
+.p-menu .p-menuitem .p-menuitem-link :is(.p-menuitem-icon, .p-menuitem-text) {
+  color: #e3eeee;
+  font-weight: 500;
+}
+.p-menu .p-menuitem.current > .p-menuitem-content,
+.p-menu .p-menuitem > .p-menuitem-content:hover,
+.p-menu .p-menuitem.p-focus > .p-menuitem-content {
+  background: #28505b;
+}
+main {
+  min-width: 0;
+  flex: 1;
+  max-width: 1280px;
+  margin: auto;
+  padding: 36px 40px;
+  align-self: flex-start;
+  margin-block: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 1.45rem;
+}
+h3 {
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #516469;
+}
+p {
+  line-height: 1.6;
+  color: #435658;
+}
+.p-toolbar {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+.p-toolbar .hamburger {
+  display: none;
+}
+.p-tag {
+  padding: 8px 14px;
+  color: #a33816;
+  background: #fce6d7;
+  font-size: 0.9rem;
+}
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 24px;
+  align-items: start;
+}
+.p-card {
+  border-radius: 20px;
+  box-shadow: 0 3px 16px #18393f06;
+  border: 1px solid #e6e2da;
+  color: inherit;
+  min-width: 0;
+}
+.p-card .p-card-content {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.row span {
+  font-size: 0.9rem;
+}
+.p-button:not(.p-button-text) {
+  background: #ad3a16;
+  border-color: #ad3a16;
+  border-radius: 12px;
+  justify-content: center;
+}
+.p-button:not(.p-button-text):hover {
+  background: #8d2e11;
+}
+.p-inline-message {
+  padding: 16px;
+  border-radius: 12px;
+}
+.p-calendar,
+.p-datepicker {
+  width: 100%;
+}
+.p-calendar .p-datepicker {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.p-datepicker .p-datepicker-header {
+  padding: 0 0 10px;
+}
+.p-datepicker table td {
+  padding: 3px 0;
+}
+.p-datepicker table td > span {
+  height: 2.1rem;
+  width: 2.1rem;
+}
+.p-datepicker table td > span.p-highlight {
+  color: white;
+  background: #ad3a16;
+}
+.p-datepicker table td.p-datepicker-today > span {
+  outline: 1px solid #ad3a16;
+}
+.p-divider.p-divider-horizontal {
+  margin: 0;
+}
+.history .p-tag {
+  justify-self: start;
+}
+.flow {
+  text-align: center;
+}
+.flow .p-button {
+  justify-self: center;
+}
+.p-organizationchart .p-organizationchart-node-content {
+  border-radius: 12px;
+  background: #e3efed;
+  font-weight: 600;
+}
+@media (max-width: 1089px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 799px) {
+  aside {
+    display: none;
+  }
+  main {
+    padding: 18px 12px;
+  }
+  .p-toolbar .hamburger {
+    display: inline-flex;
+    color: #133640;
+  }
+  .p-toolbar {
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 1.45rem;
+  }
+  .p-card .p-card-body {
+    padding: 16px;
+  }
+  .p-datepicker table td > span {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  .p-toolbar .p-tag {
+    padding: 6px 9px;
+  }
+}

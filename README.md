@@ -13,8 +13,12 @@ cd mobile && npm ci && cd ..
 make dev
 ```
 
-Abra [o Forge local](http://127.0.0.1:8787). A prévia usa React Native Web
-para renderizar a mesma tela do app. Conclua a missão e recarregue a página.
+Abra [o Forge local](http://127.0.0.1:8787). A interface web usa PrimeReact 10,
+PrimeIcons e o tema gratuito Lara Light Teal. A lógica do treino e o desenho
+dos cilindros são compartilhados com o app nativo. No navegador, React Native
+Web renderiza a ilustração. Android e iOS usam controles do React Native.
+
+Conclua a missão e recarregue a página.
 O saldo deve permanecer em 100 XP no primeiro dia. Para encerrar, use Ctrl+C.
 Execute `make dev` novamente após alterar o código.
 
