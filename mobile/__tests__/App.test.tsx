@@ -86,6 +86,7 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   if (menu) fireEvent.press(menu);
   fireEvent.press(screen.getByText('Calendário'));
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
+  expect(screen.queryByText('11/12/2026')).toBeNull();
   expect(screen.getByText('✓ 100 XP')).toHaveStyle({ color: '#167348' });
   fireEvent.press(screen.getByText('Fechar'));
   const missed = screen.getByLabelText('24/12/2026');
@@ -130,7 +131,7 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
     left: 44,
     top: 44,
   });
-  expect(screen.getByText('11/12/2026')).toBeVisible();
+  expect(screen.queryByText('11/12/2026')).toBeNull();
   expect(screen.getByText('✓ 100 XP')).toBeVisible();
   expect(screen.getAllByText('Cilindros em perspectiva')).toHaveLength(2);
   fireEvent(date, 'pointerLeave');

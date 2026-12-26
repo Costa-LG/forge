@@ -127,6 +127,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                       }}
                       style={[
                         s.preview,
+                        s.training,
                         {
                           width: Math.min(272, viewport.width - 24),
                           left: position.left - anchor.left,
@@ -134,11 +135,8 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                         },
                       ]}
                     >
-                      <Text style={s.title}>{format(date)}</Text>
-                      <View style={s.training}>
-                        <Text style={[s.link, s.title]}>{path[2]}</Text>
-                        {badge}
-                      </View>
+                      <Text style={[s.link, s.title]}>{path[2]}</Text>
+                      {badge}
                     </View>
                   )}
                 </View>
@@ -155,7 +153,6 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
         >
           <View style={s.backdrop}>
             <View style={s.popup} accessibilityViewIsModal>
-              <Text style={s.title}>{format(selected)}</Text>
               <View style={s.training}>
                 <Pressable
                   style={s.link}
@@ -257,7 +254,6 @@ const s = StyleSheet.create({
     position: 'absolute',
     backgroundColor: 'white',
     padding: 12,
-    gap: 6,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#e6e2da',

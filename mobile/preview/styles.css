@@ -185,6 +185,9 @@ p {
 .training {
   width: min(26rem, 94vw);
 }
+.training .p-dialog-header {
+  padding: 8px 8px 0;
+}
 .exercise-row {
   display: flex;
   align-items: center;
@@ -283,7 +286,6 @@ p {
   z-index: 1;
   width: min(17rem, 100vw - 24px);
   padding: 12px;
-  gap: 6px;
   border-radius: 12px;
   background: white;
   color: #192d33;
@@ -292,6 +294,6 @@ p {
 }
 @media (hover: hover) {
   .calendar-preview td:hover .day-preview {
-    display: grid;
+    display: flex;
   }
 }

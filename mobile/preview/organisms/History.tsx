@@ -5,7 +5,7 @@ import { Card } from 'primereact/card';
 import { Dialog } from 'primereact/dialog';
 import { Tag } from 'primereact/tag';
 import { previewPosition } from '../../components/previewPosition';
-import { type Day, format, path, calendarReward } from '../../practice';
+import { type Day, path, calendarReward } from '../../practice';
 
 function asDate(iso: string) {
   return new Date(iso + 'T12:00:00');
@@ -70,12 +70,9 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
           {d.day}
         </span>
         {onCalendar && !missed && (
-          <span role="tooltip" className="day-preview">
-            <strong>{format(date)}</strong>
-            <span className="exercise-row">
-              {path[2]}
-              {rewardTag(date)}
-            </span>
+          <span role="tooltip" className="day-preview exercise-row">
+            {path[2]}
+            {rewardTag(date)}
           </span>
         )}
       </>
@@ -125,7 +122,10 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
       {onOpen && (
         <Dialog
           visible={!!selected}
-          header={selected && format(selected)}
+          header={<span className="p-hidden-accessible">Exercício</span>}
+          draggable={false}
+          resizable={false}
+          blockScroll
           onHide={() => setSelected(undefined)}
           dismissableMask
           className="training"
