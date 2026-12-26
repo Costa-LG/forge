@@ -1,0 +1,127 @@
+package main
+
+import (
+	"database/sql"
+	"encoding/json"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestCurriculumUnlock(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "forge.db")
+	old, err := sql.Open("sqlite3", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = old.Exec(schema); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = old.Exec(`INSERT INTO training_sessions VALUES (1,'2026-01-01','cilindros',600);
+ INSERT INTO session_credits VALUES (1,1,200),(1,2,200),(1,3,200)`); err != nil {
+		t.Fatal(err)
+	}
+	old.Close()
+	db, err := openDatabase(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	_, err = db.Exec(`
+ INSERT INTO curricula(id,topic_id,name,kind) VALUES ('f','desenho','Grade Forge','forge');
+ INSERT INTO subjects(id,curriculum_id,name,assessment,assessment_source) VALUES ('a','f','Inicial','Critério A','Manual §1'),('b','f','Seguinte',NULL,NULL);
+ INSERT INTO exercises(id,topic_id,name,bibliographic_references) VALUES ('x','desenho','Estudo X','Roteiro §2');
+ INSERT INTO subject_exercises(subject_id,exercise_id,required,bibliographic_references) VALUES ('a','x',1,'Roteiro §2'),('b','x',1,'Roteiro §2');
+ INSERT INTO prerequisites(subject_id,requires_id,author,reason,bibliographic_references) VALUES ('b','a','Forge','Justificativa','Livro e roteiro');
+ `)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := api(db, func() string { return "2026-01-02" })
+	call := func(method, path string, want int) string {
+		t.Helper()
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(method, path, nil))
+		if w.Code != want {
+			t.Fatalf("%s %s: %d %s", method, path, w.Code, w.Body)
+		}
+		return w.Body.String()
+	}
+	if !strings.Contains(call("GET", "/api/curricula", 200), "Critério A") {
+		t.Fatal("critério ausente")
+	}
+	if _, err = db.Exec(`INSERT INTO exercises(id,topic_id,name) VALUES ('locked','desenho','Atividade final');
+ INSERT INTO subject_exercises(subject_id,exercise_id,required) VALUES ('b','locked',0)`); err != nil {
+		t.Fatal(err)
+	}
+	daily := httptest.NewRecorder()
+	h.ServeHTTP(daily, httptest.NewRequest("PUT", "/api/days/2026-01-02", strings.NewReader(`{"exerciseId":"locked","minutes":10}`)))
+	if daily.Code != 409 {
+		t.Fatalf("treino bloqueado aceito: %d", daily.Code)
+	}
+	call("PUT", "/api/subjects/b/exercises/x", 409)
+	call("PUT", "/api/subjects/a/exercises/x", 204)
+	call("PUT", "/api/subjects/b/exercises/x", 409)
+	call("PUT", "/api/subjects/a/approval", 204)
+	call("PUT", "/api/subjects/b/exercises/x", 204)
+	call("PUT", "/api/subjects/b/exercises/x", 204)
+	if _, err = db.Exec("INSERT INTO prerequisites(subject_id,requires_id,author,reason,bibliographic_references) VALUES ('a','b','Forge','ciclo','ref')"); err == nil {
+		t.Fatal("ciclo aceito")
+	}
+	if _, err = db.Exec("UPDATE subjects SET assessment='Critério revisado' WHERE id='a'"); err != nil {
+		t.Fatal(err)
+	}
+	call("PUT", "/api/subjects/b/exercises/x", 409)
+	var count int
+	if err = db.QueryRow("SELECT count(*) FROM session_credits").Scan(&count); err != nil || count != 3 {
+		t.Fatalf("histórico %d %v", count, err)
+	}
+}
+
+func TestDrawingSeed(t *testing.T) {
+	db := testDatabase(t, t.TempDir())
+	script, err := os.ReadFile("seeds/desenho.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = runSeed(db, string(script), true); err != nil {
+		t.Fatal(err)
+	}
+	w := httptest.NewRecorder()
+	api(db, func() string { return "2026-01-02" }).ServeHTTP(w, httptest.NewRequest("GET", "/api/curricula", nil))
+	var grades []struct {
+		Kind     string
+		Subjects []struct {
+			ID         string
+			Origins    []struct{ ID string }
+			Activities []struct{ Source string }
+		}
+	}
+	if err = json.Unmarshal(w.Body.Bytes(), &grades); err != nil {
+		t.Fatal(err)
+	}
+	if len(grades) < 2 || grades[0].Kind != "forge" {
+		t.Fatal("grade Forge ausente")
+	}
+	for _, s := range grades[0].Subjects {
+		if len(s.Origins) == 0 || len(s.Activities) == 0 || s.Activities[0].Source == "" {
+			t.Fatalf("disciplina incompleta: %s", s.ID)
+		}
+	}
+	for _, suffix := range []string{
+		"UPDATE training_sessions SET duration_seconds=1;",
+		"UPDATE skills SET bibliographic_references=NULL WHERE legacy_name IS NULL;",
+		"UPDATE topics SET name=name || '!' WHERE id='desenho';",
+	} {
+		// Use only the extra command so a second run can reveal cumulative changes.
+		if err := runSeed(db, suffix, true); err == nil {
+			t.Fatalf("aceitou seed inválido: %s", suffix)
+		}
+	}
+	var name string
+	if err = db.QueryRow("SELECT name FROM topics WHERE id='desenho'").Scan(&name); err != nil || name != "Desenho" {
+		t.Fatalf("rollback: %q %v", name, err)
+	}
+}

@@ -84,7 +84,7 @@ func TestPracticeCredits(t *testing.T) {
 	}
 	request(`{"minutes":60}`, 200)
 	if _, err := db.Exec(`INSERT INTO exercises(id,topic_id,name) VALUES ('caixas','desenho','Caixas'),('elipses','desenho','Elipses');
- INSERT INTO skill_exercises VALUES ('caixas',3),('caixas',2),('elipses',3)`); err != nil {
+ INSERT INTO skill_exercises(exercise_id,skill_id) VALUES ('caixas',3),('caixas',2),('elipses',3)`); err != nil {
 		t.Fatal(err)
 	}
 	request(`{"minutes":90}`, 200)
@@ -148,7 +148,7 @@ func TestPracticeAcrossTopics(t *testing.T) {
 	if _, err := db.Exec(`
  INSERT INTO exercises(id, topic_id, name) VALUES ('leitura','linguas','Leitura');
  INSERT INTO skills(id,name) VALUES (4,'Vocabulário');
- INSERT INTO skill_exercises VALUES ('leitura',4);`); err != nil {
+ INSERT INTO skill_exercises(exercise_id,skill_id) VALUES ('leitura',4);`); err != nil {
 		t.Fatal(err)
 	}
 	day := "2026-12-25"

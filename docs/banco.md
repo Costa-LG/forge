@@ -52,7 +52,7 @@ agente deve defini-lo a partir da fonte, sem herdar o registro simulado
 ou seus vínculos.
 
 A descrição do tópico deve explicar seu escopo e as fontes usadas para
-montá-lo. O esquema previsto inclui campos de texto anuláveis para referências
+montá-lo. O esquema da versão 2 inclui campos de texto anuláveis para referências
 bibliográficas nas demais tabelas. A validação do seed verifica a
 fundamentação de cada habilidade e exercício incluído.
 
@@ -131,9 +131,29 @@ obrigatórias basta. Os exercícios complementares são opcionais.
    caminho da grade Forge até a atividade e seu documento de origem.
    Verificar que sessões e créditos anteriores conservam seus registros.
 
-A implementação começa pela migração do esquema. O seed popula o catálogo;
+A migração da versão 1 está em [catalog.sql](../backend/catalog.sql). O seed popula o catálogo;
 o registro de conclusão de atividades e avaliações ocorre durante o uso do
 aplicativo. Para testar o desbloqueio, simular uma disciplina com atividades
 concluídas e avaliação pendente, registrar a aprovação e verificar que a
 disciplina dependente fica disponível quando todos os pré-requisitos forem
 atendidos.
+
+## Armazenamento e importação
+
+A migração acrescenta `curricula` e `subjects`. As relações
+`subject_origins`, `subject_skills` e `subject_exercises` preservam a
+procedência, a fundamentação das habilidades e a fonte de cada atividade.
+`prerequisites` guarda a autoria e a justificativa do bloqueio.
+`completed_activities` e `assessment_passes` registram o progresso pessoal.
+A aprovação é autodeclarada após conferir o critério.
+
+A versão 3 permite arquivar uma grade ao substituí-la. O fluxograma consulta
+as grades ativas. Sessões, conclusões de atividades e aprovações continuam
+vinculadas aos registros de origem. O seed de desenho arquiva as quatro grades
+da seleção anterior ao carregar a nova.
+
+O identificador antigo da missão continua válido para sessões anteriores.
+As habilidades simuladas conservam os IDs e os créditos. Habilidades
+curadas têm uma chave estável própria. O importador restringe escritas ao
+catálogo e compara o resultado de duas aplicações na mesma transação.
+Consulte os [comandos de importação](../README.md#curadoria-e-grades-de-estudo).
