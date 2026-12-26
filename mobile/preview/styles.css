@@ -265,3 +265,40 @@ p {
     line-height: 1.125rem;
   }
 }
+.history .row .p-button {
+  color: #ad3a16;
+  width: 2rem;
+  height: 2rem;
+}
+.calendar-preview tr {
+  position: relative;
+}
+.history .calendar-preview td > span.p-disabled {
+  position: static;
+  overflow: visible;
+  opacity: 1;
+  cursor: default;
+}
+.calendar-preview .missed {
+  opacity: 0.6;
+}
+.day-preview {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  gap: 6px;
+  border-radius: 12px;
+  background: white;
+  color: #192d33;
+  box-shadow: 0 3px 16px #18393f26;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .calendar-preview td:hover .day-preview {
+    display: grid;
+  }
+}

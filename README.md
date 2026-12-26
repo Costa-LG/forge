@@ -26,7 +26,9 @@ Execute `make dev` novamente após alterar o código.
 
 A partir de 800 px, a barra lateral fica visível. Em telas menores, use o menu
 no topo. Em Hoje, a missão e o calendário ficam lado a lado a partir de 1090 px.
-No Calendário, o círculo cheio indica hoje e os vazados indicam treinos anteriores.
+Em Seu ritmo, passe o ponteiro sobre uma data para ver o exercício e o XP.
+As datas em Hoje não aceitam cliques. O ícone à direita de Seu ritmo abre
+a tela Calendário. O círculo cheio indica hoje e os vazados indicam treinos anteriores.
 Datas passadas sem treino ficam desativadas. Toque nas demais para ver o exercício
 e o XP. Um ✓ verde indica XP adquirido. O link abre
 a missão em Hoje. Perfil mostra o total de dias e o

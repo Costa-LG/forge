@@ -16,7 +16,6 @@ export function AppLayout({
   section,
   go,
   xp,
-  scroll,
   children,
   menu,
   onToggle,
@@ -24,7 +23,6 @@ export function AppLayout({
   section: Section;
   go: (target: Section) => void;
   xp?: number;
-  scroll: React.Ref<ScrollView>;
   menu: boolean;
   onToggle: () => void;
 }>) {
@@ -41,7 +39,6 @@ export function AppLayout({
         onToggle={onToggle}
       />
       <ScrollView
-        ref={scroll}
         key={section}
         contentContainerStyle={[s.content, wide && s.roomy]}
       >

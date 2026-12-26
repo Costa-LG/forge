@@ -3,18 +3,24 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { type Day, format, path, calendarReward } from '../../practice';
 
-export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
+export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
   const { date: today, history } = day;
   const [selected, setSelected] = useState<string>();
-  const reward = calendarReward(day, selected);
   const [offset, setOffset] = useState(0);
+  const reward = calendarReward(day, selected);
+  const badge = (
+    <Text style={[s.reward, reward.earned && s.earned]}>
+      {reward.earned ? '✓ ' : ''}
+      {reward.label}
+    </Text>
+  );
   const [year, month] = today.split('-').map(Number);
   const first = new Date(year, month - 1 + offset, 1);
   const prefix =
     first.getFullYear() + '-' + String(first.getMonth() + 1).padStart(2, '0');
   const count = new Date(year, month + offset, 0).getDate();
-  const completed = new Set(history.filter(date => date.startsWith(prefix)));
-  const label = first.toLocaleDateString('pt-BR', {
+  const completed = new Set(history);
+  const monthLabel = first.toLocaleDateString('pt-BR', {
     month: 'long',
     year: 'numeric',
   });
@@ -28,7 +34,9 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
         >
           <Text style={s.arrow}>‹</Text>
         </Pressable>
-        <Text style={s.title}>{label[0].toUpperCase() + label.slice(1)}</Text>
+        <Text style={s.title}>
+          {monthLabel[0].toUpperCase() + monthLabel.slice(1)}
+        </Text>
         <Pressable
           accessibilityLabel="Próximo mês"
           accessibilityRole="button"
@@ -45,41 +53,66 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
         ))}
         {Array.from({ length: first.getDay() + count }, (_, i) => {
           const n = i - first.getDay() + 1;
+          if (n < 1) return <View key={i} style={s.cell} />;
           const date = prefix + '-' + String(n).padStart(2, '0');
           const done = completed.has(date);
+          const missed = date < today && !done;
+          const label =
+            format(date) +
+            (date === today ? ', hoje' : '') +
+            (done ? ', treino concluído' : '');
+          const number = (
+            <Text style={[s.number, date === today && s.current]}>{n}</Text>
+          );
+          const style = [
+            s.day,
+            date < today && s.past,
+            done && s.done,
+            date === today && s.today,
+          ];
           return (
-            <View key={i} style={s.cell}>
-              {n > 0 && (
+            <View key={date} style={[s.cell, selected === date && s.hovered]}>
+              {onOpen ? (
                 <Pressable
                   accessibilityRole="button"
-                  disabled={date < today && !done}
+                  disabled={missed}
                   onPress={() => setSelected(date)}
-                  accessibilityLabel={
-                    format(date) +
-                    (date === today ? ', hoje' : '') +
-                    (done ? ', treino concluído' : '')
-                  }
-                  style={[
-                    s.day,
-                    date < today && s.past,
-                    done && s.done,
-                    date === today && s.today,
-                  ]}
+                  accessibilityLabel={label}
+                  style={style}
                 >
-                  <Text style={[s.number, date === today && s.current]}>
-                    {n}
-                  </Text>
+                  {number}
                 </Pressable>
+              ) : (
+                <View
+                  accessible
+                  accessibilityLabel={label}
+                  style={style}
+                  onPointerEnter={event => {
+                    if (!missed && event.nativeEvent.pointerType !== 'touch')
+                      setSelected(date);
+                  }}
+                  onPointerLeave={() => setSelected(undefined)}
+                >
+                  {number}
+                </View>
+              )}
+              {!onOpen && selected === date && (
+                <View
+                  pointerEvents="none"
+                  style={[s.preview, { left: `${(i % 7) * -100}%` }]}
+                >
+                  <Text style={s.title}>{format(date)}</Text>
+                  <View style={s.training}>
+                    <Text style={[s.link, s.title]}>{path[2]}</Text>
+                    {badge}
+                  </View>
+                </View>
               )}
             </View>
           );
         })}
       </View>
-      <Text style={s.note}>
-        ○ {completed.size}{' '}
-        {completed.size === 1 ? 'dia de treino' : 'dias de treino'} no mês
-      </Text>
-      {selected && (
+      {selected && onOpen && (
         <Modal
           transparent
           animationType="fade"
@@ -99,10 +132,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
                 >
                   <Text style={s.exercise}>{path[2]}</Text>
                 </Pressable>
-                <Text style={[s.reward, reward.earned && s.earned]}>
-                  {reward.earned ? '✓ ' : ''}
-                  {reward.label}
-                </Text>
+                {badge}
               </View>
               <Pressable
                 accessibilityRole="button"
@@ -187,5 +217,16 @@ const s = StyleSheet.create({
     paddingVertical: 8,
   },
   close: { textAlign: 'right', paddingVertical: 8, color: '#192d33' },
-  note: { fontWeight: '600', color: '#ad3a16' },
+  hovered: { zIndex: 1 },
+  preview: {
+    position: 'absolute',
+    bottom: '100%',
+    width: '700%',
+    backgroundColor: 'white',
+    padding: 12,
+    gap: 6,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#e6e2da',
+  },
 });

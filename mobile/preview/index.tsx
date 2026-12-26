@@ -77,7 +77,7 @@ function Forge() {
           show={show}
           disabled={busy || error}
           onComplete={() => load(day.date)}
-          onOpen={openMission}
+          onCalendar={() => go('Calendário')}
         />
       )}
       {day && section === 'Calendário' && (

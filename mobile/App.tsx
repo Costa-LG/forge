@@ -1,5 +1,4 @@
 import React from 'react';
-import { type ScrollView } from 'react-native';
 import { type Section, usePractice } from './practice';
 import { Card } from './components/atoms/Card';
 import { PracticeStatus } from './components/molecules/PracticeStatus';
@@ -15,11 +14,6 @@ export default function App() {
   const [section, select] = React.useState<Section>('Hoje');
   const [menu, setMenu] = React.useState(false);
   const [illustration, setIllustration] = React.useState(true);
-  const scroll = React.useRef<ScrollView>(null);
-  function openMission() {
-    go('Hoje');
-    scroll.current?.scrollTo({ y: 0 });
-  }
   function go(target: Section) {
     select(target);
     setMenu(false);
@@ -28,7 +22,6 @@ export default function App() {
     <AppLayout
       section={section}
       go={go}
-      scroll={scroll}
       menu={menu}
       onToggle={() => setMenu(!menu)}
       xp={day?.xp}
@@ -38,13 +31,13 @@ export default function App() {
         <Today
           day={day}
           illustration={illustration}
-          onOpen={openMission}
+          onCalendar={() => go('Calendário')}
           onComplete={busy || error ? undefined : () => load(day.date)}
         />
       )}
       {day && section === 'Calendário' && (
         <Card>
-          <Calendar day={day} onOpen={openMission} />
+          <Calendar day={day} onOpen={() => go('Hoje')} />
         </Card>
       )}
       {day && section === 'Perfil' && <Profile day={day} />}

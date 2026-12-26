@@ -103,3 +103,22 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   expect(screen.getByText('Concluir missão')).toBeVisible();
   expect(request).toHaveBeenCalledTimes(1);
 });
+
+it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', async () => {
+  request.mockResolvedValueOnce(reply({ ...today, history: ['2026-12-11'] }));
+  render(<App />);
+  const date = await screen.findByLabelText('11/12/2026, treino concluído');
+  fireEvent.press(date);
+  expect(screen.queryByText('Fechar')).toBeNull();
+  expect(screen.queryByText(/de treino no mês/)).toBeNull();
+  fireEvent(date, 'pointerEnter', { nativeEvent: { pointerType: 'mouse' } });
+  expect(screen.getByText('11/12/2026')).toBeVisible();
+  expect(screen.getByText('✓ 100 XP')).toBeVisible();
+  expect(screen.getAllByText('Cilindros em perspectiva')).toHaveLength(2);
+  fireEvent(date, 'pointerLeave');
+  expect(screen.queryByText('✓ 100 XP')).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Abrir calendário' }));
+  expect(screen.queryByText(/de treino no mês/)).toBeNull();
+  fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
+  expect(screen.getByText('Fechar')).toBeVisible();
+});

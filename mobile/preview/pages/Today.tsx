@@ -3,13 +3,13 @@ import { Mission } from '../organisms/Mission';
 import { History } from '../organisms/History';
 
 export function Today({
-  onOpen,
+  onCalendar,
   ...mission
-}: React.ComponentProps<typeof Mission> & { onOpen: () => void }) {
+}: React.ComponentProps<typeof Mission> & { onCalendar: () => void }) {
   return (
     <div className="panels">
       <Mission {...mission} />
-      <History day={mission.day} onOpen={onOpen} />
+      <History day={mission.day} onCalendar={onCalendar} />
     </div>
   );
 }
