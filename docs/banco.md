@@ -45,10 +45,16 @@ disponíveis ainda não permitirem associar um exercício documentado.
 O inventário acompanha o seed e aponta materiais inacessíveis e itens cuja
 fundamentação ainda precisa ser verificada.
 
-A descrição do tópico deve explicar seu escopo e as fontes usadas para montá-lo. O esquema previsto
-inclui campos de texto anuláveis para referências bibliográficas nas demais
-tabelas. A validação do seed verifica a fundamentação do material novo,
-inclusive quando um exercício reutiliza uma habilidade existente.
+Os exercícios e habilidades do catálogo inicial são dados simulados. O
+agente deve excluí-los da curadoria. A seleção parte das grades, obras e
+atividades pesquisadas. Se uma fonte abordar um conceito de mesmo nome, o
+agente deve defini-lo a partir da fonte, sem herdar o registro simulado
+ou seus vínculos.
+
+A descrição do tópico deve explicar seu escopo e as fontes usadas para
+montá-lo. O esquema previsto inclui campos de texto anuláveis para referências
+bibliográficas nas demais tabelas. A validação do seed verifica a
+fundamentação de cada habilidade e exercício incluído.
 
 - Cada habilidade precisa de pelo menos um livro consultado. Identifique a
   obra e o capítulo, seção ou páginas pertinentes e explique o que a passagem
