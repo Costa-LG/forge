@@ -76,3 +76,12 @@ documentada. Se duas disciplinas exigem o mesmo exercício, cada vínculo
 guarda sua fonte e ambos apontam para um único exercício do catálogo.
 Uma habilidade comum a duas disciplinas, por si só, não permite atribuir
 a ambas os mesmos exercícios.
+
+A grade Forge admite pré-requisitos obrigatórios entre disciplinas. Uma
+disciplina sem pré-requisitos fica disponível desde o início. Quando houver
+pré-requisitos, o fluxograma mostra quais disciplinas precisam ser concluídas
+e libera a disciplina dependente após a conclusão de todas elas. A ordem de
+apresentação, sozinha, não cria uma dependência. O seed deve rejeitar ciclos
+de pré-requisitos, pois impediriam o avanço na grade.
+
+O critério de conclusão de uma disciplina ainda está em discussão.
