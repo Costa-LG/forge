@@ -173,6 +173,10 @@ p {
   border-radius: 50%;
   border: 2px solid #ad3a16;
 }
+.history td .trained,
+.history td > span.p-disabled {
+  opacity: 0.6;
+}
 .history td .current {
   background: #ad3a16;
   color: white;
@@ -181,7 +185,11 @@ p {
 .training {
   width: min(22rem, 94vw);
 }
+.training p.earned {
+  color: #167348;
+}
 .training p {
+  font-weight: 700;
   margin: 0 0 1rem;
 }
 .training .p-button {

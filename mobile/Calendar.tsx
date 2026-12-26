@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { type Day, format, path, trainingSummary } from './practice';
+import { type Day, format, path, calendarReward } from './practice';
 
 export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
   const { date: today, history } = day;
   const [selected, setSelected] = useState<string>();
+  const reward = calendarReward(day, selected);
   const [offset, setOffset] = useState(0);
   const [year, month] = today.split('-').map(Number);
   const first = new Date(year, month - 1 + offset, 1);
@@ -51,13 +52,19 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
               {n > 0 && (
                 <Pressable
                   accessibilityRole="button"
+                  disabled={date < today && !done}
                   onPress={() => setSelected(date)}
                   accessibilityLabel={
                     format(date) +
                     (date === today ? ', hoje' : '') +
                     (done ? ', treino concluído' : '')
                   }
-                  style={[s.day, done && s.done, date === today && s.today]}
+                  style={[
+                    s.day,
+                    date < today && s.past,
+                    done && s.done,
+                    date === today && s.today,
+                  ]}
                 >
                   <Text style={[s.number, date === today && s.current]}>
                     {n}
@@ -81,7 +88,9 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
           <View style={s.backdrop}>
             <View style={s.popup} accessibilityViewIsModal>
               <Text style={s.title}>{format(selected)}</Text>
-              <Text style={s.number}>{trainingSummary(day, selected)}</Text>
+              <Text style={[s.reward, reward.earned && s.earned]}>
+                {reward.label}
+              </Text>
               <Pressable
                 accessibilityRole="link"
                 onPress={() => {
@@ -137,6 +146,9 @@ const s = StyleSheet.create({
     borderRadius: 16,
   },
   number: { color: '#192d33' },
+  past: { opacity: 0.6 },
+  reward: { fontWeight: '700', color: '#192d33', fontSize: 16 },
+  earned: { color: '#167348' },
   done: { borderWidth: 2, borderColor: '#ad3a16' },
   today: { backgroundColor: '#ad3a16' },
   current: { fontWeight: '800', color: 'white' },

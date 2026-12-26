@@ -27,7 +27,7 @@ import {
   path,
   instructions,
   format,
-  trainingSummary,
+  calendarReward,
 } from '../practice';
 
 const months =
@@ -69,6 +69,7 @@ function isoDate(year: number, month: number, day: number) {
 }
 function History({ day, onOpen }: { day: Day; onOpen: () => void }) {
   const [selected, setSelected] = useState<string>();
+  const reward = calendarReward(day, selected);
   const [view, setView] = useState(asDate(day.date));
   function renderDate(d: { year: number; month: number; day: number }) {
     const date = isoDate(d.year, d.month, d.day);
@@ -86,6 +87,15 @@ function History({ day, onOpen }: { day: Day; onOpen: () => void }) {
       </span>
     );
   }
+  const year = view.getFullYear();
+  const month = view.getMonth();
+  const disabledDates: Date[] = [];
+  const days = new Date(year, month + 1, 0).getDate();
+  for (let n = 1; n <= days; n++) {
+    const date = isoDate(year, month, n);
+    if (date < day.date && !day.history.includes(date))
+      disabledDates.push(asDate(date));
+  }
   const dates = day.history.map(asDate);
   const count = dates.filter(
     d =>
@@ -97,6 +107,7 @@ function History({ day, onOpen }: { day: Day; onOpen: () => void }) {
       <h3>Seu ritmo</h3>
       <Calendar
         inline
+        disabledDates={disabledDates}
         onChange={({ value }) => {
           if (value)
             setSelected(
@@ -115,7 +126,7 @@ function History({ day, onOpen }: { day: Day; onOpen: () => void }) {
         dismissableMask
         className="training"
       >
-        {selected && <p>{trainingSummary(day, selected)}</p>}
+        <p className={reward.earned ? 'earned' : undefined}>{reward.label}</p>
         <Button
           text
           label={path[2]}

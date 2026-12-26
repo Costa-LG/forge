@@ -82,13 +82,17 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   if (menu) fireEvent.press(menu);
   fireEvent.press(screen.getByText('Calendário'));
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
-  expect(screen.getByText('Treino concluído · +100 XP')).toBeVisible();
+  expect(screen.getByText('✓ +100 XP')).toHaveStyle({ color: '#167348' });
   fireEvent.press(screen.getByText('Fechar'));
-  fireEvent.press(screen.getByLabelText('24/12/2026'));
-  expect(screen.getByText('Sem treino registrado · 0 XP')).toBeVisible();
+  const missed = screen.getByLabelText('24/12/2026');
+  expect(missed).toBeDisabled();
+  fireEvent.press(missed);
+  expect(screen.queryByText('Fechar')).toBeNull();
+  fireEvent.press(screen.getByLabelText('25/12/2026, hoje'));
+  expect(screen.getByText('+100 XP')).toBeVisible();
   fireEvent.press(screen.getByText('Fechar'));
   fireEvent.press(screen.getByLabelText('26/12/2026'));
-  expect(screen.getByText('Treino previsto · +100 XP possíveis')).toBeVisible();
+  expect(screen.getByText('+100 XP')).toBeVisible();
   fireEvent.press(
     screen.getByRole('link', { name: 'Cilindros em perspectiva' }),
   );
