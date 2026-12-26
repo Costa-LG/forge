@@ -10,6 +10,9 @@ proficiência. O grau **Mestre** corresponde a **10.000 horas** acumuladas.
 O XP mede consistência. A curva de XP é não linear e cada avanço exige mais
 XP que o anterior. Horas e XP, por si só, não comprovam domínio.
 
+A [revisão da plataforma](plataforma.md) propõe separar níveis de prática e
+evidências de competência. A mudança de significado depende de aprovação.
+
 ## Curva proposta para teste
 
 A proposta do agente aprendizagem distribui as 10.000 horas em **200 níveis**.
@@ -72,15 +75,13 @@ duração variável e dias com mais de um exercício.
 
 ## Como avaliar a proposta
 
-As 5 horas iniciais e os 200 níveis são hipóteses de produto. As 30 horas
-mencionadas anteriormente eram um exemplo. Um [estudo de cinco meses com
-42 estudantes de arte](https://lirias.kuleuven.be/2790010) observou avanços
-diferentes entre tarefas. A [revisão de Soderstrom e Bjork](https://pubmed.ncbi.nlm.nih.gov/25910388/)
-distingue desempenho durante o treino, retenção e transferência. Esses
-trabalhos orientam a avaliação, sem estabelecer horas universais de domínio.
+As 5 horas iniciais e os 200 níveis são hipóteses de produto. Compare o
+ritmo de recompensas com a frequência real de cada exercício. Com três
+sessões de dez minutos por semana, o primeiro avanço leva dez semanas.
+Ao alternar dois exercícios equivalentes, o tempo fica dividido mesmo que
+a pessoa aplique a mesma habilidade em ambos.
 
-Aplique o [teste de cilindros](aprendizagem.md#exemplo-de-avaliação) antes
-do treino e ao acumular 5 e 10 horas. Compare o alinhamento imediato com
-a repetição após 48 horas e com o desenho de latas em ângulos inéditos.
-Se a melhora desaparecer repetidamente após o intervalo, reveja o treino
-e o uso do termo “adquirida” no nível 1 antes de fixar a curva.
+Avalie a utilidade da curva para motivação separadamente das
+[evidências de aprendizagem](aprendizagem.md). A curva sozinha não permite
+prever quando a pessoa conseguirá executar uma tarefa nova ou retomá-la
+após um intervalo.

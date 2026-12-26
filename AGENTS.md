@@ -9,6 +9,7 @@ Consulte os tópicos relevantes antes de propor ou implementar mudanças.
 Registre decisões aprovadas no documento do assunto e atualize este índice
 quando criar um tópico.
 
+- [Proposta de revisão da plataforma e piloto](docs/plataforma.md)
 - [Progressão, XP e proficiência](docs/progressao.md)
 - [Planejamento e duração dos treinos](docs/planejamento.md)
 - [Aprendizagem, prática e retenção com o agente `aprendizagem`](docs/aprendizagem.md)
