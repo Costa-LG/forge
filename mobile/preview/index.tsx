@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { addLocale, locale } from 'primereact/api';
 import 'primereact/resources/themes/lara-light-teal/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 import './styles.css';
-import { type Section, usePractice } from '../practice';
+import { type Section, sections, usePractice } from '../practice';
 import { PracticeStatus } from './molecules/PracticeStatus';
 import { History } from './organisms/History';
 import { AppLayout } from './templates/AppLayout';
@@ -42,15 +42,33 @@ addLocale('pt-BR', {
 });
 locale('pt-BR');
 
+function sectionFromAddress(): Section {
+  return (
+    sections.find(
+      label =>
+        '#' + encodeURIComponent(label.toLowerCase()) === window.location.hash,
+    ) ?? 'Hoje'
+  );
+}
+
 function Forge() {
   const { day, busy, error, load } = usePractice();
-  const [section, setSection] = useState<Section>('Hoje');
+  const [section, setSection] = useState(sectionFromAddress);
   const [open, setOpen] = useState(false);
   const [show, setShow] = useState(
     window.localStorage.getItem('illustration') !== 'false',
   );
+  useEffect(() => {
+    function syncSection() {
+      setSection(sectionFromAddress());
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', syncSection);
+    return () => window.removeEventListener('hashchange', syncSection);
+  }, []);
+
   function go(label: Section) {
-    setSection(label);
+    window.location.hash = label.toLowerCase();
     setOpen(false);
     window.scrollTo(0, 0);
   }

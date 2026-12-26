@@ -155,14 +155,6 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
                 </Pressable>
               ))}
           </View>
-          <Text style={shared.body}>
-            {grade.kind === 'forge'
-              ? grade.description
-              : [grade.name, grade.country, grade.version]
-                  .filter(Boolean)
-                  .join(' · ')}
-          </Text>
-          <Citation value={grade.source} />
           <Text style={s.caption}>
             {grade.kind === 'forge'
               ? 'Sequência sugerida · selecione um tópico para ver a prática.'
@@ -226,6 +218,14 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
               </View>
             ))}
           </View>
+          <Text style={shared.body}>
+            {grade.kind === 'forge'
+              ? grade.description
+              : [grade.name, grade.country, grade.version]
+                  .filter(Boolean)
+                  .join(' · ')}
+          </Text>
+          <Citation value={grade.source} />
           {subject && (
             <Modal
               visible
