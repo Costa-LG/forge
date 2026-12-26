@@ -61,3 +61,18 @@ inclusive quando um exercício reutiliza uma habilidade existente.
 - O agente pode traduzir ou reescrever o enunciado preservando a tarefa e
   as condições especificadas. Identifique estimativas de duração feitas pelo
   Forge. Exercícios criados pelo agente exigem pedido explícito do usuário.
+
+### Grade de estudo do Forge
+
+Ao abrir o fluxograma de um tópico, a pessoa vê primeiro a grade de estudo
+do Forge. O agente organiza essa grade a partir das disciplinas pesquisadas.
+Cada disciplina da grade Forge aponta para as disciplinas de origem que
+contribuíram para sua composição. A pessoa também pode abrir cada grade
+original e consultar sua instituição, curso, versão e períodos, conforme
+disponíveis na fonte.
+
+O vínculo entre disciplina e exercício registra onde a atividade foi
+documentada. Se duas disciplinas exigem o mesmo exercício, cada vínculo
+guarda sua fonte e ambos apontam para um único exercício do catálogo.
+Uma habilidade comum a duas disciplinas, por si só, não permite atribuir
+a ambas os mesmos exercícios.
