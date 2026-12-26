@@ -88,18 +88,22 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen: () => void }) {
           <View style={s.backdrop}>
             <View style={s.popup} accessibilityViewIsModal>
               <Text style={s.title}>{format(selected)}</Text>
-              <Text style={[s.reward, reward.earned && s.earned]}>
-                {reward.label}
-              </Text>
-              <Pressable
-                accessibilityRole="link"
-                onPress={() => {
-                  setSelected(undefined);
-                  onOpen();
-                }}
-              >
-                <Text style={s.exercise}>{path[2]}</Text>
-              </Pressable>
+              <View style={s.training}>
+                <Pressable
+                  style={s.link}
+                  accessibilityRole="link"
+                  onPress={() => {
+                    setSelected(undefined);
+                    onOpen();
+                  }}
+                >
+                  <Text style={s.exercise}>{path[2]}</Text>
+                </Pressable>
+                <Text style={[s.reward, reward.earned && s.earned]}>
+                  {reward.earned ? '✓ ' : ''}
+                  {reward.label}
+                </Text>
+              </View>
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setSelected(undefined)}
@@ -147,8 +151,18 @@ const s = StyleSheet.create({
   },
   number: { color: '#192d33' },
   past: { opacity: 0.6 },
-  reward: { fontWeight: '700', color: '#192d33', fontSize: 16 },
-  earned: { color: '#167348' },
+  training: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  link: { flexShrink: 1 },
+  reward: {
+    fontWeight: '700',
+    color: '#a33816',
+    backgroundColor: '#fce6d7',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+    overflow: 'hidden',
+  },
+  earned: { color: '#167348', backgroundColor: '#dcfce7' },
   done: { borderWidth: 2, borderColor: '#ad3a16' },
   today: { backgroundColor: '#ad3a16' },
   current: { fontWeight: '800', color: 'white' },
@@ -164,12 +178,11 @@ const s = StyleSheet.create({
     padding: 20,
     borderRadius: 16,
     gap: 12,
-    maxWidth: 340,
+    maxWidth: 400,
     width: '100%',
   },
   exercise: {
     color: '#ad3a16',
-    textDecorationLine: 'underline',
     fontWeight: '700',
     paddingVertical: 8,
   },

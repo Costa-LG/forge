@@ -183,19 +183,25 @@ p {
   font-weight: 700;
 }
 .training {
-  width: min(22rem, 94vw);
+  width: min(26rem, 94vw);
 }
-.training p.earned {
+.exercise-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.exercise-row .p-tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.exercise-row .earned {
   color: #167348;
+  background: #dcfce7;
 }
-.training p {
-  font-weight: 700;
-  margin: 0 0 1rem;
-}
-.training .p-button {
+.exercise-row .p-button {
   padding: 0;
+  text-align: left;
   color: #ad3a16;
-  text-decoration: underline;
 }
 .p-divider.p-divider-horizontal {
   margin: 0;

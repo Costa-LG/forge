@@ -82,7 +82,7 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   if (menu) fireEvent.press(menu);
   fireEvent.press(screen.getByText('Calendário'));
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
-  expect(screen.getByText('✓ +100 XP')).toHaveStyle({ color: '#167348' });
+  expect(screen.getByText('✓ 100 XP')).toHaveStyle({ color: '#167348' });
   fireEvent.press(screen.getByText('Fechar'));
   const missed = screen.getByLabelText('24/12/2026');
   expect(missed).toBeDisabled();

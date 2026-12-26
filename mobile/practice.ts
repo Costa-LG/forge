@@ -55,5 +55,5 @@ export function usePractice() {
 
 export function calendarReward(day: Day, date?: string) {
   const earned = !!date && day.history.includes(date);
-  return { earned, label: `${earned ? '✓ ' : ''}+${day.reward} XP` };
+  return { earned, label: `${earned ? '' : '+'}${day.reward} XP` };
 }

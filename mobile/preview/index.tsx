@@ -126,17 +126,22 @@ function History({ day, onOpen }: { day: Day; onOpen: () => void }) {
         dismissableMask
         className="training"
       >
-        <p className={reward.earned ? 'earned' : undefined}>{reward.label}</p>
-        <Button
-          text
-          label={path[2]}
-          icon="pi pi-arrow-right"
-          iconPos="right"
-          onClick={() => {
-            setSelected(undefined);
-            onOpen();
-          }}
-        />
+        <div className="exercise-row">
+          <Button
+            text
+            label={path[2]}
+            onClick={() => {
+              setSelected(undefined);
+              onOpen();
+            }}
+          />
+          <Tag
+            rounded
+            className={reward.earned ? 'earned' : undefined}
+            icon={reward.earned ? 'pi pi-check' : 'pi pi-bolt'}
+            value={reward.label}
+          />
+        </div>
       </Dialog>
       <Divider />
       <Tag
