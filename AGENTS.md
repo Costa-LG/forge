@@ -3,18 +3,15 @@
 Backend em Go e aplicativo em React Native com TypeScript estrito, sem Expo.
 Uso pessoal para prática de habilidades, começando por desenho. Não invente requisitos de produto.
 
-## Decisões de produto para a evolução do Forge
+## Referências por tópico
 
-- O Forge planeja os treinos. Futuramente, um agente criará o plano de estudos.
-- Cada exercício tem níveis próprios que avançam com o tempo de prática
-  acumulado. No nível 1, a habilidade aparece como adquirida no perfil.
-  Os níveis seguintes representam graus estimados de proficiência.
-- A curva de XP é não linear. Cada avanço exige mais XP que o anterior.
-  O grau Mestre corresponde a 5.000 horas de prática acumulada.
-- Por enquanto, o XP mede consistência. A relação entre XP e tempo de
-  prática, a fórmula da curva e o número de níveis ainda estão em aberto.
-- As 30 horas para o nível 1 foram apenas um exemplo. Uma hora é a duração
-  média prevista para os exercícios, sem garantia de tempo praticado.
+Consulte os tópicos relevantes antes de propor ou implementar mudanças.
+Registre decisões aprovadas no documento do assunto e atualize este índice
+quando criar um tópico.
+
+- [Progressão, XP e proficiência](docs/progressao.md)
+- [Planejamento e duração dos treinos](docs/planejamento.md)
+- [Funcionamento atual, execução e testes](README.md)
 
 ## Autonomia
 
