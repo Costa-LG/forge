@@ -1,8 +1,9 @@
 # Forge
 
-Base de desenvolvimento para Go e React Native sem Expo. O repositório contém
-as instruções do Codex e as verificações locais. A API e o aplicativo ainda
-serão criados.
+Ferramenta pessoal de prática de desenho. Para iniciar só a API, execute
+`cd backend && go run .` (Go 1.23+). Consulte `GET /api/today` e registre
+a conclusão com `PUT /api/days/AAAA-MM-DD` usando a data retornada.
+O servidor usa a data local e grava o histórico em `backend/data/days/`.
 
 ## Verificar uma mudança
 

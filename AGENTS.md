@@ -1,7 +1,7 @@
 # Forge
 
 Backend em Go e aplicativo em React Native com TypeScript estrito, sem Expo.
-O domínio ainda está em aberto. Não invente requisitos de produto.
+Uso pessoal para prática de habilidades, começando por desenho. Não invente requisitos de produto.
 
 ## Autonomia
 
