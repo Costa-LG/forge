@@ -6,7 +6,7 @@ vez. Estes valores são provisórios. A conclusão é autodeclarada.
 
 ## Testar no navegador
 
-Use Go 1.23+, Node 22.13+ da série 22, npm e GNU Make. Na raiz, execute
+Use Go 1.23+ com CGO e compilador C, Node 22.13+ da série 22, npm e GNU Make. Na raiz, execute
 
 ```sh
 cd mobile && npm ci && cd ..
@@ -55,11 +55,14 @@ usando a data retornada. O corpo opcional `{"minutes":60}` aceita de 1 a
 registra apenas o dia para o XP, sem atribuir tempo. As duas rotas retornam
 os totais acumulados `minutes` e `skillSeconds` (segundos por habilidade).
 
-O servidor escuta apenas em loopback e usa o dia
-local do computador. Cada conclusão cria uma pasta em `backend/data/days/`,
-fora do Git. O arquivo `session.json` da pasta guarda exercício, duração e
-créditos calculados na conclusão. Pastas antigas sem esse arquivo continuam
-valendo para o histórico e o XP. Não há conta, sincronização externa nem avaliação de desenhos.
+A API aceita também `{"exerciseId":"cilindros","minutes":60}`. O identificador
+deve existir no catálogo. Sem ele, a missão continua sendo cilindros.
+Há uma conclusão por dia no total, independentemente do tópico.
+
+O servidor escuta apenas em loopback e usa o dia local do computador.
+Na primeira execução cria o [banco SQLite](docs/banco.md) vazio de treinos
+em `backend/data/forge.db`. As pastas de teste em `backend/data/days/`
+são ignoradas. Não há conta, sincronização externa nem avaliação de desenhos.
 
 ## Componentes do frontend
 
@@ -98,7 +101,7 @@ ser executada separadamente.
 
 | Diretório | Comando | Requisitos |
 | --- | --- | --- |
-| `backend/` | `make check-backend` | Módulo Go com código, `go vet`, `go test` e `gofmt` |
+| `backend/` | `make check-backend` | Go com CGO e compilador C, `go vet`, `go test` e `gofmt` |
 | `mobile/` | `make check-mobile` | Node, dependências instaladas e script `npm run check` com Prettier, ESLint, TypeScript e Jest sem modo interativo |
 
 Ao alterar uma integração nativa, valide o fluxo no aparelho ou emulador

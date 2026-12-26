@@ -13,6 +13,7 @@ quando criar um tópico.
 - [Progressão, XP e proficiência](docs/progressao.md)
 - [Planejamento e duração dos treinos](docs/planejamento.md)
 - [Aprendizagem, prática e retenção com o agente `aprendizagem`](docs/aprendizagem.md)
+- [Banco SQLite, tópicos e catálogo](docs/banco.md)
 - [Funcionamento atual, execução e testes](README.md)
 
 ## Autonomia

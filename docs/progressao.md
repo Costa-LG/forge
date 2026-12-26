@@ -39,7 +39,7 @@ A primeira conclusão do dia fixa os créditos conforme os vínculos daquele
 momento. Alterações do catálogo afetam apenas os próximos treinos. O perfil
 soma os créditos armazenados e arredonda para segundos só na exibição.
 
-O [catálogo atual](../backend/practice.go) tem apenas cilindros, associado
+O [catálogo inicial](../backend/schema.sql) tem apenas cilindros, associado
 às três habilidades acima. Hoje, 60 minutos geram 20 minutos para cada uma.
 A conclusão sem duração mantém o XP diário sem acrescentar tempo ou crédito.
 
