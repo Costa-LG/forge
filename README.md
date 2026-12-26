@@ -35,7 +35,7 @@ a tela Calendário. O círculo cheio indica hoje e os vazados indicam treinos an
 Datas passadas sem treino ficam desativadas. Toque nas demais para ver o exercício
 e o XP. Um ✓ verde indica XP adquirido. O link abre
 a missão em Hoje. Perfil mostra o total de dias e o
-último treino. Fluxograma apresenta a trilha até a missão atual. Configurações
+último treino. Fluxograma apresenta as grades importadas e suas disciplinas. Configurações
 permite ocultar a ilustração. A escolha fica salva no navegador e vale durante
 a sessão no aplicativo nativo.
 
@@ -145,3 +145,36 @@ ln -s ../../.agents/skills/safe-push/scripts/pre-push .git/hooks/pre-push
 
 Se já houver um hook, integre o script preservando a entrada padrão de ambos.
 A revisão de código pelo Codex só ocorre em envios acompanhados pelo agente.
+
+## Curadoria e grades de estudo
+
+Use o agente `curadoria` no Codex com um pedido como “Prepare o seed completo
+de Desenho e seu inventário”. A curadoria analisa as ementas e elabora o
+[plano de estudos](docs/plano-desenho.md) com o agente `aprendizagem`.
+O mapa reúne as três etapas de desenho e permite consultar a fonte de cada atividade.
+O [inventário de Desenho](backend/seeds/desenho.md) documenta o material
+disponível no [seed](backend/seeds/desenho.sql).
+
+Para carregar a grade no SQLite local, execute `make seed-desenho`. Depois,
+`make dev` abre a aplicação e o item Fluxograma exibe primeiro a grade Forge.
+A atualização arquiva as grades de desenho anteriores e preserva as conclusões registradas.
+Selecione uma disciplina para consultar atividades, livros, origens e
+pré-requisitos. A conclusão de uma atividade e a confirmação pessoal de um
+critério ficam registradas por disciplina. A missão diária segue com seu
+próprio registro de prática e XP.
+
+Para conferir outro seed em um banco temporário, execute em `backend/`:
+
+```sh
+go run . -check-seed -seed seeds/desenho.sql
+```
+
+O importador controla a transação e verifica a reaplicação do script,
+as referências e as relações do catálogo. O SQL contém as instruções de
+dados. Para aplicar a um arquivo específico acrescente `-database /caminho/forge.db`
+ao comando de importação. O servidor migra a versão 1 ao abrir o banco.
+`make check` inclui os testes de migração, importação, desbloqueio e interface.
+
+A API expõe `GET /api/curricula`, `PUT /api/subjects/{id}/exercises/{exercise}`
+e `PUT /api/subjects/{id}/approval`. As escritas aceitam repetição e retornam
+204 ao confirmar ou 409 quando a atividade ou disciplina está indisponível.

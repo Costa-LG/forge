@@ -8,6 +8,8 @@ dev:
 
 check-harness:
 	@test -s AGENTS.md
+	@test -s .codex/agents/curadoria.toml
+	@grep -Fxq 'name = "curadoria"' .codex/agents/curadoria.toml
 	@for skill in ponytail ponytail-review grilling domain-modeling diagnosing-bugs safe-push; do \
 		grep -Fxq "name: $$skill" ".agents/skills/$$skill/SKILL.md" || exit 1; \
 	done
@@ -24,3 +26,7 @@ check-backend:
 check-mobile:
 	@test -f mobile/package.json || { echo "Falta mobile/package.json"; exit 1; }
 	cd mobile && npm run check
+
+.PHONY: seed-desenho
+seed-desenho:
+	cd backend && go run . -seed seeds/desenho.sql
