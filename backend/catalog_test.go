@@ -105,7 +105,7 @@ func TestDrawingSeed(t *testing.T) {
 	 JOIN skills p ON p.id=r.parent_skill_id
 	 JOIN skills c ON c.id=r.child_skill_id
 	 WHERE trim(coalesce(r.bibliographic_references,''))<>''`).Scan(&links, &branches, &inputs)
-	if err != nil || links != 6 || branches != 2 || inputs != 3 {
+	if err != nil || links != 10 || branches != 3 || inputs != 4 {
 		t.Fatalf("grafo de desenho: %d vínculos, %d ramificações e %d entradas na análise, erro %v", links, branches, inputs, err)
 	}
 	err = runSeed(db, `INSERT INTO skill_relations (parent_skill_id,child_skill_id)
@@ -116,24 +116,55 @@ func TestDrawingSeed(t *testing.T) {
 	}
 	w := httptest.NewRecorder()
 	api(db, func() string { return "2026-01-02" }).ServeHTTP(w, httptest.NewRequest("GET", "/api/curricula", nil))
+	type skill struct{ Name, ImageURL string }
 	var grades []struct {
-		Kind     string
-		Subjects []struct {
+		Kind, TopicImageURL string
+		Subjects            []struct {
 			ID         string
 			Origins    []struct{ ID string }
-			Activities []struct{ Source string }
+			Skills     []skill
+			Activities []struct {
+				ID, Source, ImageURL string
+				Skills               []skill
+			}
 		}
 	}
 	if err = json.Unmarshal(w.Body.Bytes(), &grades); err != nil {
 		t.Fatal(err)
 	}
-	if len(grades) < 2 || grades[0].Kind != "forge" {
-		t.Fatal("grade Forge ausente")
+	if len(grades) != 7 || grades[0].Kind != "forge" || len(grades[0].Subjects) != 7 {
+		t.Fatal("esperava sete grades, com as sete disciplinas do Forge na primeira")
 	}
+	checkImage := func(name, image string) {
+		t.Helper()
+		if !strings.HasPrefix(image, "https://") {
+			t.Errorf("imagem ausente ou inválida em %s: %q", name, image)
+		}
+	}
+	checkImage("Desenho", grades[0].TopicImageURL)
+	exercises := make(map[string]bool)
+	skills := make(map[string]bool)
 	for _, s := range grades[0].Subjects {
-		if len(s.Origins) == 0 || len(s.Activities) == 0 || s.Activities[0].Source == "" {
+		if len(s.Origins) == 0 || len(s.Activities) == 0 || len(s.Skills) == 0 {
 			t.Fatalf("disciplina incompleta: %s", s.ID)
 		}
+		for _, k := range s.Skills {
+			checkImage(k.Name, k.ImageURL)
+		}
+		for _, a := range s.Activities {
+			if a.Source == "" || len(a.Skills) == 0 {
+				t.Fatalf("atividade incompleta: %s", a.ID)
+			}
+			checkImage(a.ID, a.ImageURL)
+			exercises[a.ID] = true
+			for _, k := range a.Skills {
+				skills[k.Name] = true
+				checkImage(k.Name, k.ImageURL)
+			}
+		}
+	}
+	if len(exercises) != 18 || len(skills) != 9 {
+		t.Fatalf("percurso com %d exercícios e %d habilidades", len(exercises), len(skills))
 	}
 	for _, suffix := range []string{
 		"UPDATE training_sessions SET duration_seconds=1;",

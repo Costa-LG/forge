@@ -46,6 +46,18 @@ Cada linha descreve o que produzir em uma sessão de aproximadamente 60 minutos.
 | 7 · Investigação de ateliê | Faça uma nova versão, mudando uma decisão identificável, como o recorte. Mantenha as outras condições próximas para poder comparar. | Coloque os dois desenhos lado a lado. Aponte o efeito produzido e escolha a ordem das duas versões para a apresentação. Anote por quê. |
 | 8 · Apresentação e crítica | Apresente oralmente a série de dois desenhos. Convide alguém a descrever o que viu primeiro e o que percebeu de diferente. Depois explique a pergunta, a mudança e a sua escolha. Se estudar sozinho, grave sua apresentação e faça uma leitura própria após guardar os trabalhos por um dia. | Registre de quem veio a observação, indique o trecho que a sustenta e escolha uma alteração para testar. Uma semana depois, use o recurso escolhido em outro tema e compare o efeito. |
 
+## Práticas complementares
+
+Escolha uma atividade conforme a dificuldade encontrada e reserve outra sessão para ela. Os tempos dos exercícios de DeRoche vêm do manual. Para os demais, experimente reservar 30 minutos. A conferência e a revisão são sugestões do Forge. As [fontes e os modelos](../backend/seeds/desenho.md#drawing-is-seeing--estados-unidos) também estão nas atividades do fluxograma.
+
+| Depois da sessão | O que praticar | Como conferir e retomar |
+| --- | --- | --- |
+| 1 · Observação e contorno | Meça os nove frascos da foto usando a largura do primeiro como unidade ou contorne os espaços vazios da foto da pia. Reserve 20 minutos por foto. | Confira a contagem ou compare as bordas dos espaços com as dos objetos. Dois dias depois, aplique o mesmo recurso à cópia botânica. |
+| 2 · Valores e volume | Pinte uma folha em tons de cinza. | Compare a luz dos dois lados da nervura. Uma semana depois, procure uma mudança de tom semelhante em outra folha. |
+| 3 · Cor observada | Esboce uma flor a lápis e dê volume às pétalas com aquarela. | Compare as regiões claras e escuras de uma pétala. Na visita seguinte, teste outra flor antes de consultar o estudo anterior. |
+| 4 · Composição | Desenhe o corredor com um ponto de fuga ou a sala com dois. Reserve 30 minutos por vista. | Compare a abertura ao fundo e as inclinações com a foto. Na sessão seguinte, encontre o horizonte de um cômodo real. Se usar o ambiente na série, observe como a altura do horizonte afeta a área de piso visível. |
+| 5 · Figura humana | Represente com hachuras as sombras da mão. | Afaste a folha e confira se os traços mais espessos escureceram a região desejada. No próximo estudo, mude a pose e localize as sombras antes de hachurar. |
+
 ## Como decidir a próxima sessão
 
 Para revisões, use os primeiros dez minutos da sessão agendada ou de outra sessão naquela semana. A comparação mais informativa depende da dúvida que ficou.
