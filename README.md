@@ -9,7 +9,8 @@ vez. Estes valores são provisórios. A conclusão é autodeclarada.
 Use Go 1.23+ com CGO e compilador C, Node 22.13+ da série 22, npm e GNU Make. Na raiz, execute
 
 ```sh
-cd mobile && npm ci && cd ..
+npm ci --prefix mobile
+make seed
 make dev
 ```
 
@@ -155,7 +156,8 @@ O mapa reúne as três etapas de desenho e permite consultar a fonte de cada ati
 O [inventário de Desenho](backend/seeds/desenho.md) documenta o material
 disponível no [seed](backend/seeds/desenho.sql).
 
-Para carregar a grade no SQLite local, execute `make seed-desenho`. Depois,
+Para carregar a grade de desenho no SQLite local, execute `make seed`
+(equivalente a `make seed-desenho`). Depois,
 `make dev` abre a aplicação e o item Fluxograma exibe primeiro a grade Forge.
 A atualização arquiva as grades de desenho anteriores e preserva as conclusões registradas.
 Selecione uma disciplina para consultar atividades, livros, origens e

@@ -27,6 +27,8 @@ check-mobile:
 	@test -f mobile/package.json || { echo "Falta mobile/package.json"; exit 1; }
 	cd mobile && npm run check
 
-.PHONY: seed-desenho
+.PHONY: seed seed-desenho
+seed: seed-desenho
+
 seed-desenho:
 	cd backend && go run . -seed seeds/desenho.sql
