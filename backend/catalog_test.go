@@ -105,7 +105,7 @@ func TestDrawingSeed(t *testing.T) {
 	 JOIN skills p ON p.id=r.parent_skill_id
 	 JOIN skills c ON c.id=r.child_skill_id
 	 WHERE trim(coalesce(r.bibliographic_references,''))<>''`).Scan(&links, &branches, &inputs)
-	if err != nil || links != 10 || branches != 3 || inputs != 4 {
+	if err != nil || links != 14 || branches != 3 || inputs != 4 {
 		t.Fatalf("grafo de desenho: %d vínculos, %d ramificações e %d entradas na análise, erro %v", links, branches, inputs, err)
 	}
 	err = runSeed(db, `INSERT INTO skill_relations (parent_skill_id,child_skill_id)
@@ -132,8 +132,8 @@ func TestDrawingSeed(t *testing.T) {
 	if err = json.Unmarshal(w.Body.Bytes(), &grades); err != nil {
 		t.Fatal(err)
 	}
-	if len(grades) != 5 || grades[0].Kind != "forge" || len(grades[0].Subjects) != 7 {
-		t.Fatal("esperava cinco grades, com as sete disciplinas do Forge na primeira")
+	if len(grades) != 8 || grades[0].Kind != "forge" || len(grades[0].Subjects) != 8 {
+		t.Fatal("esperava oito grades, com as oito disciplinas do Forge na primeira")
 	}
 	checkImage := func(name, image string) {
 		t.Helper()
@@ -163,7 +163,7 @@ func TestDrawingSeed(t *testing.T) {
 			}
 		}
 	}
-	if len(exercises) != 17 || len(skills) != 9 {
+	if len(exercises) != 27 || len(skills) != 14 {
 		t.Fatalf("percurso com %d exercícios e %d habilidades", len(exercises), len(skills))
 	}
 	for _, suffix := range []string{

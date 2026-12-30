@@ -16,13 +16,15 @@ flowchart TB
     E --- C[Cor observada]
     E --- M[Composição]
     E --- H[Figura humana]
+    E --- D[Design de personagens]
+    D -.-> I
     E -.-> P([Projeto])
     P --- I[Investigação de ateliê]
     I -->|produz a série para| A[Apresentação e crítica]
     classDef etapa fill:#24483d,color:#fff,stroke:#24483d
     classDef topico fill:#fff4cd,color:#192d33,stroke:#b5a068
     class F,E,P etapa
-    class O,V,C,M,H,I,A topico
+    class O,V,C,M,H,D,I,A topico
 ```
 
 ## Primeira sessão
@@ -48,7 +50,7 @@ Cada linha descreve o que produzir em uma sessão de aproximadamente 60 minutos.
 
 ## Práticas complementares
 
-Escolha uma atividade conforme a dificuldade encontrada e reserve outra sessão para ela. Os tempos dos exercícios de DeRoche vêm do manual. A conferência e a revisão são sugestões do Forge. As [fontes e os modelos](../backend/seeds/desenho.md#drawing-is-seeing--estados-unidos) também estão nas atividades do fluxograma.
+Escolha uma atividade conforme a dificuldade encontrada e reserve outra sessão para ela. Os tempos dos exercícios de DeRoche vêm do manual. Para os projetos de cor do MIT, experimente reservar de 30 a 60 minutos por atividade, conforme o material. A conferência e a revisão são sugestões do Forge. As [fontes e os modelos](../backend/seeds/desenho.md#drawing-is-seeing--estados-unidos) também estão nas atividades do fluxograma.
 
 | Depois da sessão | O que praticar | Como conferir e retomar |
 | --- | --- | --- |
@@ -56,6 +58,26 @@ Escolha uma atividade conforme a dificuldade encontrada e reserve outra sessão 
 | 2 · Valores e volume | Desenhe cinco esferas, uma por técnica de sombreamento. Reserve 20 minutos. | Compare a posição das sombras e onde cada esfera parece tocar o chão. Uma semana depois, aplique uma das técnicas à fruta da próxima natureza-morta. |
 | 4 · Composição | Desenhe o corredor com um ponto de fuga ou a sala com dois. Reserve 30 minutos por vista. | Compare a abertura ao fundo e as inclinações com a foto. Na sessão seguinte, encontre o horizonte de um cômodo real. Se usar o ambiente na série, observe como a altura do horizonte afeta a área de piso visível. |
 | 5 · Figura humana | Copie o desenho de Van Gogh primeiro a lápis 4H e depois passe às hachuras com 4B. Reserve 45 minutos. | Confira ângulos e proporções antes de sombrear. Compare a direção das hachuras e as áreas mais escuras com a referência. Na próxima visita, aplique as hachuras ao estudo da mão. |
+
+Outros caminhos para as mesmas habilidades
+
+- **Proporção e contorno.** Use o frasco de perfume para praticar uma medida de referência em 30 minutos. No estudo dos sapatos, use 40 minutos para conferir inclinações e o espaço das aberturas. Tente aplicar a mesma conferência a outro objeto dois dias depois. [Frasco, exercício 5.1](https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-1-3/) · [Sapatos, exercício 5.4](https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-4-shoes/)
+- **Interação entre cores.** Compare o mesmo quadrado sobre três fundos. Depois, use contrastes de cor para tornar legíveis as interseções de três letras. Na próxima visita, aplique a comparação a uma área da paleta de um desenho. [MIT, projetos das sessões 2 e 3](https://ocw.mit.edu/courses/es-298-art-of-color-spring-2005/pages/projects/)
+- **Estrutura e iluminação do rosto.** Reserve 20 minutos para a construção do autorretrato em linha e cerca de 120 minutos para trabalhar a luz e a sombra. Guarde a foto da construção para comparar o que as sombras acrescentaram à leitura do volume. [DeRoche, exercícios 9.3](https://openoregon.pressbooks.pub/drawing/chapter/1205/) e [9.4](https://openoregon.pressbooks.pub/drawing/chapter/exercise-9-4-self-portrait/)
+
+## Design de personagens
+
+Use este ramo a partir de qualquer ponto do percurso. Se tiver pouco repertório de figura e composição, comece pelos estudos da mão e dos espaços vazios. O roteiro usa um personagem próprio do início ao fim. As durações são estimativas do Forge para prática em casa.
+
+| Sessão | O que produzir | Como conferir e retomar |
+| --- | --- | --- |
+| 1 · Ficha visual (30 min) | Escreva uma ficha curta e faça esboços de aparência. | Aponte duas escolhas visuais e diga que fato da história ou do cotidiano motivou cada uma. |
+| 2 · Silhuetas (60 min) | Faça de 20 a 30 miniaturas, refine cinco e escolha uma para desenvolver em linha. | Olhe as cinco em tamanho reduzido. Corrija uma sobreposição que esconda um membro ou torne a pose difícil de ler. |
+| 3 · Pose (45 min) | Mostre uma ação ou atitude típica do personagem. | Peça a alguém para descrever a ação antes de ler a ficha. Se estiver só, guarde a pose por um dia e tente descrevê-la ao rever a página. |
+| 4 · Paleta (60 min) | Aplique cores dominantes e de acento, luz e sombra. | Em tamanho reduzido, confira para onde a cor leva seu olhar. Ajuste a área ou o contraste do acento se ele se perder. |
+| 5 · Prancha (duas sessões de 60 min) | Prepare cinco vistas em cores, uma vista extra se houver assimetria importante e quatro a seis esboços de ação. | Alinhe olhos, ombros ou quadris e siga dois traços identificadores pelas vistas. Uma semana depois, esboce uma pose inédita sem abrir a prancha e compare em seguida. |
+
+A ficha, a pose e a prancha vêm do laboratório *Creating Art Assets*, da Cornell University. A exploração de silhuetas e o acabamento em cor vêm do *Comic Book Character Design Camp*, da University of Colorado Denver. [Cornell, Character Design](https://www.cs.cornell.edu/courses/cs3152/2021sp/labs/design2/#character-design) · [Denver, programação e enunciado](https://artsandmedia.ucdenver.edu/docs/librariesprovider27/lynx-camp/comic-book-character-design.pdf)
 
 ## Como decidir a próxima sessão
 
