@@ -48,15 +48,14 @@ Cada linha descreve o que produzir em uma sessão de aproximadamente 60 minutos.
 
 ## Práticas complementares
 
-Escolha uma atividade conforme a dificuldade encontrada e reserve outra sessão para ela. Os tempos dos exercícios de DeRoche vêm do manual. Para os demais, experimente reservar 30 minutos. A conferência e a revisão são sugestões do Forge. As [fontes e os modelos](../backend/seeds/desenho.md#drawing-is-seeing--estados-unidos) também estão nas atividades do fluxograma.
+Escolha uma atividade conforme a dificuldade encontrada e reserve outra sessão para ela. Os tempos dos exercícios de DeRoche vêm do manual. A conferência e a revisão são sugestões do Forge. As [fontes e os modelos](../backend/seeds/desenho.md#drawing-is-seeing--estados-unidos) também estão nas atividades do fluxograma.
 
 | Depois da sessão | O que praticar | Como conferir e retomar |
 | --- | --- | --- |
 | 1 · Observação e contorno | Meça os nove frascos da foto usando a largura do primeiro como unidade ou contorne os espaços vazios da foto da pia. Reserve 20 minutos por foto. | Confira a contagem ou compare as bordas dos espaços com as dos objetos. Dois dias depois, aplique o mesmo recurso à cópia botânica. |
-| 2 · Valores e volume | Pinte uma folha em tons de cinza. | Compare a luz dos dois lados da nervura. Uma semana depois, procure uma mudança de tom semelhante em outra folha. |
-| 3 · Cor observada | Esboce uma flor a lápis e dê volume às pétalas com aquarela. | Compare as regiões claras e escuras de uma pétala. Na visita seguinte, teste outra flor antes de consultar o estudo anterior. |
+| 2 · Valores e volume | Desenhe cinco esferas, uma por técnica de sombreamento. Reserve 20 minutos. | Compare a posição das sombras e onde cada esfera parece tocar o chão. Uma semana depois, aplique uma das técnicas à fruta da próxima natureza-morta. |
 | 4 · Composição | Desenhe o corredor com um ponto de fuga ou a sala com dois. Reserve 30 minutos por vista. | Compare a abertura ao fundo e as inclinações com a foto. Na sessão seguinte, encontre o horizonte de um cômodo real. Se usar o ambiente na série, observe como a altura do horizonte afeta a área de piso visível. |
-| 5 · Figura humana | Represente com hachuras as sombras da mão. | Afaste a folha e confira se os traços mais espessos escureceram a região desejada. No próximo estudo, mude a pose e localize as sombras antes de hachurar. |
+| 5 · Figura humana | Copie o desenho de Van Gogh primeiro a lápis 4H e depois passe às hachuras com 4B. Reserve 45 minutos. | Confira ângulos e proporções antes de sombrear. Compare a direção das hachuras e as áreas mais escuras com a referência. Na próxima visita, aplique as hachuras ao estudo da mão. |
 
 ## Como decidir a próxima sessão
 

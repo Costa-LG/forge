@@ -132,8 +132,8 @@ func TestDrawingSeed(t *testing.T) {
 	if err = json.Unmarshal(w.Body.Bytes(), &grades); err != nil {
 		t.Fatal(err)
 	}
-	if len(grades) != 7 || grades[0].Kind != "forge" || len(grades[0].Subjects) != 7 {
-		t.Fatal("esperava sete grades, com as sete disciplinas do Forge na primeira")
+	if len(grades) != 5 || grades[0].Kind != "forge" || len(grades[0].Subjects) != 7 {
+		t.Fatal("esperava cinco grades, com as sete disciplinas do Forge na primeira")
 	}
 	checkImage := func(name, image string) {
 		t.Helper()
@@ -163,11 +163,12 @@ func TestDrawingSeed(t *testing.T) {
 			}
 		}
 	}
-	if len(exercises) != 18 || len(skills) != 9 {
+	if len(exercises) != 17 || len(skills) != 9 {
 		t.Fatalf("percurso com %d exercícios e %d habilidades", len(exercises), len(skills))
 	}
 	for _, suffix := range []string{
 		"UPDATE training_sessions SET duration_seconds=1;",
+		"UPDATE exercises SET archived=1 WHERE id='des-botanica';",
 		"UPDATE skills SET bibliographic_references=NULL WHERE legacy_name IS NULL;",
 		"UPDATE topics SET name=name || '!' WHERE id='desenho';",
 	} {

@@ -71,7 +71,13 @@ func initialize(db *sql.DB) error {
 			PRAGMA user_version=4;`); err != nil {
 			return err
 		}
+		fallthrough
 	case 4:
+		if _, err := tx.Exec(`ALTER TABLE exercises ADD COLUMN archived INTEGER NOT NULL DEFAULT 0 CHECK(archived IN (0,1));
+			PRAGMA user_version=5;`); err != nil {
+			return err
+		}
+	case 5:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}
@@ -87,7 +93,7 @@ func saveDay(db *sql.DB, day, exercise string, minutes int) error {
 	}
 	defer tx.Rollback()
 	var id string
-	if err := tx.QueryRow("SELECT id FROM exercises WHERE id=?", exercise).Scan(&id); err != nil {
+	if err := tx.QueryRow("SELECT id FROM exercises WHERE id=? AND archived=0", exercise).Scan(&id); err != nil {
 		return err
 	}
 	var locked bool

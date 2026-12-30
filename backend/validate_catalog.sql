@@ -21,6 +21,9 @@ WITH RECURSIVE skill_paths (start_id, end_id) AS (
  UNION ALL SELECT 'Disciplina Forge sem origem ou atividade obrigatória',s.id FROM curated s WHERE s.kind='forge' AND
  (NOT EXISTS(SELECT 1 FROM subject_origins o JOIN curated r ON r.id=o.origin_id WHERE o.subject_id=s.id AND r.kind='source' AND r.topic_id=s.topic_id)
  OR NOT EXISTS(SELECT 1 FROM subject_exercises WHERE subject_id=s.id AND required=1))
+ UNION ALL SELECT 'Atividade obrigatória arquivada',e.id FROM subject_exercises l
+ JOIN exercises e ON e.id=l.exercise_id JOIN subjects s ON s.id=l.subject_id JOIN curricula c ON c.id=s.curriculum_id
+ WHERE e.archived=1 AND l.required=1 AND c.kind='forge' AND c.archived=0
  UNION ALL SELECT 'Origem incompatível',o.subject_id FROM subject_origins o JOIN curated s ON s.id=o.subject_id
  JOIN curated r ON r.id=o.origin_id WHERE s.kind<>'forge' OR r.kind<>'source' OR r.topic_id<>s.topic_id
  UNION ALL SELECT 'Disciplina de origem sem referência',id FROM curated WHERE kind='source' AND trim(coalesce(bibliographic_references,''))=''

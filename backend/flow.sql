@@ -11,7 +11,7 @@ SELECT json_group_array(json_object(
             'origins', json((
                 SELECT json_group_array(json_object('id', o.id, 'name', o.name, 'grade', g.name))
                 FROM subject_origins l JOIN subjects o ON o.id=l.origin_id
-                JOIN curricula g ON g.id=o.curriculum_id WHERE l.subject_id=s.id
+                JOIN curricula g ON g.id=o.curriculum_id WHERE l.subject_id=s.id AND g.archived=0
             )),
             'requires', json((
                 SELECT json_group_array(json_object(
@@ -36,7 +36,7 @@ SELECT json_group_array(json_object(
                     'done', EXISTS(SELECT 1 FROM completed_activities d
                                    WHERE d.subject_id=s.id AND d.exercise_id=e.id)
                 ) ORDER BY l.required DESC, e.name)
-                FROM subject_exercises l JOIN exercises e ON e.id=l.exercise_id WHERE l.subject_id=s.id
+                FROM subject_exercises l JOIN exercises e ON e.id=l.exercise_id WHERE l.subject_id=s.id AND e.archived=0
             ))
         ) ORDER BY s.position, s.id)
         FROM subjects s JOIN subject_access p ON p.id=s.id WHERE s.curriculum_id=c.id

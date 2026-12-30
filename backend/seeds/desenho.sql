@@ -2,10 +2,14 @@
 
 -- O catálogo anterior pode ter conclusões e sessões vinculadas.
 UPDATE curricula SET archived=1
- WHERE topic_id='desenho' AND id IN ('des-forge','des-usp','des-ou','des-uk');
+ WHERE topic_id='desenho' AND id IN ('des-forge','des-usp','des-ou','des-uk','des-arteaga','des-maciel');
+
+-- As práticas substituídas permanecem disponíveis para o histórico.
+UPDATE exercises SET archived=1
+ WHERE id IN ('des-mao-hachura','des-folha-maciel','des-flor-maciel');
 
 INSERT INTO topics (id, name, description, bibliographic_references, image_url) VALUES
-    ('desenho', 'Desenho', 'Do contorno observado à apresentação de uma série própria. Os fundamentos da CAFA, as oficinas da Faculdade de Educação da Universidade de Tóquio e a investigação de ateliê do RCA orientam o percurso. Amplie os estudos com as propostas de David DeRoche, Alvaro Arteaga e Paulina Maciel.', 'https://www.cafa.edu.cn/st/2018/10319459.htm · https://catalog.he.u-tokyo.ac.jp/detail?code=09269927&year=2026 · https://www.rca.ac.uk/documents2/1491/2026-27-rca-ma-painting-programme-specification.pdf · https://openoregon.pressbooks.pub/drawing/ · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela', 'https://images.metmuseum.org/CRDImages/dp/web-large/DP-37113-001.jpg')
+    ('desenho', 'Desenho', 'Do contorno observado à apresentação de uma série própria. Os fundamentos da CAFA, as oficinas da Faculdade de Educação da Universidade de Tóquio e a investigação de ateliê do RCA orientam o percurso. Amplie os estudos com as propostas de David DeRoche.', 'https://www.cafa.edu.cn/st/2018/10319459.htm · https://catalog.he.u-tokyo.ac.jp/detail?code=09269927&year=2026 · https://www.rca.ac.uk/documents2/1491/2026-27-rca-ma-painting-programme-specification.pdf · https://openoregon.pressbooks.pub/drawing/', 'https://images.metmuseum.org/CRDImages/dp/web-large/DP-37113-001.jpg')
 ON CONFLICT (id) DO UPDATE SET
     name = excluded.name,
     description = excluded.description,
@@ -13,13 +17,11 @@ ON CONFLICT (id) DO UPDATE SET
     image_url = excluded.image_url;
 
 INSERT INTO curricula (id, topic_id, name, kind, institution, country, version, bibliographic_references) VALUES
-    ('des-mapa', 'desenho', 'Percurso de desenho', 'forge', 'Forge', NULL, '2026', 'O percurso do Forge reúne três programas universitários, um manual aberto e dois cursos de desenho.'),
+    ('des-mapa', 'desenho', 'Percurso de desenho', 'forge', 'Forge', NULL, '2026', 'O percurso do Forge reúne três programas universitários e um manual aberto.'),
     ('des-cafa', 'desenho', 'Fundamentos da forma · 造型学院基础部', 'source', 'Central Academy of Fine Arts', 'China', 'Perfil de 2018 e curso de Ye Nan publicado em 2020', 'https://www.cafa.edu.cn/st/2018/10319459.htm · https://www.cafa.edu.cn/st/2020/90120374.htm'),
     ('des-utokyo', 'desenho', 'Pintura e expressão plástica · 09269927', 'source', 'The University of Tokyo', 'Japão', '2026 · A1/A2', 'https://catalog.he.u-tokyo.ac.jp/detail?code=09269927&year=2026'),
     ('des-deroche', 'desenho', 'Drawing is Seeing · manual de iniciação', 'source', 'Open Oregon Educational Resources', 'Estados Unidos', '2022', 'David DeRoche, Drawing is Seeing, 2022 · https://openoregon.pressbooks.pub/drawing/'),
-    ('des-rca', 'desenho', 'Painting MA', 'source', 'Royal College of Art', 'Reino Unido', '2026/27', 'https://www.rca.ac.uk/documents2/1491/2026-27-rca-ma-painting-programme-specification.pdf'),
-    ('des-arteaga', 'desenho', 'Técnicas de dibujo para principiantes: trabaja la observación', 'source', 'Domestika · Alvaro Arteaga', NULL, 'Curso online 3123 · iniciante · 18 aulas', 'https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-maciel', 'desenho', 'Cuaderno botánico en acuarela', 'source', 'Domestika · Paulina Maciel', NULL, 'Curso online 732 · iniciante · 15 aulas', 'https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela')
+    ('des-rca', 'desenho', 'Painting MA', 'source', 'Royal College of Art', 'Reino Unido', '2026/27', 'https://www.rca.ac.uk/documents2/1491/2026-27-rca-ma-painting-programme-specification.pdf')
 ON CONFLICT (id) DO UPDATE SET
     topic_id = excluded.topic_id,
     name = excluded.name,
@@ -64,18 +66,7 @@ INSERT INTO subjects (id, curriculum_id, name, position, period, description, bi
     ('des-mapa-compor', 'des-mapa', 'Composição', 4, 'Explorações', 'Organize as texturas de uma colagem de duas maneiras e observe onde o olhar se detém primeiro. Para experimentar outras formas, faça uma composição com algarismos.', 'Curadoria e plano do Forge. Ver disciplinas de origem e atividades.'),
     ('des-mapa-figura', 'des-mapa', 'Figura humana', 5, 'Explorações', 'Observe a posição da mão e a direção dos dedos em relação ao punho. Confira uma inclinação no desenho e tente outro ângulo. Para ampliar o estudo, desenhe a figura inteira.', 'Curadoria e plano do Forge. Ver disciplinas de origem e atividades.'),
     ('des-mapa-investigar', 'des-mapa', 'Investigação de ateliê', 6, 'Projeto', 'Escolha uma pergunta que possa explorar em dois desenhos. Como o enquadramento muda o gesto de uma mão, por exemplo? Guarde as duas versões para mostrar o que descobriu.', 'Curadoria e plano do Forge. Ver disciplinas de origem e atividades.'),
-    ('des-mapa-apresentar', 'des-mapa', 'Apresentação e crítica', 7, 'Projeto', 'Mostre sua série e explique o efeito de uma mudança entre as versões. Compare a sua leitura com a de outra pessoa. Se estiver sozinho, grave a apresentação e volte a ouvi-la no dia seguinte.', 'Curadoria e plano do Forge. Ver disciplinas de origem e atividades.'),
-    ('des-arteaga-1', 'des-arteaga', 'Introducción', 1, 'U1', 'Apresentação do ilustrador e de suas referências.', 'Alvaro Arteaga, Contenido, U1 · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-arteaga-2', 'des-arteaga', 'Empezamos a dibujar', 2, 'U2', 'Escolha de ferramentas e caderno de desenho. Exercícios para soltar a mão.', 'Alvaro Arteaga, Contenido, U2 · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-arteaga-3', 'des-arteaga', 'Entrenar el ojo y la mano', 3, 'U3', 'Desenho de contorno em duas aulas e aplicação de texturas para distinguir tons.', 'Alvaro Arteaga, Contenido, U3 · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-arteaga-4', 'des-arteaga', 'La tinta y el achurado', 4, 'U4', 'Hachura a tinta. Estudo de traços de outros artistas, desenho da mão e uso de fotografia como referência.', 'Alvaro Arteaga, Contenido, U4 · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-arteaga-5', 'des-arteaga', 'De grafito, aguada y técnicas mixtas', 5, 'U5', 'Grafite, caneta esferográfica e aguada de tinta. Composição com técnicas mistas.', 'Alvaro Arteaga, Contenido, U5 · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-arteaga-6', 'des-arteaga', 'Proyecto final', 6, 'PF', 'Preencher um caderno de desenhos com hachuras, explorando grafite, tinta e caneta esferográfica.', 'Alvaro Arteaga, Contenido, PF · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-maciel-1', 'des-maciel', 'Introducción', 1, 'U1', 'Conhecer diários ilustrados e observar como os artistas registram o que veem.', 'Paulina Maciel, Contenidos, U1 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-maciel-2', 'des-maciel', '¡Aquí empezamos!', 2, 'U2', 'Escolher materiais para desenhar ao ar livre e misturar pigmentos para criar uma paleta de aquarela.', 'Paulina Maciel, Contenidos, U2 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-maciel-3', 'des-maciel', 'Primero la técnica', 3, 'U3', 'Praticar com grafite, pena e aquarela antes de começar o diário.', 'Paulina Maciel, Contenidos, U3 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-maciel-4', 'des-maciel', 'Ilustra en tu diario', 4, 'U4', 'Representar uma folha em grisalha e uma árvore em aquarela. Estudar o volume de um fruto em grafite antes de pintá-lo em aquarela. Combinar pena e aquarela para desenhar cogumelos e usar lápis e aquarela para representar uma flor.', 'Paulina Maciel, Contenidos, U4 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-maciel-5', 'des-maciel', 'Proyecto final', 5, 'PF', 'Iniciar um diário de campo ilustrado com desenhos de observação e anotações à mão.', 'Paulina Maciel, Contenidos, PF · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela')
+    ('des-mapa-apresentar', 'des-mapa', 'Apresentação e crítica', 7, 'Projeto', 'Mostre sua série e explique o efeito de uma mudança entre as versões. Compare a sua leitura com a de outra pessoa. Se estiver sozinho, grave a apresentação e volte a ouvi-la no dia seguinte.', 'Curadoria e plano do Forge. Ver disciplinas de origem e atividades.')
 ON CONFLICT (id) DO UPDATE SET
     curriculum_id = excluded.curriculum_id,
     name = excluded.name,
@@ -104,10 +95,8 @@ INSERT INTO subject_origins (subject_id, origin_id, bibliographic_references) VA
     ('des-mapa-investigar', 'des-rca-irp', 'RCA, Independent Research Project. Produção de um conjunto de obras para exposição.'),
     ('des-mapa-apresentar', 'des-rca-focus', 'RCA, Painting in Focus. Apresentação oral do trabalho e da pesquisa.'),
     ('des-mapa-apresentar', 'des-rca-irp', 'RCA, Independent Research Project. Preparação das obras para exposição pública. O Forge adapta essa etapa à série de dois desenhos.'),
-    ('des-mapa-figura', 'des-arteaga-4', 'A unidade ensina a sombrear uma mão com hachuras. Alvaro Arteaga, Domestika, U4, La mano achurada · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-mapa-observar', 'des-arteaga-3', 'Dibujo de contorno 1 e 2 orientam o estudo da linha. O exercício de cópia vem de Ruskin.'),
-    ('des-mapa-valores', 'des-maciel-4', 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una hoja · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-mapa-cor', 'des-maciel-4', 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una flor, P1 e P2 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela')
+    ('des-mapa-valores', 'des-deroche-6', 'DeRoche, cap. 6. A esfera separa o estudo da iluminação da complexidade do contorno.'),
+    ('des-mapa-figura', 'des-deroche-6', 'DeRoche, exercício 6.3. A cópia mostra como a direção das hachuras indica volume e textura na figura.')
 ON CONFLICT (subject_id, origin_id) DO UPDATE SET
     bibliographic_references = excluded.bibliographic_references;
 
@@ -143,9 +132,8 @@ INSERT INTO exercises (id, topic_id, name, description, bibliographic_references
     ('des-um-ponto', 'desenho', 'Um ponto de fuga no corredor', 'Reserve um quarto da folha de um bloco grande e 30 minutos para desenhar a lápis o corredor da foto do exercício 7.1. Dimensione primeiro a abertura ao fundo. Marque no desenho o ponto de fuga (PF) e a linha do horizonte (LH). Trace as paredes, o piso e o teto. Uma das venezianas está aberta em ângulo e tem dois pontos de fuga próprios. Confira as inclinações com o lápis. Desenhe as venezianas como retângulos antes de acrescentar os arcos.', 'David DeRoche, Drawing is Seeing, 2022, exercício 7.1 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-7-1-2/ · Imagem de Photoexpo, Corredor lateral · https://commons.wikimedia.org/wiki/File:Corredor_lateral.jpg · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/', 'https://openoregon.pressbooks.pub/app/uploads/sites/244/2022/02/Corredor_lateral-1024x683.jpg'),
     ('des-dois-pontos', 'desenho', 'Dois pontos de fuga fora do papel', 'Em 30 minutos, desenhe a lápis a sala da foto do exercício 7.2. Ocupe um quarto de uma folha grande, na horizontal. Comece pelo trecho visível do canto atrás da ilha da cozinha. Trace a parede das janelas e a dos armários. Como os dois pontos de fuga ficam fora da imagem, confira as inclinações com o lápis ou o visor. Ignore as vigas escuras. A mesa, as cadeiras, as banquetas, as almofadas, os enfeites e a vista externa são opcionais.', 'David DeRoche, Drawing is Seeing, 2022, exercício 7.2 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-7-2-two-point-perspective/ · Imagem de ChrisCaparro, Brier Living Room · https://commons.wikimedia.org/wiki/File:Brier_Living_Room.jpg · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Brier_Living_Room.jpg/960px-Brier_Living_Room.jpg'),
     ('des-fala-rca', 'desenho', 'Apresentação oral da série', 'Apresente seu trabalho e explique o que quis investigar. Na versão do Forge, mostre os dois desenhos lado a lado. Aponte o que mudou de uma versão para a outra e explique o efeito dessa mudança. Se houver público, ouça primeiro o que as pessoas perceberam.', 'RCA, Painting MA 2026/27, §4, Painting in Focus · https://www.rca.ac.uk/documents2/1491/2026-27-rca-ma-painting-programme-specification.pdf', 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/David_Teniers_%28II%29_-_The_Gallery_of_Archduke_Leopold_in_Brussels.jpg/960px-David_Teniers_%28II%29_-_The_Gallery_of_Archduke_Leopold_in_Brussels.jpg'),
-    ('des-mao-hachura', 'desenho', 'Luz e sombra na mão com hachuras', 'Desenhe uma mão com tinta. Use hachuras paralelas ou cruzadas para representar as sombras. O Forge sugere variar a espessura dos traços e afastar a folha para comparar a região mais escura do desenho com a da mão.', 'Alvaro Arteaga, Domestika, U4, La mano achurada · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Duerer-Prayer.jpg/960px-Duerer-Prayer.jpg'),
-    ('des-folha-maciel', 'desenho', 'Uma folha em tons de cinza', 'Observe uma folha de planta. Pinte-a no caderno em grisalha, usando tons de cinza para mostrar as curvas da superfície. O Forge sugere comparar os dois lados da nervura central. Onde a diferença entre claro e escuro é maior?', 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una hoja · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela', 'https://images.metmuseum.org/CRDImages/dp/web-large/DP-46982-001.jpg'),
-    ('des-flor-maciel', 'desenho', 'Estudo de uma flor em aquarela', 'Esboce a lápis a forma de uma flor. Use aquarela para dar volume às pétalas, como em uma prancha botânica. O Forge sugere comparar dois tons de uma mesma pétala antes de pintar e conferir se a área mais clara ficou na posição observada.', 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una flor, P1 e P2 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela', 'https://images.metmuseum.org/CRDImages/dp/web-large/DP880040.jpg')
+    ('des-esferas-deroche', 'desenho', 'Cinco formas de sombrear uma esfera', 'Desenhe cinco esferas de pelo menos 5 cm de diâmetro em 20 minutos. Use a figura 6.22 como modelo. Comece com círculos leves a lápis 4H, exceto na esfera feita de pontos. Use HB para hachuras simples, hachuras cruzadas e rabiscos. Para o esfuminho, acumule grafite de leve antes de espalhá-lo. Na última esfera, construa o volume com pontos de grafite maciço. Inclua a sombra projetada em todas. O Forge sugere conferir se a posição da luz parece a mesma nas cinco esferas.', 'David DeRoche, Drawing is Seeing, exercício 6.1 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-1-2/', 'https://openoregon.pressbooks.pub/app/uploads/sites/244/2022/01/shading-types--768x593.jpg'),
+    ('des-hachuras-deroche', 'desenho', 'Hachuras em um desenho de Van Gogh', 'Copie a figura 6.24 em cerca de 14 × 22 cm. Reserve 45 minutos. Meça os elementos principais e esboce-os de leve com lápis 4H. Confira as proporções e os ângulos. Com o lápis 4B, reproduza as sombras e os demais traços. Observe como a direção e a curvatura das hachuras indicam volumes e texturas. O Forge sugere comparar a área mais escura da cópia com a da figura original.', 'David DeRoche, Drawing is Seeing, exercício 6.3 · https://openoregon.pressbooks.pub/drawing/chapter/exersise-5-2-shading-of-figure/', 'https://openoregon.pressbooks.pub/app/uploads/sites/244/2022/01/vincent_gogh_man_sitting_reading.jpg')
 ON CONFLICT (id) DO UPDATE SET
     topic_id = excluded.topic_id,
     name = excluded.name,
@@ -183,12 +171,10 @@ INSERT INTO subject_exercises (subject_id, exercise_id, required, bibliographic_
     ('des-mapa-compor', 'des-dois-pontos', 0, 'David DeRoche, Drawing is Seeing, 2022, exercício 7.2 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-7-2-two-point-perspective/ · Imagem de ChrisCaparro, Brier Living Room · https://commons.wikimedia.org/wiki/File:Brier_Living_Room.jpg · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/'),
     ('des-deroche-7', 'des-dois-pontos', NULL, 'David DeRoche, Drawing is Seeing, 2022, exercício 7.2 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-7-2-two-point-perspective/ · Imagem de ChrisCaparro, Brier Living Room · https://commons.wikimedia.org/wiki/File:Brier_Living_Room.jpg · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/'),
     ('des-rca-focus', 'des-fala-rca', NULL, 'RCA, Painting MA 2026/27, §4, Painting in Focus · https://www.rca.ac.uk/documents2/1491/2026-27-rca-ma-painting-programme-specification.pdf'),
-    ('des-mapa-figura', 'des-mao-hachura', 0, 'Alvaro Arteaga, Domestika, U4, La mano achurada · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-arteaga-4', 'des-mao-hachura', NULL, 'Alvaro Arteaga, Domestika, U4, La mano achurada · https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion'),
-    ('des-mapa-valores', 'des-folha-maciel', 0, 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una hoja · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-maciel-4', 'des-folha-maciel', NULL, 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una hoja · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-mapa-cor', 'des-flor-maciel', 0, 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una flor, P1 e P2 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela'),
-    ('des-maciel-4', 'des-flor-maciel', NULL, 'Paulina Maciel, Cuaderno botánico en acuarela, U4, Ilustración de una flor, P1 e P2 · https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela')
+    ('des-mapa-valores', 'des-esferas-deroche', 0, 'David DeRoche, Drawing is Seeing, exercício 6.1 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-1-2/'),
+    ('des-deroche-6', 'des-esferas-deroche', NULL, 'David DeRoche, Drawing is Seeing, exercício 6.1 · https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-1-2/'),
+    ('des-mapa-figura', 'des-hachuras-deroche', 0, 'David DeRoche, Drawing is Seeing, exercício 6.3 · https://openoregon.pressbooks.pub/drawing/chapter/exersise-5-2-shading-of-figure/'),
+    ('des-deroche-6', 'des-hachuras-deroche', NULL, 'David DeRoche, Drawing is Seeing, exercício 6.3 · https://openoregon.pressbooks.pub/drawing/chapter/exersise-5-2-shading-of-figure/')
 ON CONFLICT (subject_id, exercise_id) DO UPDATE SET
     required = excluded.required,
     bibliographic_references = excluded.bibliographic_references;
@@ -204,7 +190,7 @@ WITH links (parent_key, child_key, reference) AS (VALUES
     ('des-cor', 'des-analise', 'Plano de estudos do Forge, sessões 3 e 6–8. Se a investigação retomar um estudo de cor, descreva como a relação entre as cores mudou e explique seu efeito na série.'),
     ('des-foco', 'des-analise', 'Plano de estudos do Forge, sessões 4 e 6–8. Retome uma escolha de composição na série e explique onde ela leva o olhar em cada versão.'),
     ('des-estrutura', 'des-analise', 'Plano de estudos do Forge, sessões 5 e 6–8. Se a investigação usar o desenho da mão, explique que partes da estrutura preservam o gesto quando o recorte muda.'),
-    ('des-tom', 'des-hachura', 'Plano do Forge, sessões 2 e 5. Identifique as áreas de luz e sombra antes de escolher a espessura dos traços na mão.')
+    ('des-tom', 'des-hachura', 'Plano do Forge, sessões 2 e 5. Compare a sombra de uma esfera com a do modelo e depois localize os tons da figura antes de reproduzir as hachuras.')
 )
 INSERT INTO skill_relations (parent_skill_id, child_skill_id, bibliographic_references)
 SELECT parent.id, child.id, links.reference FROM links
@@ -230,9 +216,8 @@ WITH links (item, skill) AS (VALUES
     ('des-objetos-cafa', 'des-tom'),
     ('des-serie-rca', 'des-analise'),
     ('des-texturas-ut', 'des-foco'),
-    ('des-mao-hachura', 'des-hachura'),
-    ('des-folha-maciel', 'des-tom'),
-    ('des-flor-maciel', 'des-cor')
+    ('des-esferas-deroche', 'des-tom'),
+    ('des-hachuras-deroche', 'des-hachura')
 )
 INSERT INTO skill_exercises (exercise_id, skill_id)
 SELECT links.item, skills.id FROM links JOIN skills ON skills.catalog_key = links.skill
@@ -260,10 +245,9 @@ WITH links (item, skill) AS (VALUES
     ('des-ut-oficina', 'des-cor'),
     ('des-ut-oficina', 'des-foco'),
     ('des-ut-oficina', 'des-tom'),
-    ('des-arteaga-4', 'des-hachura'),
     ('des-mapa-figura', 'des-hachura'),
-    ('des-maciel-4', 'des-tom'),
-    ('des-maciel-4', 'des-cor')
+    ('des-deroche-6', 'des-tom'),
+    ('des-deroche-6', 'des-hachura')
 )
 INSERT INTO subject_skills (subject_id, skill_id)
 SELECT links.item, skills.id FROM links JOIN skills ON skills.catalog_key = links.skill

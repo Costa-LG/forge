@@ -157,6 +157,10 @@ mantém `NULL` onde não há imagem. O seed de Desenho atualiza as URLs pelas
 mesmas chaves do catálogo. O campo de tópico pertence a Desenho como um todo.
 Os nós da grade são disciplinas (`subjects`).
 
+A versão 5 permite arquivar exercícios substituídos no catálogo. Os exercícios
+arquivados saem do fluxograma e deixam de aceitar novos registros. As sessões,
+os créditos e as conclusões anteriores continuam associados aos mesmos IDs.
+
 O identificador antigo da missão continua válido para sessões anteriores.
 As habilidades simuladas conservam os IDs e os créditos. Habilidades
 curadas têm uma chave estável própria. O importador restringe escritas ao

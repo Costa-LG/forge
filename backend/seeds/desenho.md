@@ -2,7 +2,7 @@
 
 O percurso combina três escalas de formação. A CAFA fornece o estudo de observação no primeiro ano e exemplos de ateliê. A Faculdade de Educação da Universidade de Tóquio mostra como trabalhar cor, volume e composição em oficinas com materiais acessíveis. O mestrado do RCA orienta o momento em que o estudante formula uma pergunta própria, produz uma série e apresenta suas escolhas. O agente `aprendizagem` organizou a prática em oito sessões e uma revisão posterior. [Plano de estudos](../../docs/plano-desenho.md)
 
-A grade de Pintura da UFRJ serviu como referência para a leitura de períodos e relações entre disciplinas. As três grades universitárias são acompanhadas por um manual aberto e dois cursos livres. [Grade curricular da UFRJ, 2022](https://pintura.eba.ufrj.br/pdfs/grade2022.pdf)
+A grade de Pintura da UFRJ serviu como referência para a leitura de períodos e relações entre disciplinas. As três grades universitárias são acompanhadas por um manual aberto. [Grade curricular da UFRJ, 2022](https://pintura.eba.ufrj.br/pdfs/grade2022.pdf)
 
 Na revisão de dezembro de 2026, as páginas da CAFA não responderam à consulta direta. A revisão dessas fontes usou os trechos indexados e o inventário anterior.
 
@@ -59,23 +59,15 @@ O [manual de iniciação de David DeRoche](https://openoregon.pressbooks.pub/dra
 
 Os capítulos 1–3 tratam do diagnóstico inicial, dos materiais e do traço. O [capítulo 4](https://openoregon.pressbooks.pub/drawing/part/chapter-4-measuring-your-subject/) mostra como transportar medidas com o lápis (figs. 4.1–4.3). Os capítulos 5 e 6 tratam do desenho linear e do sombreamento. O [capítulo 7](https://openoregon.pressbooks.pub/drawing/part/chapter-6-perspective/) compara vistas frontais e de canto (figs. 7.13–7.16). Os capítulos 8–11 propõem natureza-morta, retrato e dois desenhos de tema livre.
 
-Quatro exercícios complementares entram no percurso. Os tempos vêm do livro. Os demais exercícios permanecem disponíveis no índice original.
+Seis exercícios complementares entram no percurso. Os tempos vêm do livro. Os demais exercícios permanecem disponíveis no índice original.
 
 - Em Observação e contorno, [4.4](https://openoregon.pressbooks.pub/drawing/chapter/4-2-create-and-use-a-basic/) e [4.5](https://openoregon.pressbooks.pub/drawing/chapter/exercise-4-5-find-the-negative-space/) usam 20 minutos cada. Na impressão, use margens mínimas e lápis 4B ou caneta. Sobre a tela, use um visor transparente e marcador apagável. O Forge dispensa o envio conjunto das fotos de 4.2 a 4.5 solicitado no manual.
 - Em Composição, [7.1](https://openoregon.pressbooks.pub/drawing/chapter/exercise-7-1-2/) e [7.2](https://openoregon.pressbooks.pub/drawing/chapter/exercise-7-2-two-point-perspective/) usam 30 minutos cada, lápis 4H, HB e 4B e borrachas branca e cinza. No primeiro, o Forge traduz as siglas do ponto de fuga e da linha do horizonte. No segundo, consulte também o esquema sobre a foto no enunciado original.
 
+- Em Valores e volume, o [exercício 6.1](https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-1-2/) demonstra cinco técnicas sobre a mesma forma em 20 minutos. A figura 6.22 permite comparar a luz e a sombra projetada mesmo quando o traço muda.
+- Em Figura humana, o [exercício 6.3](https://openoregon.pressbooks.pub/drawing/chapter/exersise-5-2-shading-of-figure/) aplica hachuras à cópia de uma figura em 45 minutos. O enunciado separa a conferência das proporções da reprodução dos tons. A figura 6.24 permite comparar ângulos, direção dos traços e áreas escuras.
+
 Os resumos em português dos exercícios de DeRoche seguem a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) do manual. As fotos têm créditos próprios.
-
-## Cursos livres de desenho · Domestika
-
-A seleção priorizou cursos de iniciação com avaliações públicas, materiais identificados e tarefas descritas na ementa. As notas abaixo registram a opinião de alunos exibida pela plataforma na consulta de 30/12/2026. Não há uma escala equivalente para comparar as universidades e o manual. A consulta cobriu os índices e as descrições públicas em espanhol. As videoaulas e os arquivos exclusivos para alunos ficaram fora da revisão. Os dois cursos são online e dispensam experiência prévia.
-
-| Curso | Unidades e projeto no índice | Uso no Forge |
-| --- | --- | --- |
-| [Alvaro Arteaga, curso 3123](https://www.domestika.org/es/courses/3123-tecnicas-de-dibujo-para-principiantes-trabaja-la-observacion) · 4,9 em 285 avaliações | 18 aulas em cinco unidades. Apresentação, materiais, contorno, hachura e técnicas mistas. O projeto reúne os estudos em um caderno. | A U3 contribui para Observação e contorno. Em Figura humana, a aula *La mano achurada* da U4 acrescenta um estudo de sombra com traços. O termo espanhol *achurado* designa hachura. |
-| [Paulina Maciel, curso 732](https://www.domestika.org/es/courses/732-cuaderno-botanico-en-acuarela) · 4,8 em cerca de 1.100 avaliações | 15 aulas em quatro unidades. Diários, paletas, técnicas e ilustração botânica. O projeto é um diário de campo ilustrado. | Da U4 vêm a folha em grisalha para Valores e volume e a flor esboçada a lápis e pintada em aquarela para Cor observada. |
-
-Os nomes originais das unidades estão na grade de cada curso. As perguntas de conferência e a distribuição das atividades pelas sessões são adaptações do Forge. Os exercícios complementares podem ser feitos sem acesso às aulas pagas.
 
 ## Correspondência entre plano, tarefas e fontes
 
@@ -89,7 +81,7 @@ Os nomes originais das unidades estão na grade de cada curso. As perguntas de c
 | Investigação de ateliê | Desenvolver um pequeno conjunto autoral | Positioning Painting e Independent Research Project, com escala definida pelo Forge. |
 | Apresentação e crítica | Apresentar a série e explicar uma decisão com base no que se vê | Painting in Focus. A série produzida é a condição material da apresentação. |
 
-O catálogo reúne **sete disciplinas do Forge, 18 atividades canônicas e nove habilidades**. Oito atividades são obrigatórias e dez são complementares. Somente a apresentação exige a conclusão de um tópico anterior. Os demais agrupamentos e a ordem de visita orientam a prática. As revisões do caderno usam comparação visual sem atribuir uma nota institucional. [Plano e orientações de revisão](../../docs/plano-desenho.md)
+O catálogo reúne **sete disciplinas do Forge, 17 atividades canônicas e nove habilidades**. Oito atividades são obrigatórias e nove são complementares. Somente a apresentação exige a conclusão de um tópico anterior. Os demais agrupamentos e a ordem de visita orientam a prática. As revisões do caderno usam comparação visual sem atribuir uma nota institucional. [Plano e orientações de revisão](../../docs/plano-desenho.md)
 
 ### Conexões entre habilidades
 
@@ -110,7 +102,7 @@ Os livros fundamentam as habilidades escolhidas pelo Forge. Na oficina de Tóqui
 
 ## Imagens do catálogo
 
-As imagens ilustram o tema de cada item. As quatro fotografias de referência de Open Oregon correspondem aos modelos dos exercícios. Os demais exemplos não são trabalhos das instituições do plano. O [Met](https://www.metmuseum.org/hubs/open-access) disponibiliza imagens de obras em domínio público sob CC0. Os links do Wikimedia Commons identificam a ficha original e a licença. As imagens são externas, sem alterações além da escala.
+As imagens ilustram o tema de cada item. As fotografias e as figuras de Open Oregon correspondem aos modelos dos exercícios. Os demais exemplos não são trabalhos das instituições do plano. O [Met](https://www.metmuseum.org/hubs/open-access) disponibiliza imagens de obras em domínio público sob CC0. Os links do Wikimedia Commons identificam a ficha original e a licença. As imagens são externas, sem alterações além da escala.
 
 | Chave | Autor e obra | Uso |
 | --- | --- | --- |
@@ -133,12 +125,11 @@ As imagens ilustram o tema de cada item. As quatro fotografias de referência de
 | `des-modelo-cafa` | Edgar Degas, [Dancer with a Fan](https://www.metmuseum.org/art/collection/search/436135) | Met · CC0 |
 | `des-maos-pes-cafa` | Eugène Delacroix, [Studies of Horses, Hands, and Feet](https://www.metmuseum.org/art/collection/search/342876) | Met · CC0 |
 | `des-serie-rca` | Katsushika Hokusai, [Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)](https://www.metmuseum.org/art/collection/search/45434) | Met · CC0 |
-| `des-folha-maciel` | Atribuído a Thomas Couture, [Branch of ivy](https://www.metmuseum.org/art/collection/search/967122) | Met · CC0 |
-| `des-flor-maciel` | Pierre Joseph Redouté, [Gloriosa Superba (Climbing Lily)](https://www.metmuseum.org/art/collection/search/697703) | Met · CC0 |
 | `des-fala-rca` | David Teniers, o Jovem, [The Gallery of Archduke Leopold in Brussels](https://commons.wikimedia.org/wiki/File:David_Teniers_%28II%29_-_The_Gallery_of_Archduke_Leopold_in_Brussels.jpg) | Domínio público |
 | `des-numeros-ut` | Charles Demuth, [I Saw the Figure 5 in Gold](https://commons.wikimedia.org/wiki/File:Charles_Demuth_-_The_Figure_5_in_Gold_%281928%29.jpg) | Domínio público |
-| `des-mao-hachura` | Albrecht Dürer, [Betende Hände](https://commons.wikimedia.org/wiki/File:Duerer-Prayer.jpg) | Domínio público |
 | `des-um-ponto` | Photoexpo, [Corredor lateral](https://commons.wikimedia.org/wiki/File:Corredor_lateral.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `des-dois-pontos` | ChrisCaparro, [Brier Living Room](https://commons.wikimedia.org/wiki/File:Brier_Living_Room.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `des-unidade` | botho.cc, [Screw Top Jars](https://commons.wikimedia.org/wiki/File:Screw_Top_Jars.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `des-vazios` | W.carter, [Messy kitchen sink](https://commons.wikimedia.org/wiki/File:Messy_kitchen_sink.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `des-esferas-deroche` | David DeRoche, [figura 6.22, cinco esferas](https://openoregon.pressbooks.pub/drawing/chapter/exercise-5-1-2/) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| `des-hachuras-deroche` | Vincent van Gogh, [homem sentado lendo, figura 6.24](https://openoregon.pressbooks.pub/drawing/chapter/exersise-5-2-shading-of-figure/) | Domínio público |

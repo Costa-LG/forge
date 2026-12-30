@@ -46,7 +46,8 @@ func catalogRoutes(mux *http.ServeMux, db *sql.DB) {
 		}
 	}
 	mux.HandleFunc("PUT /api/subjects/{id}/exercises/{exercise}", record(`INSERT INTO completed_activities(subject_id,exercise_id) SELECT s.id,?`+available+`
- AND EXISTS(SELECT 1 FROM subject_exercises WHERE subject_id=s.id AND exercise_id=?)
+ AND EXISTS(SELECT 1 FROM subject_exercises JOIN exercises ON exercises.id=exercise_id
+ WHERE subject_id=s.id AND exercise_id=? AND archived=0)
  ON CONFLICT(subject_id,exercise_id) DO UPDATE SET exercise_id=excluded.exercise_id`, true))
 	mux.HandleFunc("PUT /api/subjects/{id}/approval", record(`INSERT INTO assessment_passes(subject_id,criterion) SELECT s.id,s.assessment`+available+`
  AND s.assessment IS NOT NULL ON CONFLICT(subject_id) DO UPDATE SET criterion=excluded.criterion`, false))
