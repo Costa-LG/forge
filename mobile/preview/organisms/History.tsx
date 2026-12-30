@@ -5,6 +5,10 @@ import { Card } from 'primereact/card';
 import { Dialog } from 'primereact/dialog';
 import { Tag } from 'primereact/tag';
 import { previewPosition } from '../../components/previewPosition';
+import {
+  drawingSchedule,
+  drawingStudyTime,
+} from '../../components/drawingSchedule';
 import { type Day, path, calendarReward } from '../../practice';
 
 function asDate(iso: string) {
@@ -38,6 +42,7 @@ type HistoryProps = { day: Day } & (
 export function History({ day, onOpen, onCalendar }: HistoryProps) {
   const [selected, setSelected] = useState<string>();
   const [view, setView] = useState(asDate(day.date));
+  const study = selected ? drawingSchedule[selected] : undefined;
 
   function rewardTag(date: string) {
     const reward = calendarReward(day, date);
@@ -53,7 +58,8 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
   function renderDate(d: { year: number; month: number; day: number }) {
     const date = isoDate(d.year, d.month, d.day);
     const done = day.history.includes(date);
-    const missed = date < day.date && !done;
+    const planned = !!onOpen && !!drawingSchedule[date];
+    const missed = date < day.date && !done && !planned;
     return (
       <>
         <span
@@ -67,7 +73,10 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
               : undefined
           }
         >
-          {d.day}
+          <span className={planned ? 'study-date' : undefined}>{d.day}</span>
+          {planned && (
+            <span className="p-hidden-accessible">, estudo planejado</span>
+          )}
         </span>
         {onCalendar && !missed && (
           <span role="tooltip" className="day-preview exercise-row">
@@ -82,9 +91,11 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
   const month = view.getMonth();
   const disabledDates: Date[] = [];
   const days = new Date(year, month + 1, 0).getDate();
+  let hasPlanned = false;
   for (let n = 1; n <= days; n++) {
     const date = isoDate(year, month, n);
-    if (onCalendar || (date < day.date && !day.history.includes(date)))
+    if (onOpen && drawingSchedule[date]) hasPlanned = true;
+    else if (onCalendar || (date < day.date && !day.history.includes(date)))
       disabledDates.push(asDate(date));
   }
   return (
@@ -119,28 +130,48 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
         onViewDateChange={e => setView(e.value)}
         showOtherMonths={false}
       />
+      {hasPlanned && <p>Datas sublinhadas têm estudos planejados.</p>}
       {onOpen && (
         <Dialog
           visible={!!selected}
-          header={<span className="p-hidden-accessible">Exercício</span>}
+          header={
+            study ? (
+              study.title
+            ) : (
+              <span className="p-hidden-accessible">Exercício</span>
+            )
+          }
           draggable={false}
           resizable={false}
           blockScroll
           onHide={() => setSelected(undefined)}
           dismissableMask
-          className="training"
+          className={study ? 'training study-dialog' : 'training'}
         >
-          <div className="exercise-row">
-            <Button
-              text
-              label={path[2]}
-              onClick={() => {
-                setSelected(undefined);
-                onOpen();
-              }}
-            />
-            {selected && rewardTag(selected)}
-          </div>
+          {study && (
+            <>
+              <p>
+                {drawingStudyTime} · {study.minutes} min · horário de Brasília
+              </p>
+              <p>{study.instructions}</p>
+            </>
+          )}
+          {selected &&
+            (!study ||
+              selected === day.date ||
+              day.history.includes(selected)) && (
+              <div className="exercise-row">
+                <Button
+                  text
+                  label={path[2]}
+                  onClick={() => {
+                    setSelected(undefined);
+                    onOpen();
+                  }}
+                />
+                {rewardTag(selected)}
+              </div>
+            )}
         </Dialog>
       )}
     </Card>

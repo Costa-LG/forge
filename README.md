@@ -33,9 +33,11 @@ no topo. Em Hoje, a missão e o calendário ficam lado a lado a partir de 1090 p
 Em Seu ritmo, passe o ponteiro sobre uma data para ver o exercício e o XP.
 As datas em Hoje não aceitam cliques. O ícone à direita de Seu ritmo abre
 a tela Calendário. O círculo cheio indica hoje e os vazados indicam treinos anteriores.
-Datas passadas sem treino ficam desativadas. Toque nas demais para ver o exercício
-e o XP. Um ✓ verde indica XP adquirido. O link abre
-a missão em Hoje. Perfil mostra o total de dias e o
+Datas passadas sem treino ou estudo planejado ficam desativadas. Toque nas demais
+para ver os detalhes do dia. Um ✓ verde indica XP adquirido. O link do treino abre
+a missão em Hoje. As datas sublinhadas no Calendário abrem os estudos
+planejados do [primeiro ciclo de desenho](docs/planejamento.md), com horário,
+duração e instruções. Perfil mostra o total de dias e o
 último treino. Fluxograma apresenta as grades importadas e suas disciplinas. Configurações
 permite ocultar a ilustração. A escolha fica salva no navegador e vale durante
 a sessão no aplicativo nativo.

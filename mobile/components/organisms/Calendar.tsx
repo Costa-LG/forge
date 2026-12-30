@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { previewPosition } from '../previewPosition';
+import { drawingSchedule, drawingStudyTime } from '../drawingSchedule';
 import { type Day, format, path, calendarReward } from '../../practice';
 
 export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
@@ -25,6 +26,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
   );
   const [offset, setOffset] = useState(0);
   const reward = calendarReward(day, selected);
+  const study = selected ? drawingSchedule[selected] : undefined;
   const badge = (
     <Text style={[s.reward, reward.earned && s.earned]}>
       {reward.earned ? '✓ ' : ''}
@@ -73,7 +75,8 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
           if (n < 1) return <View key={i} style={s.cell} />;
           const date = prefix + '-' + String(n).padStart(2, '0');
           const done = completed.has(date);
-          const missed = date < today && !done;
+          const planned = !!onOpen && !!drawingSchedule[date];
+          const missed = date < today && !done && !planned;
           function hover({ nativeEvent }: PointerEvent) {
             if (missed || nativeEvent.pointerType === 'touch') return;
             const { clientX, clientY, offsetX, offsetY } = nativeEvent;
@@ -83,13 +86,22 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
           const label =
             format(date) +
             (date === today ? ', hoje' : '') +
-            (done ? ', treino concluído' : '');
+            (done ? ', treino concluído' : '') +
+            (planned ? ', estudo planejado' : '');
           const number = (
-            <Text style={[s.number, date === today && s.current]}>{n}</Text>
+            <Text
+              style={[
+                s.number,
+                date === today && s.current,
+                planned && s.planned,
+              ]}
+            >
+              {n}
+            </Text>
           );
           const style = [
             s.day,
-            date < today && s.past,
+            date < today && !planned && s.past,
             done && s.done,
             date === today && s.today,
           ];
@@ -145,6 +157,12 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
           );
         })}
       </View>
+      {onOpen &&
+        Object.keys(drawingSchedule).some(date => date.startsWith(prefix)) && (
+          <Text style={s.number}>
+            Datas sublinhadas têm estudos planejados.
+          </Text>
+        )}
       {selected && onOpen && (
         <Modal
           transparent
@@ -153,19 +171,33 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
         >
           <View style={s.backdrop}>
             <View style={s.popup} accessibilityViewIsModal>
-              <View style={s.training}>
-                <Pressable
-                  style={s.link}
-                  accessibilityRole="link"
-                  onPress={() => {
-                    setSelected(undefined);
-                    onOpen();
-                  }}
-                >
-                  <Text style={s.exercise}>{path[2]}</Text>
-                </Pressable>
-                {badge}
-              </View>
+              {study && (
+                <View style={s.study}>
+                  <Text accessibilityRole="header" style={s.title}>
+                    {study.title}
+                  </Text>
+                  <Text style={s.number}>
+                    {drawingStudyTime} · {study.minutes} min · horário de
+                    Brasília
+                  </Text>
+                  <Text style={s.number}>{study.instructions}</Text>
+                </View>
+              )}
+              {(!study || selected === today || reward.earned) && (
+                <View style={s.training}>
+                  <Pressable
+                    style={s.link}
+                    accessibilityRole="link"
+                    onPress={() => {
+                      setSelected(undefined);
+                      onOpen();
+                    }}
+                  >
+                    <Text style={s.exercise}>{path[2]}</Text>
+                  </Pressable>
+                  {badge}
+                </View>
+              )}
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setSelected(undefined)}
@@ -212,6 +244,8 @@ const s = StyleSheet.create({
     borderRadius: 16,
   },
   number: { color: '#192d33' },
+  planned: { textDecorationLine: 'underline', fontWeight: '700' },
+  study: { gap: 8 },
   past: { opacity: 0.6 },
   training: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   link: { flexShrink: 1 },

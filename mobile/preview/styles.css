@@ -188,6 +188,9 @@ p {
 .training .p-dialog-header {
   padding: 8px 8px 0;
 }
+.study-dialog .p-dialog-header {
+  padding: 16px 16px 4px 24px;
+}
 .exercise-row {
   display: flex;
   align-items: center;
@@ -279,6 +282,10 @@ p {
 }
 .calendar-preview .missed {
   opacity: 0.6;
+}
+.history .study-date {
+  text-decoration: underline;
+  font-weight: 700;
 }
 .day-preview {
   display: none;

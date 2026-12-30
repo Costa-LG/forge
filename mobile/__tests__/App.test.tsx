@@ -145,6 +145,24 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
   expect(screen.getByText('Fechar')).toBeVisible();
 });
 
+it('abre estudos planejados no calendário sem registrar prática', async () => {
+  request.mockResolvedValueOnce(reply({ ...today, date: '2027-01-05' }));
+  render(<App />);
+  fireEvent.press(
+    await screen.findByRole('button', { name: 'Abrir calendário' }),
+  );
+  fireEvent.press(screen.getByLabelText('04/01/2027, estudo planejado'));
+  expect(screen.getByText('Observação e contorno')).toBeVisible();
+  expect(screen.getByText('19h · 60 min · horário de Brasília')).toBeVisible();
+  expect(screen.queryByText('+100 XP')).toBeNull();
+  fireEvent.press(screen.getByText('Fechar'));
+  fireEvent.press(screen.getByRole('button', { name: 'Próximo mês' }));
+  fireEvent.press(screen.getByLabelText('04/02/2027, estudo planejado'));
+  expect(screen.getByText('Revisão e transferência')).toBeVisible();
+  expect(screen.getByText('19h · 10 min · horário de Brasília')).toBeVisible();
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
 it('registra minutos e mostra os créditos confirmados no perfil', async () => {
   request.mockResolvedValueOnce(reply(today)).mockResolvedValueOnce(
     reply({
