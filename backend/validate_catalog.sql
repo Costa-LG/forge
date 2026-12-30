@@ -1,6 +1,11 @@
 -- Return the first incomplete publication item. Source grades may list
 -- subjects for which an assignment has never been made public.
-WITH curated AS (
+WITH RECURSIVE skill_paths (start_id, end_id) AS (
+ SELECT parent_skill_id,child_skill_id FROM skill_relations
+ UNION
+ SELECT p.start_id,r.child_skill_id FROM skill_paths p
+ JOIN skill_relations r ON r.parent_skill_id=p.end_id
+), curated AS (
  SELECT s.*,c.kind,c.topic_id FROM subjects s JOIN curricula c ON c.id=s.curriculum_id
 ), issues AS (
  SELECT 'Descrição ou fonte do tópico' AS problem,t.id AS item FROM topics t JOIN curricula c ON c.topic_id=t.id
@@ -23,6 +28,8 @@ WITH curated AS (
  JOIN subjects s ON s.id=r.subject_id JOIN subjects p ON p.id=r.requires_id WHERE s.curriculum_id<>p.curriculum_id
  UNION ALL SELECT 'Pré-requisito sem justificativa ou fonte',subject_id FROM prerequisites WHERE
  trim(reason)='' OR trim(author)='' OR trim(coalesce(bibliographic_references,''))=''
+ UNION ALL SELECT 'Relação circular entre habilidades',k.name FROM skill_paths p
+ JOIN skills k ON k.id=p.start_id WHERE p.start_id=p.end_id
  UNION ALL SELECT 'Exercício incompatível ou sem fundamentação',e.id FROM subject_exercises l
  JOIN exercises e ON e.id=l.exercise_id JOIN curated s ON s.id=l.subject_id
  WHERE s.topic_id<>e.topic_id OR (s.kind='forge' AND l.required IS NULL) OR e.id='cilindros' OR trim(coalesce(e.description,''))=''

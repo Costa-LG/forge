@@ -17,7 +17,7 @@ JSON fica fora do banco.
 | `exercises` | Cada exercício pertence a um tópico. O identificador é único no catálogo. |
 | `skills` | Habilidades que podem ser compartilhadas entre tópicos. |
 | `skill_exercises` | Relação muitos para muitos entre habilidades e exercícios. |
-| `skill_relations` | Pares de habilidades pai e filha. A relação não propaga créditos. |
+| `skill_relations` | Links direcionados entre habilidades do catálogo. No seed de Desenho, a seta sugere onde reaplicar uma habilidade na prática e a referência explica a escolha. |
 | `training_sessions` | Uma conclusão por data local, com exercício e duração opcional em segundos. |
 | `session_credits` | Segundos creditados por sessão e habilidade no momento da conclusão. |
 
@@ -156,4 +156,7 @@ O identificador antigo da missão continua válido para sessões anteriores.
 As habilidades simuladas conservam os IDs e os créditos. Habilidades
 curadas têm uma chave estável própria. O importador restringe escritas ao
 catálogo e compara o resultado de duas aplicações na mesma transação.
+O importador rejeita ciclos entre habilidades. O vínculo de habilidade usado
+no cálculo de créditos vem de `skill_exercises` e o bloqueio de disciplinas
+vem de `prerequisites`.
 Consulte os [comandos de importação](../README.md#curadoria-e-grades-de-estudo).

@@ -135,6 +135,23 @@ ON CONFLICT (subject_id, exercise_id) DO UPDATE SET
     required = excluded.required,
     bibliographic_references = excluded.bibliographic_references;
 
+-- A seta indica onde reaplicar uma habilidade durante a prática.
+WITH links (parent_key, child_key, reference) AS (VALUES
+    ('des-contorno', 'des-estrutura', 'Plano de estudos do Forge, sessões 1 e 5: retome a conferência de inclinações e proporções do contorno ao desenhar a estrutura da mão.'),
+    ('des-tom', 'des-cor', 'Plano de estudos do Forge, sessões 2 e 3: retome a comparação de claro e escuro para distinguir a luminosidade das amostras de cor.'),
+    ('des-tom', 'des-foco', 'Plano de estudos do Forge, sessões 2 e 4: use o contraste entre massas claras e escuras para testar qual área da composição chama atenção primeiro.'),
+    ('des-cor', 'des-analise', 'Plano de estudos do Forge, sessões 3 e 6–8: se a investigação retomar um estudo de cor, descreva a relação entre as cores que mudou e explique seu efeito na série.'),
+    ('des-foco', 'des-analise', 'Plano de estudos do Forge, sessões 4 e 6–8: retome uma escolha de composição na série e explique onde ela leva o olhar em cada versão.'),
+    ('des-estrutura', 'des-analise', 'Plano de estudos do Forge, sessões 5 e 6–8: se a investigação usar o desenho da mão, explique que partes da estrutura preservam o gesto quando o recorte muda.')
+)
+INSERT INTO skill_relations (parent_skill_id, child_skill_id, bibliographic_references)
+SELECT parent.id, child.id, links.reference FROM links
+JOIN skills parent ON parent.catalog_key = links.parent_key
+JOIN skills child ON child.catalog_key = links.child_key
+WHERE true
+ON CONFLICT (parent_skill_id, child_skill_id) DO UPDATE SET
+    bibliographic_references = excluded.bibliographic_references;
+
 WITH links (item, skill) AS (VALUES
     ('des-botanica', 'des-contorno'),
     ('des-cores-ut', 'des-cor'),

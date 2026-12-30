@@ -65,6 +65,15 @@ O Forge adapta o *Independent Research Project* para dois desenhos que investiga
 
 O catálogo reúne **sete tópicos, onze atividades canônicas e seis habilidades**. Das onze atividades, oito são obrigatórias e três são complementares. Somente a apresentação exige a conclusão de um tópico anterior. Os demais agrupamentos e a ordem de visita orientam a prática. As revisões do caderno usam comparação visual sem atribuir uma nota institucional. [Plano e orientações de revisão](../../docs/plano-desenho.md)
 
+### Conexões entre habilidades
+
+As setas registram sugestões de prática do Forge. Conferir um contorno ajuda
+a conferir inclinações e proporções no estudo da mão. Distinguir luz e sombra
+ajuda a comparar a luminosidade das cores e a usar contraste para criar um
+foco na composição. Cor, composição e estrutura da figura oferecem caminhos
+para explicar uma escolha visual na série, conforme o motivo escolhido.
+Cada vínculo cita as sessões que o sustentam. [Percurso de oito sessões](../../docs/plano-desenho.md#percurso-de-oito-sessões)
+
 ### Livros consultados
 
 - **John Ruskin, *The Elements of Drawing*.** A carta I, exercício II, §§11–12, instrui a copiar uma estampa e conferir o contorno por sobreposição. Na carta III, §§193–194, a hierarquia das formas orienta a leitura da composição. Os §§234–238 discutem como manter relações entre cores ao representá-las. [Texto da obra](https://www.gutenberg.org/files/30325/30325-h/30325-h.htm)

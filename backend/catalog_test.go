@@ -89,6 +89,23 @@ func TestDrawingSeed(t *testing.T) {
 	if err = runSeed(db, string(script), true); err != nil {
 		t.Fatal(err)
 	}
+	var links, branches, inputs int
+	err = db.QueryRow(`SELECT count(*),
+	 count(CASE WHEN p.catalog_key='des-tom' THEN 1 END),
+	 count(CASE WHEN c.catalog_key='des-analise' THEN 1 END)
+	 FROM skill_relations r
+	 JOIN skills p ON p.id=r.parent_skill_id
+	 JOIN skills c ON c.id=r.child_skill_id
+	 WHERE trim(coalesce(r.bibliographic_references,''))<>''`).Scan(&links, &branches, &inputs)
+	if err != nil || links != 6 || branches != 2 || inputs != 3 {
+		t.Fatalf("grafo de desenho: %d vínculos, %d ramificações e %d entradas na análise, erro %v", links, branches, inputs, err)
+	}
+	err = runSeed(db, `INSERT INTO skill_relations (parent_skill_id,child_skill_id)
+	 SELECT a.id,b.id FROM skills a CROSS JOIN skills b
+	 WHERE a.catalog_key='des-analise' AND b.catalog_key='des-tom';`, true)
+	if err == nil || !strings.Contains(err.Error(), "Relação circular entre habilidades") {
+		t.Fatalf("esperava rejeição do ciclo entre análise, tom e cor: %v", err)
+	}
 	w := httptest.NewRecorder()
 	api(db, func() string { return "2026-01-02" }).ServeHTTP(w, httptest.NewRequest("GET", "/api/curricula", nil))
 	var grades []struct {
