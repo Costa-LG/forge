@@ -30,10 +30,15 @@ func TestCurriculumUnlock(t *testing.T) {
 	}
 	defer db.Close()
 	_, err = db.Exec(`
+ UPDATE topics SET image_url='https://example.org/topic.jpg' WHERE id='desenho';
+ UPDATE skills SET image_url='https://example.org/skill.jpg' WHERE id=1;
  INSERT INTO curricula(id,topic_id,name,kind) VALUES ('f','desenho','Grade Forge','forge');
  INSERT INTO subjects(id,curriculum_id,name,assessment,assessment_source) VALUES ('a','f','Inicial','Critério A','Manual §1'),('b','f','Seguinte',NULL,NULL);
  INSERT INTO exercises(id,topic_id,name,bibliographic_references) VALUES ('x','desenho','Estudo X','Roteiro §2');
  INSERT INTO subject_exercises(subject_id,exercise_id,required,bibliographic_references) VALUES ('a','x',1,'Roteiro §2'),('b','x',1,'Roteiro §2');
+ UPDATE exercises SET image_url='https://example.org/exercise.jpg' WHERE id='x';
+ INSERT INTO skill_exercises(exercise_id,skill_id) VALUES ('x',1);
+ INSERT INTO subject_skills(subject_id,skill_id) VALUES ('a',1);
  INSERT INTO prerequisites(subject_id,requires_id,author,reason,bibliographic_references) VALUES ('b','a','Forge','Justificativa','Livro e roteiro');
  `)
 	if err != nil {
@@ -49,8 +54,11 @@ func TestCurriculumUnlock(t *testing.T) {
 		}
 		return w.Body.String()
 	}
-	if !strings.Contains(call("GET", "/api/curricula", 200), "Critério A") {
-		t.Fatal("critério ausente")
+	body := call("GET", "/api/curricula", 200)
+	for _, want := range []string{"Critério A", `"topicImageUrl":"https://example.org/topic.jpg"`, `"imageUrl":"https://example.org/exercise.jpg"`, `"imageUrl":"https://example.org/skill.jpg"`} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("campo ausente: %s", want)
+		}
 	}
 	if _, err = db.Exec(`INSERT INTO exercises(id,topic_id,name) VALUES ('locked','desenho','Atividade final');
  INSERT INTO subject_exercises(subject_id,exercise_id,required) VALUES ('b','locked',0)`); err != nil {

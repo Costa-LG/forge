@@ -15,6 +15,7 @@ import { ActionButton } from '../atoms/ActionButton';
 import { shared } from '../styles';
 
 type Reference = { name: string; source: string | null };
+type Skill = Reference & { imageUrl: string | null };
 type Subject = Reference & {
   id: string;
   description: string | null;
@@ -31,13 +32,14 @@ type Subject = Reference & {
     author: string;
     complete: number;
   })[];
-  skills: Reference[];
+  skills: Skill[];
   activities: (Reference & {
+    imageUrl: string | null;
     id: string;
     description: string;
     reference: string;
     required: number | null;
-    skills: Reference[];
+    skills: Skill[];
     done: number;
   })[];
 };
@@ -45,6 +47,7 @@ type Grade = Reference & {
   id: string;
   kind: 'forge' | 'source';
   topic: string;
+  topicImageUrl: string | null;
   description: string | null;
   institution: string | null;
   country: string | null;

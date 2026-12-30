@@ -63,7 +63,15 @@ func initialize(db *sql.DB) error {
 			PRAGMA user_version=3;`); err != nil {
 			return err
 		}
+		fallthrough
 	case 3:
+		if _, err := tx.Exec(`ALTER TABLE topics ADD COLUMN image_url TEXT;
+			ALTER TABLE skills ADD COLUMN image_url TEXT;
+			ALTER TABLE exercises ADD COLUMN image_url TEXT;
+			PRAGMA user_version=4;`); err != nil {
+			return err
+		}
+	case 4:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}

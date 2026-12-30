@@ -152,6 +152,11 @@ as grades ativas. Sessões, conclusões de atividades e aprovações continuam
 vinculadas aos registros de origem. O seed de desenho arquiva as quatro grades
 da seleção anterior ao carregar a nova.
 
+A versão 4 acrescenta `image_url` a `topics`, `skills` e `exercises`. A migração
+mantém `NULL` onde não há imagem. O seed de Desenho atualiza as URLs pelas
+mesmas chaves do catálogo. O campo de tópico pertence a Desenho como um todo.
+Os nós da grade são disciplinas (`subjects`).
+
 O identificador antigo da missão continua válido para sessões anteriores.
 As habilidades simuladas conservam os IDs e os créditos. Habilidades
 curadas têm uma chave estável própria. O importador restringe escritas ao

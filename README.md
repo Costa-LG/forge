@@ -174,9 +174,11 @@ go run . -check-seed -seed seeds/desenho.sql
 O importador controla a transação e verifica a reaplicação do script,
 as referências e as relações do catálogo. O SQL contém as instruções de
 dados. Para aplicar a um arquivo específico acrescente `-database /caminho/forge.db`
-ao comando de importação. O servidor migra a versão 1 ao abrir o banco.
+ao comando de importação. O servidor migra bancos anteriores ao abri-los.
 `make check` inclui os testes de migração, importação, desbloqueio e interface.
 
 A API expõe `GET /api/curricula`, `PUT /api/subjects/{id}/exercises/{exercise}`
 e `PUT /api/subjects/{id}/approval`. As escritas aceitam repetição e retornam
 204 ao confirmar ou 409 quando a atividade ou disciplina está indisponível.
+A consulta traz `topicImageUrl` para o tópico e `imageUrl` para exercícios e
+habilidades. Esses campos retornam `null` quando não há imagem cadastrada.
