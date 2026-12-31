@@ -11,6 +11,7 @@ quando criar um tópico.
 
 - [Proposta de revisão da plataforma e piloto](docs/plataforma.md)
 - [Progressão, XP e proficiência](docs/progressao.md)
+- [Plano de atualização visual e constelações](docs/atualizacao-visual.md)
 - [Planejamento e duração dos treinos](docs/planejamento.md)
 - [Aprendizagem, prática e retenção com o agente `aprendizagem`](docs/aprendizagem.md)
 - [Plano de estudos de desenho e mapa de tópicos](docs/plano-desenho.md)
