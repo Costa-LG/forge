@@ -5,7 +5,12 @@ import 'primereact/resources/themes/lara-light-teal/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 import './styles.css';
-import { type Section, sections, usePractice } from '../practice';
+import {
+  type PracticeChoice,
+  type Section,
+  sections,
+  usePractice,
+} from '../practice';
 import { PracticeStatus } from './molecules/PracticeStatus';
 import { History } from './organisms/History';
 import { AppLayout } from './templates/AppLayout';
@@ -52,7 +57,7 @@ function sectionFromAddress(): Section {
 }
 
 function Forge() {
-  const { day, busy, error, load } = usePractice();
+  const { day, busy, error, load, choose, choice } = usePractice();
   const [section, setSection] = useState(sectionFromAddress);
   const [open, setOpen] = useState(false);
   const [show, setShow] = useState(
@@ -77,7 +82,8 @@ function Forge() {
     window.localStorage.setItem('illustration', String(value));
     setShow(value);
   }
-  function openMission() {
+  function openMission(mission?: PracticeChoice) {
+    choose(mission);
     go('Hoje');
   }
   return (
@@ -91,18 +97,22 @@ function Forge() {
       <PracticeStatus busy={busy} error={error} onRetry={() => load()} />
       {day && section === 'Hoje' && (
         <Today
-          key={day.date}
+          key={day.date + ':' + (choice?.id ?? '')}
+          choice={choice}
+          onCancel={() => choose()}
           day={day}
           show={show}
           disabled={busy || error}
-          onComplete={minutes => load(day.date, minutes)}
+          onComplete={(minutes, mastery) =>
+            load(day.date, minutes, mastery, choice?.id)
+          }
           onCalendar={() => go('Calendário')}
         />
       )}
       {day && section === 'Calendário' && (
         <History day={day} onOpen={openMission} />
       )}
-      {section === 'Fluxograma' && <Flow onOpen={openMission} />}
+      {section === 'Fluxograma' && <Flow onOpen={openMission} day={day} />}
       {day && section === 'Perfil' && <Profile day={day} />}
       {section === 'Configurações' && (
         <Settings show={show} onChange={changeIllustration} />

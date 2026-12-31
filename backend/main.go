@@ -10,7 +10,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 func api(db *sql.DB, today func() string) http.Handler {
@@ -22,17 +24,37 @@ func api(db *sql.DB, today func() string) http.Handler {
 				http.Error(w, "Dia encerrado", http.StatusConflict)
 				return
 			}
-			body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1024))
+			body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 4096))
 			var input struct {
-				Minutes    int    `json:"minutes"`
-				ExerciseID string `json:"exerciseId"`
+				Minutes       *int   `json:"minutes"`
+				ExerciseID    string `json:"exerciseId"`
+				MasteryResult string `json:"masteryResult"`
 			}
-			if err != nil || len(body) > 0 && (json.Unmarshal(body, &input) != nil || input.Minutes < 1 || input.Minutes > 1440) {
-				http.Error(w, "Informe de 1 a 1440 minutos", 400)
+			if err != nil || len(body) > 0 && json.Unmarshal(body, &input) != nil {
+				http.Error(w, "Registro de treino inválido", 400)
 				return
 			}
-			if err := saveDay(db, day, input.ExerciseID, input.Minutes); errors.Is(err, sql.ErrNoRows) {
+			minutes := 0
+			if input.Minutes != nil {
+				minutes = *input.Minutes
+				if minutes < 1 || minutes > 1440 {
+					http.Error(w, "Informe de 1 a 1440 minutos", 400)
+					return
+				}
+			} else if len(body) > 0 && input.ExerciseID == "" {
+				http.Error(w, "Informe a duração ou o exercício", 400)
+				return
+			}
+			mastery := strings.TrimSpace(input.MasteryResult)
+			if utf8.RuneCountInString(mastery) > 240 {
+				http.Error(w, "Informe até 240 caracteres no resultado", 400)
+				return
+			}
+			if err := saveDay(db, day, input.ExerciseID, minutes, mastery); errors.Is(err, sql.ErrNoRows) {
 				http.Error(w, "Exercício desconhecido", 400)
+				return
+			} else if errors.Is(err, errMasteryUnavailable) {
+				http.Error(w, err.Error(), 400)
 				return
 			} else if errors.Is(err, errExerciseLocked) {
 				http.Error(w, err.Error(), http.StatusConflict)

@@ -1,8 +1,8 @@
 # Forge
 
-Prática pessoal de desenho com uma missão nas datas do cronograma. Cada dia
-concluído vale 100 XP, uma única vez. Estes valores são provisórios. A conclusão
-é autodeclarada.
+Prática pessoal de desenho com uma missão nas datas do cronograma. Cada hora
+de prática registrada vale 100 XP. Consulte as [patentes e regras de
+progressão](docs/progressao.md). A conclusão é autodeclarada.
 
 ## Testar no navegador
 
@@ -33,11 +33,12 @@ Em Seu ritmo, passe o ponteiro sobre uma data para ver o exercício e o XP.
 As datas em Hoje não aceitam cliques. O ícone à direita de Seu ritmo abre
 a tela Calendário. O círculo cheio indica hoje e os vazados indicam treinos anteriores.
 Datas com treino realizado ou estudo planejado abrem os detalhes do dia.
-Um ✓ verde indica XP adquirido. O link do treino de hoje abre a missão.
+Um ✓ verde indica um treino registrado. O link do treino de hoje abre a missão.
 As datas sublinhadas no Calendário abrem os estudos
 planejados do [primeiro ciclo de desenho](docs/planejamento.md), com horário,
-duração e instruções. Perfil mostra o total de dias e o
-último treino. Fluxograma apresenta as grades importadas e suas disciplinas. Configurações
+duração e instruções. Perfil mostra o nível do Personagem, os Talentos e a
+sequência de dias. Fluxograma apresenta as Classes, Trilhas e Missões.
+A ação **Registrar prática** abre uma atividade em Hoje. Configurações
 permite ocultar a ilustração. A escolha fica salva no navegador e vale durante
 a sessão no aplicativo nativo.
 
@@ -54,9 +55,12 @@ Para iniciar só a API, execute `cd backend && go run .`. Consulte
 `GET /api/today` e registre a conclusão com `PUT /api/days/AAAA-MM-DD`
 usando a data retornada. O corpo opcional `{"minutes":60}` aceita de 1 a
 1.440 minutos inteiros. A primeira conclusão é definitiva. O envio sem corpo
-registra apenas o dia para o XP, sem atribuir tempo. As duas rotas retornam
-os totais acumulados `minutes` e `skillSeconds` (segundos por habilidade), o
-cronograma em `schedule` e os títulos dos treinos concluídos em `historyTitles`.
+registra o dia de prática e rende 0 XP. As duas rotas retornam os totais
+`minutes` e `skillSeconds`, o cronograma em `schedule`, o título e o XP por
+data em `historyTitles` e `historyXP`, e as fichas de progressão em `rpg`.
+`xp` é o saldo acumulado e `reward` é o XP efetivamente ganho hoje.
+Missões com um Desafio de Maestria aceitam `masteryResult` com até 240
+caracteres em registros com duração.
 
 A API aceita também `{"exerciseId":"cilindros","minutes":60}`. O identificador
 deve existir no catálogo. Com o campo omitido, a API usa o exercício
@@ -67,7 +71,7 @@ Há uma conclusão por dia no total, independentemente do tópico.
 O servidor escuta apenas em loopback e usa o dia local do computador.
 Na primeira execução cria o [banco SQLite](docs/banco.md) vazio de treinos
 em `backend/data/forge.db`. As pastas de teste em `backend/data/days/`
-são ignoradas. Não há conta, sincronização externa nem avaliação de desenhos.
+são ignoradas. Os Desafios de Maestria registram autoavaliações.
 
 ## Componentes do frontend
 

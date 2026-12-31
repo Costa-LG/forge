@@ -30,17 +30,16 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
     viewport,
   );
   const [offset, setOffset] = useState(0);
-  const reward = calendarReward(day, selected);
+
   const study = selected ? day.schedule?.[selected] : undefined;
   const selectedTitle = selected
     ? exerciseTitleForDate(day, selected)
     : undefined;
-  const badge = (
-    <Text style={[s.reward, reward.earned && s.earned]}>
-      {reward.earned ? '✓ ' : ''}
-      {reward.label}
-    </Text>
-  );
+  function rewardBadge(date: string) {
+    const label = calendarReward(day, date);
+    if (label === undefined) return null;
+    return <Text style={[s.reward, s.earned]}>✓ {label}</Text>;
+  }
   const [year, month] = today.split('-').map(Number);
   const first = new Date(year, month - 1 + offset, 1);
   const prefix =
@@ -156,7 +155,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                       ]}
                     >
                       <Text style={[s.link, s.title]}>{title}</Text>
-                      {(done || date === today) && badge}
+                      {rewardBadge(date)}
                     </View>
                   )}
                 </View>
@@ -193,31 +192,34 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                   <Text style={s.number}>{study.instructions}</Text>
                 </View>
               )}
-              {selectedTitle && (selected === today || reward.earned) && (
-                <View style={s.training}>
-                  {selected === today ? (
-                    <Pressable
-                      style={s.link}
-                      accessibilityRole="link"
-                      onPress={() => {
-                        setSelected(undefined);
-                        onOpen();
-                      }}
-                    >
-                      <Text style={s.exercise}>
-                        {study && study.title === selectedTitle
-                          ? 'Abrir missão'
-                          : selectedTitle}
-                      </Text>
-                    </Pressable>
-                  ) : (
-                    selectedTitle !== study?.title && (
-                      <Text style={[s.exercise, s.link]}>{selectedTitle}</Text>
-                    )
-                  )}
-                  {badge}
-                </View>
-              )}
+              {selectedTitle &&
+                (selected === today || completed.has(selected)) && (
+                  <View style={s.training}>
+                    {selected === today ? (
+                      <Pressable
+                        style={s.link}
+                        accessibilityRole="link"
+                        onPress={() => {
+                          setSelected(undefined);
+                          onOpen();
+                        }}
+                      >
+                        <Text style={s.exercise}>
+                          {study && study.title === selectedTitle
+                            ? 'Abrir missão'
+                            : selectedTitle}
+                        </Text>
+                      </Pressable>
+                    ) : (
+                      selectedTitle !== study?.title && (
+                        <Text style={[s.exercise, s.link]}>
+                          {selectedTitle}
+                        </Text>
+                      )
+                    )}
+                    {rewardBadge(selected)}
+                  </View>
+                )}
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setSelected(undefined)}

@@ -18,18 +18,23 @@ JSON fica fora do banco.
 | `skills` | Habilidades que podem ser compartilhadas entre tópicos. |
 | `skill_exercises` | Relação muitos para muitos entre habilidades e exercícios. |
 | `skill_relations` | Links direcionados entre habilidades do catálogo. No seed de Desenho, a seta sugere onde reaplicar uma habilidade na prática e a referência explica a escolha. |
-| `training_sessions` | Uma conclusão por data local, com exercício e duração opcional em segundos. |
+| `training_sessions` | Uma conclusão por data local, com exercício, duração opcional em segundos e resultado opcional de Desafio de Maestria. |
 | `session_credits` | Segundos creditados por sessão e habilidade no momento da conclusão. |
 | `study_schedule` | Data local e exercício planejado para a missão do dia. |
 
-A sessão referencia o exercício, que determina o tópico. Para uma habilidade
-compartilhada, o [cálculo dos créditos](progressao.md) conta exercícios de todos
-os tópicos. A sessão e os créditos são gravados juntos. Uma nova tentativa
-no mesmo dia preserva o primeiro registro. XP e totais são derivados dos dados.
+A sessão referencia o exercício, que determina o tópico. O backend
+divide o tempo entre os talentos vinculados ao exercício e grava
+sessão e créditos juntos. Uma nova tentativa no mesmo dia preserva o
+primeiro registro. As [fichas de RPG](progressao.md) derivam XP e níveis dos
+segundos da sessão e dos créditos armazenados. Cada grade soma a sessão
+uma vez, mesmo quando duas disciplinas contêm o mesmo exercício.
 
 A versão 6 instala o [primeiro cronograma de desenho](../backend/study_schedule.sql)
 com seus exercícios. A versão 7 acrescenta as [práticas curtas](../backend/study_practice.sql)
-entre as sessões principais. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
+entre as sessões principais. A versão 8 acrescenta os campos de Desafio de
+Maestria e [vincula os exercícios do calendário](../backend/drawing_links.sql)
+ao catálogo de desenho. A importação do catálogo também aplica esses
+vínculos. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste
 `TestPracticeAcrossTopics` demonstra esse fluxo com leitura em Línguas.

@@ -26,7 +26,7 @@ func testDatabase(t *testing.T, dir string) *sql.DB {
 func TestDailyMission(t *testing.T) {
 	dir := t.TempDir()
 	day := "2026-12-25"
-	request := func(method, path string, status, xp int, done bool) {
+	request := func(method, path string, status, historyCount int, done bool) {
 		t.Helper()
 		// Reopen the file to verify persistence across restarts.
 		w := httptest.NewRecorder()
@@ -51,21 +51,21 @@ func TestDailyMission(t *testing.T) {
 			Reward  int
 			History []string
 		}
-		if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || state.Date != day || state.XP != xp || state.Done != done || state.Reward != 100 {
+		if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || state.Date != day || state.XP != 0 || state.Done != done || state.Reward != 0 {
 			t.Fatalf("unexpected state: %s", w.Body)
 		}
-		if state.History == nil || len(state.History)*100 != xp || (done && state.History[len(state.History)-1] != day) {
+		if state.History == nil || len(state.History) != historyCount || (done && state.History[len(state.History)-1] != day) {
 			t.Fatalf("unexpected history: %s", w.Body)
 		}
 	}
 	request("GET", "/api/today", 200, 0, false)
-	request("PUT", "/api/days/"+day, 200, 100, true)
-	request("PUT", "/api/days/"+day, 200, 100, true)
-	request("GET", "/api/today", 200, 100, true)
+	request("PUT", "/api/days/"+day, 200, 1, true)
+	request("PUT", "/api/days/"+day, 200, 1, true)
+	request("GET", "/api/today", 200, 1, true)
 	day = "2026-12-26"
 	request("PUT", "/api/days/2026-12-25", 409, 0, false)
-	request("GET", "/api/today", 200, 100, false)
-	request("PUT", "/api/days/"+day, 200, 200, true)
+	request("GET", "/api/today", 200, 1, false)
+	request("PUT", "/api/days/"+day, 200, 2, true)
 }
 
 func TestScheduledMission(t *testing.T) {
@@ -98,7 +98,7 @@ func TestScheduledMission(t *testing.T) {
 			t.Fatalf("cronograma incorreto em %s: %+v", date.Format(time.DateOnly), study)
 		}
 	}
-	if state := request("PUT", "/api/days/"+day, `{"minutes":45}`); state.XP != 100 || state.Minutes != 45 {
+	if state := request("PUT", "/api/days/"+day, `{"minutes":45}`); state.XP != 75 || state.Minutes != 45 {
 		t.Fatalf("treino inválido: %+v", state)
 	}
 	if state := request("PUT", "/api/days/"+day, `{"exerciseId":"cilindros","minutes":60}`); state.HistoryTitles[day] != "Observação e contorno" || state.Minutes != 45 {
@@ -109,11 +109,11 @@ func TestScheduledMission(t *testing.T) {
 	if study.Minutes < 10 || study.Minutes > 20 {
 		t.Fatalf("duração da revisão curta inesperada: %+v", study)
 	}
-	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != study.Title || state.XP != 200 || state.Minutes != 57 {
+	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != study.Title || state.XP != 95 || state.Minutes != 57 {
 		t.Fatalf("prática curta registrada incorretamente: %+v", state)
 	}
 	day = "2027-02-04"
-	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 300 || state.Minutes != 57 {
+	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 95 || state.Minutes != 57 {
 		t.Fatalf("revisão registrada incorretamente: %+v", state)
 	}
 }
@@ -151,7 +151,7 @@ func TestPracticeCredits(t *testing.T) {
 		SkillSeconds map[string]float64
 		XP           int
 	}
-	want := map[string]float64{"Coordenação motora": 1600, "Perspectiva": 2400, "Percepção espacial": 1800}
+	want := map[string]float64{"Coordenação motora": 2400, "Perspectiva": 2400, "Percepção espacial": 2400}
 	if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || state.Minutes != 120 || state.XP != 200 || !maps.Equal(state.SkillSeconds, want) {
 		t.Fatalf("unexpected credits: %s", w.Body)
 	}
@@ -167,7 +167,7 @@ func TestConcurrentPractice(t *testing.T) {
 			w := httptest.NewRecorder()
 			handler.ServeHTTP(w, httptest.NewRequest("PUT", "/api/days/2026-12-25", strings.NewReader(`{"minutes":15}`)))
 			var state struct{ Minutes, XP int }
-			if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || state.Minutes != 15 || state.XP != 100 {
+			if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil || state.Minutes != 15 || state.XP != 25 {
 				t.Errorf("unexpected state: %s", w.Body)
 			}
 		}()
@@ -223,7 +223,7 @@ func TestPracticeAcrossTopics(t *testing.T) {
 	put(`{"minutes":60}`, 200)
 	day = "2026-12-26"
 	state := put(`{"exerciseId":"leitura","minutes":15}`, 200)
-	if state.Minutes != 75 || state.XP != 200 || state.SkillSeconds["Vocabulário"] != 900 || state.SkillSeconds["Perspectiva"] != 1200 {
+	if state.Minutes != 75 || state.XP != 125 || state.SkillSeconds["Vocabulário"] != 900 || state.SkillSeconds["Perspectiva"] != 1200 {
 		t.Fatalf("unexpected totals: %+v", state)
 	}
 	var topic string

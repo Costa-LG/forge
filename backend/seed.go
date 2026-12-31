@@ -86,12 +86,19 @@ func runSeed(db *sql.DB, script string, persist bool) error {
 		}
 		return sqlite.SQLITE_DENY
 	}
-	execute := func() error {
+	executeScript := func() error {
 		if err := conn.Raw(func(c any) error { c.(*sqlite.SQLiteConn).RegisterAuthorizer(authorize); return nil }); err != nil {
 			return err
 		}
 		defer conn.Raw(func(c any) error { c.(*sqlite.SQLiteConn).RegisterAuthorizer(nil); return nil })
 		_, err := tx.Exec(script)
+		return err
+	}
+	execute := func() error {
+		if err := executeScript(); err != nil {
+			return err
+		}
+		_, err := tx.Exec(drawingLinks)
 		return err
 	}
 	if err = execute(); err != nil {

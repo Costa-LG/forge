@@ -85,7 +85,7 @@ func TestRetiredDrawingMaterialPreservesProgress(t *testing.T) {
 	if completion.Code != 409 {
 		t.Fatalf("exercício arquivado aceitou conclusão: %d", completion.Code)
 	}
-	if err := saveDay(db, "2026-01-02", "des-mao-hachura", 20); err != sql.ErrNoRows {
+	if err := saveDay(db, "2026-01-02", "des-mao-hachura", 20, ""); err != sql.ErrNoRows {
 		t.Fatalf("exercício arquivado aceitou treino: %v", err)
 	}
 	var count int

@@ -155,7 +155,10 @@ func TestDrawingSeed(t *testing.T) {
 			if a.Source == "" || len(a.Skills) == 0 {
 				t.Fatalf("atividade incompleta: %s", a.ID)
 			}
-			checkImage(a.ID, a.ImageURL)
+			// Calendar practices are text-only; the curated activities retain images.
+			if !strings.HasPrefix(a.ID, "plano-") {
+				checkImage(a.ID, a.ImageURL)
+			}
 			exercises[a.ID] = true
 			for _, k := range a.Skills {
 				skills[k.Name] = true
@@ -163,7 +166,7 @@ func TestDrawingSeed(t *testing.T) {
 			}
 		}
 	}
-	if len(exercises) != 27 || len(skills) != 14 {
+	if len(exercises) != 51 || len(skills) != 14 {
 		t.Fatalf("percurso com %d exercícios e %d habilidades", len(exercises), len(skills))
 	}
 	for _, suffix := range []string{

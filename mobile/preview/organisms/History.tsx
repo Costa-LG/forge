@@ -50,14 +50,8 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
 
   function rewardTag(date: string) {
     const reward = calendarReward(day, date);
-    return (
-      <Tag
-        rounded
-        className={reward.earned ? 'earned' : undefined}
-        icon={reward.earned ? 'pi pi-check' : 'pi pi-bolt'}
-        value={reward.label}
-      />
-    );
+    if (reward === undefined) return null;
+    return <Tag rounded className="earned" icon="pi pi-check" value={reward} />;
   }
   function renderDate(d: { year: number; month: number; day: number }) {
     const date = isoDate(d.year, d.month, d.day);

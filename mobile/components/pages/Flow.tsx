@@ -9,13 +9,14 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { base } from '../../practice';
+import { base, type Day, type PracticeChoice } from '../../practice';
 import { Card } from '../atoms/Card';
 import { ActionButton } from '../atoms/ActionButton';
+import { MasteryNote, RPGProgress } from '../molecules/RPGProgress';
 import { shared } from '../styles';
 
 type Reference = { name: string; source: string | null };
-type Skill = Reference & { imageUrl: string | null };
+type Skill = Reference & { id: number; imageUrl: string | null };
 type Subject = Reference & {
   id: string;
   description: string | null;
@@ -37,6 +38,8 @@ type Subject = Reference & {
     imageUrl: string | null;
     id: string;
     description: string;
+    criterion: string | null;
+    practiceAvailable: number;
     reference: string;
     required: number | null;
     skills: Skill[];
@@ -47,6 +50,7 @@ type Grade = Reference & {
   id: string;
   kind: 'forge' | 'source';
   topic: string;
+  topicId: string;
   topicImageUrl: string | null;
   description: string | null;
   institution: string | null;
@@ -77,7 +81,13 @@ function Citation({ value }: { value?: string | null }) {
   );
 }
 
-export function Flow({ onOpen }: { onOpen: () => void }) {
+export function Flow({
+  onOpen,
+  day,
+}: {
+  onOpen: (mission?: PracticeChoice) => void;
+  day?: Day;
+}) {
   const [grades, setGrades] = useState<Grade[]>([]);
   const [gradeId, selectGrade] = useState('');
   const [subjectId, selectSubject] = useState('');
@@ -108,6 +118,7 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
     grades.find(g => g.id === gradeId) ??
     grades.find(g => g.kind === 'forge') ??
     grades[0];
+  const rpg = day?.rpg;
   const subject = grade?.subjects.find(item => item.id === subjectId);
   function openGrade(id: string, subjectID = '') {
     selectGrade(id);
@@ -134,7 +145,7 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
       {!busy && !error && !grade && (
         <>
           <Text>Nenhuma grade cadastrada.</Text>
-          <ActionButton label="Abrir missão" onPress={onOpen} />
+          <ActionButton label="Abrir missão" onPress={() => onOpen()} />
         </>
       )}
       {grade && (
@@ -157,6 +168,13 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
                   </Text>
                 </Pressable>
               ))}
+          </View>
+          <View style={s.ranks}>
+            <RPGProgress
+              label={`Classe · ${grade.topic}`}
+              rank={rpg?.classes[grade.topicId]}
+            />
+            <RPGProgress label="Trilha · Grade" rank={rpg?.grades[grade.id]} />
           </View>
           <Text style={s.caption}>
             {grade.kind === 'forge'
@@ -194,6 +212,12 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
                         ]}
                       >
                         <Text style={s.title}>{item.name}</Text>
+                        {rpg?.trails[item.id] && (
+                          <Text style={s.status}>
+                            Nível {rpg.trails[item.id].level} ·{' '}
+                            {rpg.trails[item.id].title}
+                          </Text>
+                        )}
                         {!!item.skills.length && (
                           <Text style={s.caption}>
                             {item.skills.map(skill => skill.name).join(' · ')}
@@ -247,6 +271,10 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
                   </View>
                   <ScrollView key={subject.id} contentContainerStyle={s.detail}>
                     {!!error && <Text accessibilityRole="alert">{error}</Text>}
+                    <RPGProgress
+                      label="Trilha · Disciplina"
+                      rank={rpg?.trails[subject.id]}
+                    />
                     {subject.description && <Text>{subject.description}</Text>}
                     {grade.kind === 'source' && (
                       <Citation value={subject.source} />
@@ -285,12 +313,21 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
                     {subject.skills.map(k => (
                       <View key={k.name}>
                         <Text style={s.title}>{k.name}</Text>
+                        <RPGProgress
+                          label="Talento"
+                          rank={rpg?.talents[k.id]}
+                        />
+                        <MasteryNote evidence={rpg?.mastery[k.id]} />
                         <Citation value={k.source} />
                       </View>
                     ))}
                     {subject.activities.map(a => (
                       <View key={a.id} style={s.activity}>
                         <Text style={s.title}>{a.name}</Text>
+                        <RPGProgress
+                          label="Missão"
+                          rank={rpg?.missions[a.id]}
+                        />
                         <Text>{a.description}</Text>
                         {a.skills.map(k => (
                           <Text key={k.name} style={s.source}>
@@ -300,6 +337,30 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
                         <Citation value={a.source} />
                         {a.reference !== a.source && (
                           <Citation value={a.reference} />
+                        )}
+                        {day && (
+                          <ActionButton
+                            label={
+                              day.done
+                                ? 'Prática de hoje registrada'
+                                : 'Registrar prática'
+                            }
+                            disabled={
+                              busy ||
+                              day.done ||
+                              (!a.practiceAvailable &&
+                                day.schedule?.[day.date]?.id !== a.id)
+                            }
+                            onPress={() => {
+                              selectSubject('');
+                              onOpen({
+                                id: a.id,
+                                title: a.name,
+                                instructions: a.description,
+                                criterion: a.criterion,
+                              });
+                            }}
+                          />
                         )}
                         {grade.kind === 'forge' && (
                           <>
@@ -356,6 +417,7 @@ export function Flow({ onOpen }: { onOpen: () => void }) {
   );
 }
 const s = StyleSheet.create({
+  ranks: { gap: 10 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   option: {
     padding: 10,

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Navigation } from '../organisms/Navigation';
 import type { Section } from '../../practice';
+import { formatXP } from '../../practice';
 import { shared, rust, ink } from '../styles';
 
 export function AppLayout({
@@ -44,7 +45,7 @@ export function AppLayout({
       >
         <View style={shared.row}>
           <Text style={s.title}>{section}</Text>
-          {xp !== undefined && <Text style={s.xp}>{xp} XP</Text>}
+          {xp !== undefined && <Text style={s.xp}>{formatXP(xp)} XP</Text>}
         </View>
         {children}
       </ScrollView>

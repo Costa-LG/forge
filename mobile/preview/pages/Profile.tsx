@@ -3,14 +3,16 @@ import { Avatar } from 'primereact/avatar';
 import { Card } from 'primereact/card';
 import { Divider } from 'primereact/divider';
 import { Tag } from 'primereact/tag';
-import { type Day, format, formatCredit } from '../../practice';
+import { type Day, format } from '../../practice';
+import { RPGProgress } from '../../components/molecules/RPGProgress';
+import { Talents } from '../../components/organisms/Talents';
 
 export function Profile({ day }: { day: Day }) {
   return (
     <Card>
       <Avatar icon="pi pi-user" size="large" shape="circle" />
-      <h2>Perfil pessoal</h2>
-      <p>Desenho</p>
+      <h2>Personagem</h2>
+      <RPGProgress rank={day.rpg.character} />
       <Divider />
       <div className="row">
         Dias de treino
@@ -24,21 +26,18 @@ export function Profile({ day }: { day: Day }) {
             : 'Nenhum treino registrado'}
         </span>
       </div>
-      {day.minutes > 0 && (
-        <>
-          <div className="row">
-            Tempo de prática <strong>{day.minutes} min</strong>
-          </div>
-          <Divider />
-          <h3>Crédito por habilidade</h3>
-          {Object.entries(day.skillSeconds).map(([skill, seconds]) => (
-            <div className="row" key={skill}>
-              {skill}
-              <strong>{formatCredit(seconds)}</strong>
-            </div>
-          ))}
-        </>
-      )}
+      <div className="row">
+        Sequência atual{' '}
+        <span>
+          {day.streak} {day.streak === 1 ? 'dia' : 'dias'}
+        </span>
+      </div>
+      <div className="row">
+        Tempo de prática <strong>{day.minutes} min</strong>
+      </div>
+      <Divider />
+      <h3>Talentos · Habilidades</h3>
+      <Talents rpg={day.rpg} />
     </Card>
   );
 }

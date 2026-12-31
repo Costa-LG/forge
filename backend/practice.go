@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/url"
 	"path/filepath"
+	"time"
 
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -22,6 +23,12 @@ var studyScheduleSchema string
 
 //go:embed study_practice.sql
 var studyPracticeSchema string
+
+//go:embed rpg.sql
+var rpgSchema string
+
+//go:embed drawing_links.sql
+var drawingLinks string
 
 func openDatabase(path string) (*sql.DB, error) {
 	absolute, err := filepath.Abs(path)
@@ -93,7 +100,12 @@ func initialize(db *sql.DB) error {
 		if _, err := tx.Exec(studyPracticeSchema); err != nil {
 			return err
 		}
+		fallthrough
 	case 7:
+		if _, err := tx.Exec(rpgSchema + drawingLinks); err != nil {
+			return err
+		}
+	case 8:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}
@@ -102,15 +114,18 @@ func initialize(db *sql.DB) error {
 
 var errExerciseLocked = errors.New("conclua os pré-requisitos do exercício")
 
-func saveDay(db *sql.DB, day, exercise string, minutes int) error {
+var errMasteryUnavailable = errors.New("informe a duração de uma missão com Desafio de Maestria")
+
+func saveDay(db *sql.DB, day, exercise string, minutes int, mastery string) error {
 	tx, err := db.Begin()
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
 	var id string
-	if err := tx.QueryRow(`SELECT id FROM exercises WHERE archived=0 AND id=COALESCE(
- NULLIF(?, ''), (SELECT exercise_id FROM study_schedule WHERE study_date=?), 'cilindros')`, exercise, day).Scan(&id); err != nil {
+	var hasChallenge bool
+	if err := tx.QueryRow(`SELECT id, mastery_criterion IS NOT NULL FROM exercises WHERE archived=0 AND id=COALESCE(
+ NULLIF(?, ''), (SELECT exercise_id FROM study_schedule WHERE study_date=?), 'cilindros')`, exercise, day).Scan(&id, &hasChallenge); err != nil {
 		return err
 	}
 	var locked bool
@@ -118,16 +133,20 @@ func saveDay(db *sql.DB, day, exercise string, minutes int) error {
  FROM subject_exercises e JOIN subjects s ON s.id=e.subject_id
  JOIN curricula c ON c.id=s.curriculum_id JOIN subject_access p ON p.id=s.id
  WHERE e.exercise_id=? AND c.kind='forge' AND c.archived=0
- AND NOT EXISTS(SELECT 1 FROM training_sessions WHERE training_date=?)`, id, day).Scan(&locked); err != nil {
+ AND NOT EXISTS(SELECT 1 FROM study_schedule WHERE exercise_id=? AND study_date=?)
+ AND NOT EXISTS(SELECT 1 FROM training_sessions WHERE training_date=?)`, id, id, day, day).Scan(&locked); err != nil {
 		return err
 	}
 	if locked {
 		return errExerciseLocked
 	}
+	if mastery != "" && (!hasChallenge || minutes == 0) {
+		return errMasteryUnavailable
+	}
 	result, err := tx.Exec(`
-        INSERT INTO training_sessions(training_date, exercise_id, duration_seconds)
-        VALUES (?, ?, NULLIF(?, 0) * 60)
-        ON CONFLICT(training_date) DO NOTHING`, day, id, minutes)
+        INSERT INTO training_sessions(training_date, exercise_id, duration_seconds, mastery_result)
+        VALUES (?, ?, NULLIF(?, 0) * 60, NULLIF(?, ''))
+        ON CONFLICT(training_date) DO NOTHING`, day, id, minutes, mastery)
 	if err != nil {
 		return err
 	}
@@ -136,12 +155,11 @@ func saveDay(db *sql.DB, day, exercise string, minutes int) error {
 		return err
 	}
 	if inserted > 0 && minutes > 0 {
-		// Freeze both catalog counts before a future edit can change the credit.
+		// Preserve the allocation even if catalog links change later.
 		_, err = tx.Exec(`
             INSERT INTO session_credits(session_id, skill_id, credited_seconds)
             SELECT s.id, link.skill_id, CAST(s.duration_seconds AS REAL)
                 / (SELECT count(*) FROM skill_exercises WHERE exercise_id = s.exercise_id)
-                / (SELECT count(*) FROM skill_exercises WHERE skill_id = link.skill_id)
             FROM training_sessions s
             JOIN skill_exercises link ON link.exercise_id = s.exercise_id
             WHERE s.training_date = ?`, day)
@@ -153,9 +171,11 @@ func saveDay(db *sql.DB, day, exercise string, minutes int) error {
 }
 
 type plannedStudy struct {
+	ID           string `json:"id"`
 	Title        string `json:"title"`
 	Minutes      int    `json:"minutes"`
 	Instructions string `json:"instructions"`
+	Criterion    string `json:"criterion,omitempty"`
 }
 
 type progress struct {
@@ -163,45 +183,57 @@ type progress struct {
 	Done          bool                    `json:"done"`
 	History       []string                `json:"history"`
 	HistoryTitles map[string]string       `json:"historyTitles"`
+	HistoryXP     map[string]float64      `json:"historyXP"`
 	Schedule      map[string]plannedStudy `json:"schedule"`
-	XP            int                     `json:"xp"`
-	Reward        int                     `json:"reward"`
+	TodayMission  string                  `json:"todayMission,omitempty"`
+	XP            float64                 `json:"xp"`
+	Reward        float64                 `json:"reward"`
 	Minutes       int                     `json:"minutes"`
+	Streak        int                     `json:"streak"`
 	SkillSeconds  map[string]float64      `json:"skillSeconds"`
+	RPG           rpgProgress             `json:"rpg"`
 }
 
 func loadProgress(db *sql.DB, day string) (progress, error) {
 	p := progress{
 		Date: day, History: []string{}, HistoryTitles: map[string]string{},
-		Schedule: map[string]plannedStudy{}, Reward: 100, SkillSeconds: map[string]float64{},
+		HistoryXP: map[string]float64{}, Schedule: map[string]plannedStudy{}, SkillSeconds: map[string]float64{},
 	}
 	tx, err := db.Begin()
 	if err != nil {
 		return p, err
 	}
 	defer tx.Rollback()
-	rows, err := tx.Query(`SELECT s.training_date, COALESCE(s.duration_seconds,0)/60, e.name
+	rows, err := tx.Query(`SELECT s.training_date, COALESCE(s.duration_seconds,0), e.name, e.id
  FROM training_sessions s JOIN exercises e ON e.id=s.exercise_id ORDER BY s.training_date`)
 	if err != nil {
 		return p, err
 	}
 	defer rows.Close()
+	var totalSeconds, todaySeconds int
 	for rows.Next() {
-		var date, title string
-		var minutes int
-		if err := rows.Scan(&date, &minutes, &title); err != nil {
+		var date, title, id string
+		var seconds int
+		if err := rows.Scan(&date, &seconds, &title, &id); err != nil {
 			return p, err
 		}
 		p.History = append(p.History, date)
 		p.HistoryTitles[date] = title
-		p.Done = p.Done || date == day
-		p.Minutes += minutes
+		p.HistoryXP[date] = float64(seconds) / 36
+		totalSeconds += seconds
+		if date == day {
+			p.Done = true
+			p.TodayMission = id
+			todaySeconds = seconds
+		}
 	}
 	if err := rows.Err(); err != nil {
 		return p, err
 	}
-	p.XP = len(p.History) * p.Reward
-	studies, err := tx.Query(`SELECT s.study_date, e.name, e.estimated_minutes, e.description
+	p.Minutes = totalSeconds / 60
+	p.Streak = practiceStreak(day, p.HistoryXP)
+	p.Reward = p.HistoryXP[day]
+	studies, err := tx.Query(`SELECT s.study_date, e.id, e.name, e.estimated_minutes, e.description, COALESCE(e.mastery_criterion,'')
  FROM study_schedule s JOIN exercises e ON e.id=s.exercise_id`)
 	if err != nil {
 		return p, err
@@ -210,7 +242,7 @@ func loadProgress(db *sql.DB, day string) (progress, error) {
 	for studies.Next() {
 		var date string
 		var study plannedStudy
-		if err := studies.Scan(&date, &study.Title, &study.Minutes, &study.Instructions); err != nil {
+		if err := studies.Scan(&date, &study.ID, &study.Title, &study.Minutes, &study.Instructions, &study.Criterion); err != nil {
 			return p, err
 		}
 		p.Schedule[date] = study
@@ -218,26 +250,26 @@ func loadProgress(db *sql.DB, day string) (progress, error) {
 	if err := studies.Err(); err != nil {
 		return p, err
 	}
-	credits, err := tx.Query(`
-        SELECT CASE WHEN skills.legacy_name IS NOT NULL AND
-                NOT EXISTS (SELECT 1 FROM skills curated WHERE curated.name=skills.legacy_name)
-                THEN skills.legacy_name ELSE skills.name END, sum(c.credited_seconds)
-        FROM session_credits c JOIN skills ON skills.id = c.skill_id
-        GROUP BY skills.id`)
-	if err != nil {
-		return p, err
-	}
-	defer credits.Close()
-	for credits.Next() {
-		var skill string
-		var seconds float64
-		if err := credits.Scan(&skill, &seconds); err != nil {
-			return p, err
-		}
-		p.SkillSeconds[skill] = seconds
-	}
-	if err := credits.Err(); err != nil {
+	if err := p.loadRPG(tx, totalSeconds, todaySeconds); err != nil {
 		return p, err
 	}
 	return p, tx.Commit()
+}
+
+func practiceStreak(day string, history map[string]float64) int {
+	date, err := time.Parse(time.DateOnly, day)
+	if err != nil {
+		return 0
+	}
+	if _, ok := history[day]; !ok {
+		date = date.AddDate(0, 0, -1)
+	}
+	count := 0
+	for {
+		if _, ok := history[date.Format(time.DateOnly)]; !ok {
+			return count
+		}
+		count++
+		date = date.AddDate(0, 0, -1)
+	}
 }

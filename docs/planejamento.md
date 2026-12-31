@@ -35,8 +35,9 @@ durações e os intervalos são hipóteses para este ciclo pessoal. [Aprendizage
 
 Ao concluir a missão, informe os minutos efetivamente praticados para a
 [progressão](progressao.md).
-Neste ciclo, os minutos entram no total de prática. Os exercícios agendados
-ainda aguardam vínculos com as habilidades do catálogo para gerar créditos.
+Os exercícios agendados geram créditos para talentos e disciplinas da grade
+de desenho. O reteste de 1º de fevereiro e a revisão final de 4 de fevereiro
+oferecem um Desafio de Maestria opcional.
 
 A [proposta para escolher a próxima missão](plataforma.md) descreve como
 testar o planejamento com regras simples antes de automatizá-lo.

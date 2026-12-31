@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View, StyleSheet, TextInput } from 'react-native';
 import { ActionButton } from '../atoms/ActionButton';
+import { LevelUps, RPGProgress } from '../molecules/RPGProgress';
 import { Sketch } from '../atoms/Sketch';
 import {
   type Day,
@@ -8,7 +9,9 @@ import {
   format,
   path,
   instructions,
-  exerciseTitleForDate,
+  type PracticeChoice,
+  currentMission,
+  formatXP,
   nextStudyLabel,
 } from '../../practice';
 import { shared, rust } from '../styles';
@@ -17,14 +20,28 @@ export function Mission({
   day,
   illustration,
   onComplete,
+  choice,
+  onCancel,
 }: {
   day: Day;
   illustration: boolean;
-  onComplete?: (minutes?: number) => void;
+  onComplete?: (minutes?: number, mastery?: string) => void;
+  choice?: PracticeChoice;
+  onCancel: () => void;
 }) {
   const duration = useDuration();
-  const title = exerciseTitleForDate(day, day.date);
-  const study = day.schedule?.[day.date];
+  const [result, setResult] = React.useState('');
+  const mission = currentMission(day, choice);
+  const { title } = mission;
+  const mastery = result.trim() || undefined;
+  const needsDuration = !!mastery && duration.minutes === undefined;
+  const xp = day.done
+    ? day.reward
+    : duration.invalid
+    ? 0
+    : ((duration.minutes ?? 0) * 60) / 36;
+  const xpLabel =
+    day.done || xp > 0 ? `+${formatXP(xp)} XP` : '100 XP por hora';
   const cylinders = title === path[2];
   return (
     <>
@@ -45,20 +62,28 @@ export function Mission({
             <Text style={shared.label}>
               {cylinders
                 ? 'DESENHO · 10 PÁGINAS'
-                : study?.title === title
-                ? `DESENHO · ${study.minutes} MIN`
-                : 'TREINO REGISTRADO'}
+                : mission.plannedMinutes
+                ? `DESENHO · ${mission.plannedMinutes} MIN`
+                : day.done
+                ? 'TREINO REGISTRADO'
+                : 'PRÁTICA LIVRE'}
             </Text>
-            <Text style={s.reward}>+{day.reward} XP</Text>
+            <Text style={s.reward}>{xpLabel}</Text>
           </View>
           <Text style={shared.heading}>{title}</Text>
           {cylinders && <Text style={shared.body}>{instructions}</Text>}
-          {study && study.title === title && (
-            <Text style={shared.body}>{study.instructions}</Text>
+          {mission.instructions && (
+            <Text style={shared.body}>{mission.instructions}</Text>
           )}
+          <RPGProgress rank={mission.rank} label="Missão" />
+          {choice && (
+            <ActionButton label="Voltar ao cronograma" onPress={onCancel} />
+          )}
+
           {day.done ? (
             <View style={s.success}>
               <Text style={s.confirmed}>✓ Missão concluída</Text>
+              <LevelUps entries={day.rpg.levelUps} />
               <Text style={shared.body}>
                 {day.schedule ? nextStudyLabel(day) : 'Treino registrado.'}
               </Text>
@@ -82,12 +107,35 @@ export function Mission({
                   Informe de 1 a 1440 minutos inteiros.
                 </Text>
               )}
+              {mission.criterion && (
+                <View style={s.challenge}>
+                  <Text style={shared.label}>
+                    Desafio de Maestria (opcional)
+                  </Text>
+                  <Text style={shared.body}>{mission.criterion}</Text>
+                  <TextInput
+                    accessibilityLabel="Resultado do Desafio de Maestria"
+                    placeholder="Registre o que observou"
+                    maxLength={240}
+                    multiline
+                    style={[shared.body, s.input]}
+                    value={result}
+                    editable={!!onComplete}
+                    onChangeText={setResult}
+                  />
+                </View>
+              )}
+              {needsDuration && (
+                <Text style={shared.body}>
+                  Informe a duração para registrar o desafio.
+                </Text>
+              )}
               {onComplete && (
                 <ActionButton
                   label="Concluir missão"
                   dimOnPress
-                  disabled={duration.invalid}
-                  onPress={() => onComplete(duration.minutes)}
+                  disabled={duration.invalid || needsDuration}
+                  onPress={() => onComplete(duration.minutes, mastery)}
                 />
               )}
             </>
@@ -99,6 +147,7 @@ export function Mission({
 }
 
 const s = StyleSheet.create({
+  challenge: { gap: 6 },
   input: {
     borderWidth: 1,
     borderColor: '#879799',

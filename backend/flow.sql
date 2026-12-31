@@ -1,5 +1,5 @@
 SELECT json_group_array(json_object(
-    'id', c.id, 'name', c.name, 'topic', t.name, 'topicImageUrl', t.image_url, 'description', t.description,
+    'id', c.id, 'name', c.name, 'topic', t.name, 'topicId', t.id, 'topicImageUrl', t.image_url, 'description', t.description,
     'kind', c.kind, 'institution', c.institution, 'country', c.country,
     'version', c.version, 'source', c.bibliographic_references,
     'subjects', json((
@@ -21,16 +21,23 @@ SELECT json_group_array(json_object(
                 JOIN subject_progress pr ON pr.id=r.id WHERE l.subject_id=s.id
             )),
             'skills', json((
-                SELECT json_group_array(json_object('name', k.name, 'imageUrl', k.image_url, 'source', k.bibliographic_references))
+                SELECT json_group_array(json_object('id', k.id, 'name', k.name, 'imageUrl', k.image_url, 'source', k.bibliographic_references))
                 FROM subject_skills l JOIN skills k ON k.id=l.skill_id WHERE l.subject_id=s.id
             )),
             'activities', json((
                 SELECT json_group_array(json_object(
                     'id', e.id, 'name', e.name, 'imageUrl', e.image_url, 'description', e.description,
                     'source', l.bibliographic_references, 'reference', e.bibliographic_references,
-                    'required', l.required,
+                    'required', l.required, 'criterion', e.mastery_criterion,
+                    'practiceAvailable', coalesce((
+                        SELECT max(access.available) FROM subject_exercises link
+                        JOIN subjects sub ON sub.id=link.subject_id
+                        JOIN curricula gr ON gr.id=sub.curriculum_id
+                        JOIN subject_access access ON access.id=sub.id
+                        WHERE link.exercise_id=e.id AND gr.kind='forge' AND gr.archived=0
+                    ), 1),
                     'skills', json((
-                        SELECT json_group_array(json_object('name', k.name, 'imageUrl', k.image_url, 'source', k.bibliographic_references))
+                        SELECT json_group_array(json_object('id', k.id, 'name', k.name, 'imageUrl', k.image_url, 'source', k.bibliographic_references))
                         FROM skill_exercises se JOIN skills k ON k.id=se.skill_id WHERE se.exercise_id=e.id
                     )),
                     'done', EXISTS(SELECT 1 FROM completed_activities d

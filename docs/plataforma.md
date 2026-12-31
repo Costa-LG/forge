@@ -28,17 +28,11 @@ com verificações breves e opcionais quando puderem mudar o treino.
 | Perfil | Mostrar XP e dias de prática, tempo por exercício e resultados por objetivo com data, condições e origem da avaliação. |
 | Fluxograma | Mostrar como exercícios diferentes contribuem para o mesmo objetivo. Testar se isso ajuda a escolher o próximo passo antes de criar bloqueios por nível. |
 
-**Mudança que recomendamos submeter à aprovação.** Manter os 100 XP por
-dia concluído como medida de consistência e a curva crescente como histórico
-de dedicação. Manter Mestre em 10.000 horas como marco de prática. Substituir
-a atribuição automática de “habilidade adquirida” no nível 1 por evidências
-específicas do objetivo. Até a aprovação, o nível 1 segue com o significado
-registrado em [progressão](progressao.md).
-
-Por exemplo, duas pessoas podem somar 500 XP e cinco horas. Uma escolheu a
-operação correta em quatro de cinco problemas novos uma semana depois.
-A outra resolveu a lista com pistas e ainda não tentou novamente. O perfil
-pode mostrar essas diferenças sem atribuir uma nota universal de domínio.
+O sistema de [progressão RPG](progressao.md) usa a duração para calcular XP
+e mostra o resultado dos Desafios de Maestria na ficha do talento. Duas
+pessoas com 500 XP podem ter resultados diferentes. Uma pode escolher a
+operação correta em quatro de cinco problemas novos uma semana depois. A
+outra pode ter resolvido a lista com pistas e ainda aguardar nova tentativa.
 
 ## Como escolher a próxima missão
 

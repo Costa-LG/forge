@@ -1,4 +1,6 @@
 import React from 'react';
+import { InputTextarea } from 'primereact/inputtextarea';
+import { LevelUps, RPGProgress } from '../../components/molecules/RPGProgress';
 import { InputText } from 'primereact/inputtext';
 import { Button } from 'primereact/button';
 import { Card } from 'primereact/card';
@@ -11,7 +13,9 @@ import {
   path,
   instructions,
   format,
-  exerciseTitleForDate,
+  type PracticeChoice,
+  currentMission,
+  formatXP,
   nextStudyLabel,
 } from '../../practice';
 
@@ -19,16 +23,30 @@ export function Mission({
   day,
   show,
   onComplete,
+  choice,
+  onCancel,
   disabled,
 }: {
   day: Day;
   show: boolean;
-  onComplete: (minutes?: number) => void;
+  onComplete: (minutes?: number, mastery?: string) => void;
   disabled: boolean;
+  choice?: PracticeChoice;
+  onCancel: () => void;
 }) {
   const duration = useDuration();
-  const title = exerciseTitleForDate(day, day.date);
-  const study = day.schedule?.[day.date];
+  const [result, setResult] = React.useState('');
+  const mission = currentMission(day, choice);
+  const { title } = mission;
+  const mastery = result.trim() || undefined;
+  const needsDuration = !!mastery && duration.minutes === undefined;
+  const xp = day.done
+    ? day.reward
+    : duration.invalid
+    ? 0
+    : ((duration.minutes ?? 0) * 60) / 36;
+  const xpLabel =
+    day.done || xp > 0 ? `+${formatXP(xp)} XP` : '100 XP por hora';
   const cylinders = title === path[2];
   return (
     <Card className="mission">
@@ -51,18 +69,25 @@ export function Mission({
             <h3>
               {cylinders
                 ? 'Desenho · 10 páginas'
-                : study?.title === title
-                ? `Desenho · ${study.minutes} min`
-                : 'Treino registrado'}
+                : mission.plannedMinutes
+                ? `Desenho · ${mission.plannedMinutes} min`
+                : day.done
+                ? 'Treino registrado'
+                : 'Prática livre'}
             </h3>
-            <Tag icon="pi pi-bolt" value={'+' + day.reward + ' XP'} />
+            <Tag icon="pi pi-bolt" value={xpLabel} />
           </div>
           <h2>{title}</h2>
           {cylinders && <p>{instructions}</p>}
-          {study && study.title === title && <p>{study.instructions}</p>}
+          {mission.instructions && <p>{mission.instructions}</p>}
+          <RPGProgress rank={mission.rank} label="Missão" />
+          {choice && (
+            <Button text label="Voltar ao cronograma" onClick={onCancel} />
+          )}
           {day.done ? (
             <>
               <Message severity="success" text="Missão concluída." />
+              <LevelUps entries={day.rpg.levelUps} />
               {day.schedule && <p>{nextStudyLabel(day)}</p>}
             </>
           ) : (
@@ -84,11 +109,29 @@ export function Mission({
                   Informe de 1 a 1440 minutos inteiros.
                 </small>
               )}
+              {mission.criterion && (
+                <label>
+                  <strong>Desafio de Maestria (opcional)</strong>
+                  <p>{mission.criterion}</p>
+                  <InputTextarea
+                    aria-label="Resultado do Desafio de Maestria"
+                    placeholder="Registre o que observou"
+                    maxLength={240}
+                    rows={3}
+                    value={result}
+                    disabled={disabled}
+                    onChange={e => setResult(e.target.value)}
+                  />
+                </label>
+              )}
+              {needsDuration && (
+                <small>Informe a duração para registrar o desafio.</small>
+              )}
               <Button
                 label="Concluir missão"
                 icon="pi pi-check"
-                disabled={disabled || duration.invalid}
-                onClick={() => onComplete(duration.minutes)}
+                disabled={disabled || duration.invalid || needsDuration}
+                onClick={() => onComplete(duration.minutes, mastery)}
               />
             </>
           )}

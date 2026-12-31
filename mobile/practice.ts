@@ -13,13 +13,51 @@ export const instructions =
   'Desenhe cilindros em diferentes inclinações. Trace o eixo central e alinhe as elipses das duas extremidades.';
 export const format = (date: string) => date.split('-').reverse().join('/');
 export const drawingStudyTime = '19h';
+export type Rank = {
+  name: string;
+  level: number;
+  title: string;
+  xp: number;
+  remaining: number;
+  fraction: number;
+};
+export type MasteryEvidence = {
+  date: string;
+  mission: string;
+  criterion: string;
+  result: string;
+};
+export type RPG = {
+  character: Rank;
+  classes: Record<string, Rank>;
+  grades: Record<string, Rank>;
+  trails: Record<string, Rank>;
+  missions: Record<string, Rank>;
+  talents: Record<string, Rank>;
+  mastery: Record<string, MasteryEvidence | undefined>;
+  levelUps: {
+    id: string;
+    kind: string;
+    name: string;
+    level: number;
+    title: string;
+  }[];
+};
+export type PracticeChoice = {
+  id: string;
+  title: string;
+  instructions: string | null;
+  criterion?: string | null;
+};
+type PlannedStudy = PracticeChoice & { minutes: number };
 export type Day = {
   history: string[];
   historyTitles?: Record<string, string>;
-  schedule?: Record<
-    string,
-    { title: string; minutes: number; instructions: string } | undefined
-  >;
+  historyXP: Record<string, number>;
+  schedule?: Record<string, PlannedStudy | undefined>;
+  todayMission?: string;
+  streak: number;
+  rpg: RPG;
   minutes: number;
   skillSeconds: Record<string, number>;
   date: string;
@@ -34,7 +72,21 @@ export function usePractice() {
   const [day, setDay] = useState<Day>();
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState(false);
-  async function load(date?: string, minutes?: number) {
+  const [selected, setSelected] = useState<{
+    date: string;
+    mission: PracticeChoice;
+  }>();
+  const choice =
+    !day?.done && selected?.date === day?.date ? selected?.mission : undefined;
+  function choose(mission?: PracticeChoice) {
+    setSelected(day && mission ? { date: day.date, mission } : undefined);
+  }
+  async function load(
+    date?: string,
+    minutes?: number,
+    masteryResult?: string,
+    exerciseId?: string,
+  ) {
     setBusy(true);
     setError(false);
     try {
@@ -43,7 +95,13 @@ export function usePractice() {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body:
-              minutes === undefined ? undefined : JSON.stringify({ minutes }),
+              minutes === undefined && !exerciseId
+                ? undefined
+                : JSON.stringify({
+                    minutes,
+                    exerciseId,
+                    masteryResult,
+                  }),
           })
         : await fetch(base + '/api/today');
       if (!response.ok) {
@@ -65,12 +123,33 @@ export function usePractice() {
     });
     return () => listener.remove();
   }, []);
-  return { day, busy, error, load };
+  return { day, busy, error, load, choose, choice };
 }
 
 export function calendarReward(day: Day, date?: string) {
-  const earned = !!date && day.history.includes(date);
-  return { earned, label: `${earned ? '' : '+'}${day.reward} XP` };
+  const xp = date ? day.historyXP[date] : undefined;
+  return xp === undefined ? undefined : formatXP(xp) + ' XP';
+}
+
+export function formatXP(xp: number) {
+  return (Math.floor(xp * 100) / 100).toLocaleString('pt-BR', {
+    maximumFractionDigits: 2,
+  });
+}
+
+export function currentMission(day: Day, choice?: PracticeChoice) {
+  const study = day.schedule?.[day.date];
+  const known = choice ?? study;
+  const title = choice?.title ?? exerciseTitleForDate(day, day.date);
+  const id = day.todayMission ?? known?.id;
+  return {
+    title,
+    instructions: known?.title === title ? known?.instructions : undefined,
+    criterion: known?.title === title ? known?.criterion : undefined,
+    plannedMinutes:
+      !choice && study?.title === title ? study?.minutes : undefined,
+    rank: id ? day.rpg.missions[id] : undefined,
+  };
 }
 
 export function exerciseTitleForDate(day: Day, date: string) {
@@ -108,6 +187,11 @@ export function formatCredit(seconds: number) {
   const total = Math.round(seconds);
   const min = Math.floor(total / 60);
   const sec = total % 60;
-  if (!min) return total === 0 && seconds > 0 ? '< 1 s' : sec + ' s';
-  return min + ' min' + (sec ? ' ' + sec + ' s' : '');
+  const hours = Math.floor(min / 60);
+  const parts = [
+    hours ? hours + ' h' : '',
+    min % 60 ? (min % 60) + ' min' : '',
+    sec ? sec + ' s' : '',
+  ].filter(Boolean);
+  return parts.join(' ') || (seconds > 0 ? '< 1 s' : '0 s');
 }

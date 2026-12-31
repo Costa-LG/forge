@@ -1,24 +1,46 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import App from '../App';
-import { type Day } from '../practice';
+import { type Day, type Rank } from '../practice';
 
+const recruit: Rank = {
+  name: 'Personagem',
+  level: 0,
+  title: 'Recruta',
+  xp: 0,
+  remaining: 900,
+  fraction: 0,
+};
 const today: Day = {
   date: '2026-12-25',
   xp: 0,
   minutes: 0,
   skillSeconds: {},
   done: false,
-  reward: 100,
+  reward: 0,
+  historyXP: {},
+  streak: 0,
+  rpg: {
+    character: recruit,
+    classes: {},
+    grades: {},
+    trails: {},
+    missions: {},
+    talents: {},
+    mastery: {},
+    levelUps: [],
+  },
   history: [],
 };
 const testSchedule = {
   '2027-01-04': {
+    id: 'contorno',
     title: 'Observação e contorno',
     minutes: 60,
     instructions: 'Desenhe uma fruta.',
   },
   '2027-02-04': {
+    id: 'transferencia',
     title: 'Revisão e transferência',
     minutes: 10,
     instructions: 'Aplique o recurso a outro tema.',
@@ -65,7 +87,12 @@ it('confere o saldo após perda da resposta sem repetir a gravação', async () 
 });
 it('navega pelo histórico e abre o treino pelo fluxograma', async () => {
   request.mockResolvedValueOnce(
-    reply({ ...today, xp: 100, history: ['2026-12-11'] }),
+    reply({
+      ...today,
+      xp: 100,
+      history: ['2026-12-11'],
+      historyXP: { '2026-12-11': 37.5 },
+    }),
   );
   render(<App />);
   await screen.findByText('Concluir missão');
@@ -94,7 +121,12 @@ it('navega pelo histórico e abre o treino pelo fluxograma', async () => {
 
 it('mostra o resultado de cada dia e abre o exercício sem registrar treino', async () => {
   request.mockResolvedValueOnce(
-    reply({ ...today, history: ['2026-12-11'], xp: 100 }),
+    reply({
+      ...today,
+      history: ['2026-12-11'],
+      historyXP: { '2026-12-11': 37.5 },
+      xp: 37.5,
+    }),
   );
   render(<App />);
   await screen.findByText('Concluir missão');
@@ -103,14 +135,14 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   fireEvent.press(screen.getByText('Calendário'));
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
   expect(screen.queryByText('11/12/2026')).toBeNull();
-  expect(screen.getByText('✓ 100 XP')).toHaveStyle({ color: '#167348' });
+  expect(screen.getByText('✓ 37,5 XP')).toHaveStyle({ color: '#167348' });
   fireEvent.press(screen.getByText('Fechar'));
   const missed = screen.getByLabelText('24/12/2026');
   expect(missed).toBeDisabled();
   fireEvent.press(missed);
   expect(screen.queryByText('Fechar')).toBeNull();
   fireEvent.press(screen.getByLabelText('25/12/2026, hoje'));
-  expect(screen.getByText('+100 XP')).toBeVisible();
+  expect(screen.queryByText('+100 XP')).toBeNull();
   fireEvent.press(
     screen.getByRole('link', { name: 'Cilindros em perspectiva' }),
   );
@@ -119,7 +151,13 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
 });
 
 it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', async () => {
-  request.mockResolvedValueOnce(reply({ ...today, history: ['2026-12-11'] }));
+  request.mockResolvedValueOnce(
+    reply({
+      ...today,
+      history: ['2026-12-11'],
+      historyXP: { '2026-12-11': 37.5 },
+    }),
+  );
   render(<App />);
   const date = await screen.findByLabelText('11/12/2026, treino concluído');
   fireEvent.press(date);
@@ -145,10 +183,10 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
     top: 44,
   });
   expect(screen.queryByText('11/12/2026')).toBeNull();
-  expect(screen.getByText('✓ 100 XP')).toBeVisible();
+  expect(screen.getByText('✓ 37,5 XP')).toBeVisible();
   expect(screen.getAllByText('Cilindros em perspectiva')).toHaveLength(2);
   fireEvent(date, 'pointerLeave');
-  expect(screen.queryByText('✓ 100 XP')).toBeNull();
+  expect(screen.queryByText('✓ 37,5 XP')).toBeNull();
   fireEvent.press(screen.getByRole('button', { name: 'Abrir calendário' }));
   expect(screen.queryByText(/de treino no mês/)).toBeNull();
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
@@ -208,7 +246,35 @@ it('registra minutos e mostra os créditos confirmados no perfil', async () => {
       xp: 100,
       history: [today.date],
       minutes: 60,
+      reward: 100,
       skillSeconds: { 'Coordenação motora': 400 },
+      rpg: {
+        ...today.rpg,
+        character: {
+          ...recruit,
+          level: 2,
+          title: 'Aprendiz',
+          xp: 100,
+          remaining: 4500,
+        },
+        talents: {
+          k: {
+            ...recruit,
+            name: 'Coordenação motora',
+            xp: 400 / 36,
+            remaining: 500,
+          },
+        },
+        levelUps: [
+          {
+            id: 'character',
+            kind: 'Personagem',
+            name: 'Personagem',
+            title: 'Aprendiz',
+            level: 2,
+          },
+        ],
+      },
     }),
   );
   render(<App />);
@@ -218,7 +284,8 @@ it('registra minutos e mostra os créditos confirmados no perfil', async () => {
   expect(request).toHaveBeenCalledTimes(1);
   fireEvent.changeText(input, '60');
   fireEvent.press(screen.getByText('Concluir missão'));
-  await screen.findByText('100 XP');
+  expect(await screen.findByText('Subiu de nível')).toBeVisible();
+  expect(screen.getByText('+100 XP')).toBeVisible();
   expect(request).toHaveBeenLastCalledWith(
     expect.stringContaining('/api/days/'),
     expect.objectContaining({ body: JSON.stringify({ minutes: 60 }) }),
@@ -228,7 +295,8 @@ it('registra minutos e mostra os créditos confirmados no perfil', async () => {
   fireEvent.press(screen.getByText('Perfil'));
   expect(screen.getByText(/60 min/)).toBeVisible();
   expect(screen.getByText(/Coordenação motora/)).toBeVisible();
-  expect(screen.getByText(/6 min 40 s/)).toBeVisible();
+  expect(screen.getByText(/Nível 1 em 8 min 20 s/)).toBeVisible();
+  expect(screen.getByText(/Aprendiz · Nível 2 · 100 XP/)).toBeVisible();
 });
 
 it('mostra a grade e a justificativa do bloqueio', async () => {
@@ -271,4 +339,83 @@ it('mostra a grade e a justificativa do bloqueio', async () => {
   fireEvent.press(screen.getByText('Fluxograma'));
   fireEvent.press(await screen.findByText(/Estudo seguinte/));
   expect(await screen.findByText(/O estudo usa o contorno/)).toBeVisible();
+});
+
+it('registra a prática escolhida no fluxograma com o desafio opcional', async () => {
+  const mission = {
+    id: 'retomar',
+    name: 'Reteste de contorno',
+    description: 'Desenhe outra folha.',
+    criterion: 'Registre qual curva exigiu ajuste.',
+    skills: [],
+    practiceAvailable: 1,
+  };
+  request
+    .mockResolvedValueOnce(reply({ ...today, schedule: {} }))
+    .mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        {
+          id: 'f',
+          kind: 'forge',
+          name: 'Grade de teste',
+          topic: 'Desenho',
+          subjects: [
+            {
+              id: 'a',
+              name: 'Estudo de contorno',
+              available: 1,
+              complete: 0,
+              skills: [],
+              activities: [mission],
+              origins: [],
+              requires: [],
+            },
+          ],
+        },
+      ],
+    })
+    .mockResolvedValueOnce(
+      reply({
+        ...today,
+        done: true,
+        xp: 50 / 3,
+        reward: 50 / 3,
+        schedule: {},
+        todayMission: mission.id,
+        history: [today.date],
+        historyTitles: { [today.date]: mission.name },
+        historyXP: { [today.date]: 50 / 3 },
+      }),
+    );
+  render(<App />);
+  await screen.findByText('Sem estudo planejado para hoje');
+  const menu = screen.queryByLabelText('Abrir menu');
+  if (menu) fireEvent.press(menu);
+  fireEvent.press(screen.getByText('Fluxograma'));
+  fireEvent.press(await screen.findByText('Estudo de contorno'));
+  fireEvent.press(screen.getByText('Registrar prática'));
+  expect(await screen.findByText(mission.criterion)).toBeVisible();
+  fireEvent.changeText(
+    screen.getByLabelText('Resultado do Desafio de Maestria'),
+    'A curva mais larga.',
+  );
+  expect(screen.getByText('Concluir missão')).toBeDisabled();
+  fireEvent.changeText(
+    screen.getByLabelText('Tempo de prática (minutos)'),
+    '10',
+  );
+  fireEvent.press(screen.getByText('Concluir missão'));
+  expect(await screen.findByText('✓ Missão concluída')).toBeVisible();
+  expect(screen.getByText('+16,66 XP')).toBeVisible();
+  expect(request).toHaveBeenLastCalledWith(
+    expect.stringContaining('/api/days/'),
+    expect.objectContaining({
+      body: JSON.stringify({
+        minutes: 10,
+        exerciseId: mission.id,
+        masteryResult: 'A curva mais larga.',
+      }),
+    }),
+  );
 });

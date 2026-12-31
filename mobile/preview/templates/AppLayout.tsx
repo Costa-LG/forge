@@ -4,7 +4,7 @@ import { Menu } from 'primereact/menu';
 import { Sidebar } from 'primereact/sidebar';
 import { Tag } from 'primereact/tag';
 import { Toolbar } from 'primereact/toolbar';
-import { type Section, sections } from '../../practice';
+import { formatXP, type Section, sections } from '../../practice';
 
 const icons = ['home', 'sitemap', 'calendar', 'user', 'cog'];
 const logo = (
@@ -68,7 +68,7 @@ export function AppLayout({
           }
           end={
             xp !== undefined && (
-              <Tag rounded icon="pi pi-bolt" value={xp + ' XP'} />
+              <Tag rounded icon="pi pi-bolt" value={formatXP(xp) + ' XP'} />
             )
           }
         />
