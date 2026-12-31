@@ -4,15 +4,37 @@ O Forge define os treinos. A [missão diária](../README.md) usa o exercício
 planejado para a data local. Nos dias livres, Hoje informa a próxima sessão
 do [plano de estudos de desenho](plano-desenho.md).
 
-O Calendário mostra o primeiro ciclo de desenho proposto pelo agente
-`aprendizagem`. São oito sessões de 60 minutos às segundas e quintas, de 4 a
-28 de janeiro de 2027, às 19h no horário de Brasília, com revisão de 10 minutos
-em 4 de fevereiro às 19h. Abra uma data sublinhada para ver o exercício e o
-que conferir no caderno.
+## Ciclo de desenho de janeiro de 2027
 
-A duração média prevista para os exercícios é de uma hora. Essa estimativa
-serve para planejar a sessão. Ao concluir a missão, a pessoa pode informar os minutos
-efetivamente praticados para a [progressão](progressao.md).
+O agente `aprendizagem` distribuiu 24 sessões pelos dias úteis de 4 de janeiro
+a 4 de fevereiro, às 19h no horário de Brasília. Mantivemos as oito sessões de
+60 minutos às segundas e quintas de janeiro e acrescentamos 15 práticas de 10
+minutos. A revisão final também dura 10 minutos. A carga total é de 10h40,
+com fins de semana livres. Abra uma data sublinhada no Calendário para ver a
+tarefa e o que conferir no caderno.
+
+| Período | Sessões principais | Práticas curtas |
+| --- | --- | --- |
+| 4–8 de janeiro | Observação e contorno, valores e volume | Proporção da fruta, contorno de outra folha e limite da sombra |
+| 11–15 de janeiro | Cor observada e composição | Amostras sob a mesma luz, três valores e foco em miniatura |
+| 18–22 de janeiro | Figura humana e primeira versão de ateliê | Relações da mão, espaços entre os dedos e variação de recorte |
+| 25–29 de janeiro | Segunda versão de ateliê, apresentação e crítica | Comparação das versões, leitura da série e teste de uma mudança |
+| 1–4 de fevereiro | Revisão final com um motivo inédito no dia 4 | Reteste do desenho inicial, correção de uma divergência e aplicação em miniatura |
+
+Guarde o desenho de 4 de janeiro e a foto usada para reconstruir a luz e o
+ponto de vista. No reteste de 1º de fevereiro, refaça o desenho com o mesmo
+tempo e uma fruta do mesmo tipo. No dia seguinte, compare ponto mais largo,
+proporção e limite da sombra. No dia 4, verifique se a decisão visual da série
+também produz o efeito desejado com um motivo inédito.
+
+Nas práticas curtas, faça uma primeira tentativa antes de consultar o estudo
+anterior. Anote uma relação visível para conferir e o que mudou após a
+correção. Se o erro reaparecer, reduza a tarefa a um trecho. Quando o resultado
+se mantiver, varie uma condição, como o objeto, o ângulo ou o recorte. As
+durações e os intervalos são hipóteses para este ciclo pessoal. [Aprendizagem e retenção](aprendizagem.md)
+
+Ao concluir a missão, informe os minutos efetivamente praticados para a
+[progressão](progressao.md).
 Neste ciclo, os minutos entram no total de prática. Os exercícios agendados
 ainda aguardam vínculos com as habilidades do catálogo para gerar créditos.
 

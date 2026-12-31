@@ -2,7 +2,7 @@
 
 Ao terminar o percurso, reúna dois desenhos que investiguem a mesma pergunta visual, apresente-os lado a lado e mostre uma decisão que mudou entre as versões. Guarde também o primeiro estudo. Ele serve de comparação quando você voltar a desenhar de observação.
 
-O agente `aprendizagem` propõe este roteiro para quem começa a desenhar e dispõe de duas sessões de cerca de uma hora por semana. Reserve quatro semanas para uma primeira passagem e dez minutos na semana seguinte para a última revisão. A duração, os critérios e os intervalos são hipóteses do Forge para experimentar no caderno. Ajuste o calendário conforme as tentativas. [Planejamento dos treinos](planejamento.md) · [Inventário curricular e fontes de cada tópico](../backend/seeds/desenho.md)
+O agente `aprendizagem` propõe este roteiro para quem começa a desenhar. Reserve duas sessões de cerca de uma hora por semana durante quatro semanas e blocos de dez minutos para retomar e variar os estudos. A duração, os critérios e os intervalos são hipóteses do Forge para experimentar no caderno. Ajuste a prática conforme as tentativas. [Calendário do ciclo de desenho](planejamento.md#ciclo-de-desenho-de-janeiro-de-2027) · [Inventário curricular e fontes de cada tópico](../backend/seeds/desenho.md)
 
 ## Mapa dos tópicos
 

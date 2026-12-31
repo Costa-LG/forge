@@ -20,6 +20,9 @@ var catalogSchema string
 //go:embed study_schedule.sql
 var studyScheduleSchema string
 
+//go:embed study_practice.sql
+var studyPracticeSchema string
+
 func openDatabase(path string) (*sql.DB, error) {
 	absolute, err := filepath.Abs(path)
 	if err != nil {
@@ -85,7 +88,12 @@ func initialize(db *sql.DB) error {
 		if _, err := tx.Exec(studyScheduleSchema); err != nil {
 			return err
 		}
+		fallthrough
 	case 6:
+		if _, err := tx.Exec(studyPracticeSchema); err != nil {
+			return err
+		}
+	case 7:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}

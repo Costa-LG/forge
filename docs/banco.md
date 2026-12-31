@@ -28,7 +28,8 @@ os tópicos. A sessão e os créditos são gravados juntos. Uma nova tentativa
 no mesmo dia preserva o primeiro registro. XP e totais são derivados dos dados.
 
 A versão 6 instala o [primeiro cronograma de desenho](../backend/study_schedule.sql)
-com seus exercícios. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
+com seus exercícios. A versão 7 acrescenta as [práticas curtas](../backend/study_practice.sql)
+entre as sessões principais. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste
 `TestPracticeAcrossTopics` demonstra esse fluxo com leitura em Línguas.

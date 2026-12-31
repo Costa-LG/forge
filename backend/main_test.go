@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 )
 
 func testDatabase(t *testing.T, dir string) *sql.DB {
@@ -85,8 +86,17 @@ func TestScheduledMission(t *testing.T) {
 		return state
 	}
 	before := request("GET", "/api/today", "")
-	if before.Schedule[day].Title != "Observação e contorno" || len(before.Schedule) != 9 {
+	if before.Schedule[day].Title != "Observação e contorno" || len(before.Schedule) != 24 {
 		t.Fatalf("cronograma ausente: %+v", before.Schedule)
+	}
+	start := time.Date(2027, time.January, 4, 0, 0, 0, 0, time.UTC)
+	for offset := range 32 {
+		date := start.AddDate(0, 0, offset)
+		study, scheduled := before.Schedule[date.Format(time.DateOnly)]
+		weekend := date.Weekday() == time.Saturday || date.Weekday() == time.Sunday
+		if scheduled == weekend || scheduled && (study.Title == "" || study.Instructions == "") {
+			t.Fatalf("cronograma incorreto em %s: %+v", date.Format(time.DateOnly), study)
+		}
 	}
 	if state := request("PUT", "/api/days/"+day, `{"minutes":45}`); state.XP != 100 || state.Minutes != 45 {
 		t.Fatalf("treino inválido: %+v", state)
@@ -94,8 +104,16 @@ func TestScheduledMission(t *testing.T) {
 	if state := request("PUT", "/api/days/"+day, `{"exerciseId":"cilindros","minutes":60}`); state.HistoryTitles[day] != "Observação e contorno" || state.Minutes != 45 {
 		t.Fatalf("primeiro treino sobrescrito: %+v", state)
 	}
+	day = "2027-01-06"
+	study := before.Schedule[day]
+	if study.Minutes < 10 || study.Minutes > 20 {
+		t.Fatalf("duração da revisão curta inesperada: %+v", study)
+	}
+	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != study.Title || state.XP != 200 || state.Minutes != 57 {
+		t.Fatalf("prática curta registrada incorretamente: %+v", state)
+	}
 	day = "2027-02-04"
-	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 200 || state.Minutes != 45 {
+	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 300 || state.Minutes != 57 {
 		t.Fatalf("revisão registrada incorretamente: %+v", state)
 	}
 }
