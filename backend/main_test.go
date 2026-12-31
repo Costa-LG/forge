@@ -86,15 +86,15 @@ func TestScheduledMission(t *testing.T) {
 		return state
 	}
 	before := request("GET", "/api/today", "")
-	if before.Schedule[day].Title != "Observação e contorno" || len(before.Schedule) != 24 {
-		t.Fatalf("cronograma ausente: %+v", before.Schedule)
+	if before.Schedule[day].Title != "Observação e contorno" || len(before.Schedule) != 32 {
+		t.Fatalf("esperava 32 sessões e a missão inicial, recebi %d sessões e %q", len(before.Schedule), before.Schedule[day].Title)
 	}
 	start := time.Date(2027, time.January, 4, 0, 0, 0, 0, time.UTC)
 	for offset := range 32 {
 		date := start.AddDate(0, 0, offset)
 		study, scheduled := before.Schedule[date.Format(time.DateOnly)]
 		weekend := date.Weekday() == time.Saturday || date.Weekday() == time.Sunday
-		if scheduled == weekend || scheduled && (study.Title == "" || study.Instructions == "") {
+		if !scheduled || study.Title == "" || study.Instructions == "" || (weekend && study.Minutes != 10) {
 			t.Fatalf("cronograma incorreto em %s: %+v", date.Format(time.DateOnly), study)
 		}
 	}
@@ -112,8 +112,12 @@ func TestScheduledMission(t *testing.T) {
 	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != study.Title || state.XP != 95 || state.Minutes != 57 {
 		t.Fatalf("prática curta registrada incorretamente: %+v", state)
 	}
+	day = "2027-01-10"
+	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != "Limite da sombra" || state.XP != 115 || state.Minutes != 69 {
+		t.Fatalf("prática de domingo registrada incorretamente: %+v", state)
+	}
 	day = "2027-02-04"
-	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 95 || state.Minutes != 57 {
+	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 115 || state.Minutes != 69 {
 		t.Fatalf("revisão registrada incorretamente: %+v", state)
 	}
 }

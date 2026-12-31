@@ -24,6 +24,9 @@ var studyScheduleSchema string
 //go:embed study_practice.sql
 var studyPracticeSchema string
 
+//go:embed study_weekends.sql
+var studyWeekendsSchema string
+
 //go:embed rpg.sql
 var rpgSchema string
 
@@ -105,7 +108,12 @@ func initialize(db *sql.DB) error {
 		if _, err := tx.Exec(rpgSchema + drawingLinks); err != nil {
 			return err
 		}
+		fallthrough
 	case 8:
+		if _, err := tx.Exec(studyWeekendsSchema); err != nil {
+			return err
+		}
+	case 9:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}

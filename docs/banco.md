@@ -41,7 +41,8 @@ com seus exercícios. A versão 7 acrescenta as [práticas curtas](../backend/st
 entre as sessões principais. A versão 8 acrescenta os campos de Desafio de
 Maestria e [vincula os exercícios do calendário](../backend/drawing_links.sql)
 ao catálogo de desenho. A importação do catálogo também aplica esses
-vínculos. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
+vínculos. A versão 9 acrescenta as [revisões de sábado e domingo](../backend/study_weekends.sql)
+ao calendário de desenho. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste
 `TestPracticeAcrossTopics` demonstra esse fluxo com leitura em Línguas.
