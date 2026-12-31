@@ -44,6 +44,7 @@ Maestria e [vincula os exercícios do calendário](../backend/drawing_links.sql)
 ao catálogo de desenho. A importação do catálogo também aplica esses
 vínculos. A versão 9 acrescenta as [revisões de sábado e domingo](../backend/study_weekends.sql)
 ao calendário de desenho. A versão 10 cria a [tabela de avaliações](../backend/review.sql).
+A versão 11 acrescenta os [aquecimentos antes da primeira sessão principal](../backend/study_warmups.sql).
 Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste

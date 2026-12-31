@@ -166,7 +166,7 @@ func TestDrawingSeed(t *testing.T) {
 			}
 		}
 	}
-	if len(exercises) != 51 || len(skills) != 14 {
+	if len(exercises) != 55 || len(skills) != 14 {
 		t.Fatalf("percurso com %d exercícios e %d habilidades", len(exercises), len(skills))
 	}
 	for _, suffix := range []string{

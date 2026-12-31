@@ -7,15 +7,17 @@ do [plano de estudos de desenho](plano-desenho.md).
 ## Ciclo de desenho de janeiro de 2027
 
 O calendário de estudos agenda treinos nos sete dias da semana por padrão.
-O ciclo de desenho traz 32 sessões de 4 de janeiro a 4 de fevereiro, às 19h
-no horário de Brasília. O roteiro do agente `aprendizagem` combina oito
-sessões de 60 minutos com práticas de 10 minutos. Aos sábados e domingos,
-retome um exercício recente por 10 minutos e compare o resultado com a
-tentativa anterior. A carga prevista do ciclo é de 12 horas. Abra uma data
+O calendário de desenho traz 36 sessões às 19h, no horário de Brasília.
+De 31 de dezembro a 3 de janeiro, faça quatro aquecimentos de 10 minutos.
+De 4 de janeiro a 4 de fevereiro, o roteiro do agente `aprendizagem` combina
+oito sessões de 60 minutos com práticas de 10 minutos. Aos sábados e domingos
+da etapa principal, retome um exercício recente e compare o resultado com a
+tentativa anterior. A carga total prevista é de 12 horas e 40 minutos. Abra uma data
 sublinhada no Calendário para ver a tarefa e o que conferir no caderno.
 
 | Período | Sessões principais | Práticas curtas |
 | --- | --- | --- |
+| 31 de dezembro a 3 de janeiro | | Silhueta de um objeto, curvas de uma folha, proporção de uma xícara e luz e sombra |
 | 4–8 de janeiro | Observação e contorno, valores e volume | Proporção da fruta, contorno de outra folha e limite da sombra |
 | 11–15 de janeiro | Cor observada e composição | Amostras sob a mesma luz, três valores e foco em miniatura |
 | 18–22 de janeiro | Figura humana e primeira versão de ateliê | Relações da mão, espaços entre os dedos e variação de recorte |

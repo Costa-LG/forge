@@ -131,6 +131,8 @@ func TestUpgradeKeepsStoredTalentCredit(t *testing.T) {
 	}
 	_, err = db.Exec(`
  DROP TABLE session_reviews;
+ DELETE FROM study_schedule WHERE study_date < '2027-01-04';
+ DELETE FROM exercises WHERE id LIKE 'plano-aquecimento-%';
  ALTER TABLE exercises DROP COLUMN mastery_criterion;
  ALTER TABLE training_sessions DROP COLUMN mastery_result;
  PRAGMA user_version = 7;

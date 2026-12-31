@@ -70,7 +70,7 @@ func TestDailyMission(t *testing.T) {
 
 func TestScheduledMission(t *testing.T) {
 	db := testDatabase(t, t.TempDir())
-	day := "2027-01-04"
+	day := "2026-12-31"
 	handler := api(db, func() string { return day })
 	request := func(method, path, body string) progress {
 		t.Helper()
@@ -86,22 +86,31 @@ func TestScheduledMission(t *testing.T) {
 		return state
 	}
 	before := request("GET", "/api/today", "")
-	if before.Schedule[day].Title != "Observação e contorno" || len(before.Schedule) != 32 {
-		t.Fatalf("esperava 32 sessões e a missão inicial, recebi %d sessões e %q", len(before.Schedule), before.Schedule[day].Title)
+	if before.Schedule["2027-01-04"].Title != "Observação e contorno" || len(before.Schedule) != 36 {
+		t.Fatalf("esperava 36 sessões com início da etapa principal em 4 de janeiro, recebi %d", len(before.Schedule))
 	}
-	start := time.Date(2027, time.January, 4, 0, 0, 0, 0, time.UTC)
-	for offset := range 32 {
+	warmups := []string{"Silhueta de um objeto", "Curvas de uma folha", "Proporção de uma xícara", "Luz e sombra em dois valores"}
+	start := time.Date(2026, time.December, 31, 0, 0, 0, 0, time.UTC)
+	for offset := range 36 {
 		date := start.AddDate(0, 0, offset)
 		study, scheduled := before.Schedule[date.Format(time.DateOnly)]
 		weekend := date.Weekday() == time.Saturday || date.Weekday() == time.Sunday
 		if !scheduled || study.Title == "" || study.Instructions == "" || (weekend && study.Minutes != 10) {
 			t.Fatalf("cronograma incorreto em %s: %+v", date.Format(time.DateOnly), study)
 		}
+		if offset < len(warmups) && (study.Minutes != 10 || study.Title != warmups[offset]) {
+			t.Fatalf("aquecimento incorreto em %s: %+v", date.Format(time.DateOnly), study)
+		}
 	}
-	if state := request("PUT", "/api/days/"+day, `{"minutes":45}`); state.XP != 75 || state.Minutes != 45 {
+	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.TodayMission != before.Schedule[day].ID || !state.ReviewPending || state.Reward != 20 {
+		t.Fatalf("aquecimento não disponível como missão diária: %+v", state)
+	}
+	day = "2027-01-04"
+
+	if state := request("PUT", "/api/days/"+day, `{"minutes":45}`); state.XP != 95 || state.Minutes != 57 {
 		t.Fatalf("treino inválido: %+v", state)
 	}
-	if state := request("PUT", "/api/days/"+day, `{"exerciseId":"cilindros","minutes":60}`); state.HistoryTitles[day] != "Observação e contorno" || state.Minutes != 45 {
+	if state := request("PUT", "/api/days/"+day, `{"exerciseId":"cilindros","minutes":60}`); state.HistoryTitles[day] != "Observação e contorno" || state.Minutes != 57 {
 		t.Fatalf("primeiro treino sobrescrito: %+v", state)
 	}
 	day = "2027-01-06"
@@ -109,15 +118,15 @@ func TestScheduledMission(t *testing.T) {
 	if study.Minutes < 10 || study.Minutes > 20 {
 		t.Fatalf("duração da revisão curta inesperada: %+v", study)
 	}
-	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != study.Title || state.XP != 95 || state.Minutes != 57 {
+	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != study.Title || state.XP != 115 || state.Minutes != 69 {
 		t.Fatalf("prática curta registrada incorretamente: %+v", state)
 	}
 	day = "2027-01-10"
-	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != "Limite da sombra" || state.XP != 115 || state.Minutes != 69 {
+	if state := request("PUT", "/api/days/"+day, `{"minutes":12}`); state.HistoryTitles[day] != "Limite da sombra" || state.XP != 135 || state.Minutes != 81 {
 		t.Fatalf("prática de domingo registrada incorretamente: %+v", state)
 	}
 	day = "2027-02-04"
-	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 115 || state.Minutes != 69 {
+	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 135 || state.Minutes != 81 {
 		t.Fatalf("revisão registrada incorretamente: %+v", state)
 	}
 }

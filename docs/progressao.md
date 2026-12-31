@@ -90,9 +90,9 @@ sido calculados, incluindo a divisão histórica pelo número de exercícios
 ligados ao talento. Dias concluídos sem duração continuam contando para a
 sequência de prática. O saldo diário fixo anterior dá lugar ao XP por tempo.
 
-Se as 32 sessões de desenho forem praticadas nas durações previstas, o
-Personagem e a Classe Desenho acumulam 12 h, 1.200 XP e chegam ao
-nível 6. Uma missão de uma hora chega ao nível 2. Uma missão de dez minutos
+Se as 36 sessões de desenho forem praticadas nas durações previstas, o
+Personagem e a Classe Desenho acumulam 12 h e 40 min, cerca de 1.266,67 XP,
+e chegam ao nível 7. Uma missão de uma hora chega ao nível 2. Uma missão de dez minutos
 fica a cinco minutos do nível 1.
 
 O piloto pode observar se a barra informa o avanço em treinos de dez

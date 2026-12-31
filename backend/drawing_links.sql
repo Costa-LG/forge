@@ -2,6 +2,10 @@
 -- importing the drawing curriculum into a new database.
 CREATE TEMP TABLE drawing_focus (exercise_id TEXT, subject_id TEXT, first_skill TEXT, second_skill TEXT);
 INSERT INTO drawing_focus VALUES
+ ('plano-aquecimento-silhueta', 'observar', 'des-contorno', NULL),
+ ('plano-aquecimento-curvas', 'observar', 'des-contorno', NULL),
+ ('plano-aquecimento-proporcao', 'observar', 'des-contorno', NULL),
+ ('plano-aquecimento-sombra', 'valores', 'des-tom', NULL),
  ('plano-contorno', 'observar', 'des-contorno', 'des-tom'),
  ('plano-proporcoes-fruta', 'observar', 'des-contorno', NULL),
  ('plano-curvas-folha', 'observar', 'des-contorno', NULL),

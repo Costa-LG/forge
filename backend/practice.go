@@ -27,6 +27,9 @@ var studyPracticeSchema string
 //go:embed study_weekends.sql
 var studyWeekendsSchema string
 
+//go:embed study_warmups.sql
+var studyWarmupsSchema string
+
 //go:embed rpg.sql
 var rpgSchema string
 
@@ -118,7 +121,12 @@ func initialize(db *sql.DB) error {
 		if _, err := tx.Exec(reviewSchema); err != nil {
 			return err
 		}
+		fallthrough
 	case 10:
+		if _, err := tx.Exec(studyWarmupsSchema + drawingLinks); err != nil {
+			return err
+		}
+	case 11:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}
