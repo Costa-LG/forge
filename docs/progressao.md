@@ -1,5 +1,107 @@
 # Progressão dos exercícios
 
+## Proposta de progressão RPG
+
+Proposta elaborada com o agente `aprendizagem`, pendente de aprovação para
+implementação. Aplica uma curva aos exercícios, habilidades, tópicos,
+disciplinas, grades e perfil. O último nível é **Mestre, nível 200**, aos
+**1.000.000 XP**, equivalentes a **10.000 horas** na ficha em questão.
+
+### Como ganhar XP
+
+Cada hora efetivamente praticada rende **100 XP**. A fórmula é
+`XP = segundos de prática ÷ 36`. Dez minutos rendem 16⅔ XP, meia hora rende
+50 XP e uma hora rende 100 XP. Some os segundos antes da conversão. Exiba o
+saldo com até duas casas decimais, arredondado para baixo. A consistência
+passa a aparecer como dias de prática e sequência de dias. Duração planejada
+e conclusões sem duração rendem 0 XP.
+
+| Ficha no Forge | Termo de RPG | De onde vem o XP |
+| --- | --- | --- |
+| Perfil | Personagem | Todo o tempo de prática registrado, com cada sessão contada uma vez. |
+| Tópico, como Desenho | Classe | Todo o tempo nos exercícios do tópico, com cada sessão contada uma vez. |
+| Disciplina ou grade | Trilha | Tempo nos exercícios vinculados àquela trilha. Uma grade conta cada sessão uma vez, mesmo que o exercício apareça em duas disciplinas da grade. |
+| Exercício | Missão | Tempo efetivo praticado naquele exercício. |
+| Habilidade | Talento | Tempo creditado ao talento. Para novos treinos, dividir a duração igualmente entre as habilidades vinculadas no momento do registro. |
+
+Exemplo de uma missão de 60 minutos em Desenho com dois talentos vinculados.
+O personagem, a classe e a missão exibem **+100 XP** cada. Os talentos
+exibem **+50 XP** cada. Uma trilha que contém a missão também exibe
+**+100 XP**. São visões da mesma sessão. O saldo do personagem sobe 100 XP.
+Pré-requisitos e relações entre habilidades ficam fora do cálculo.
+
+Para novos créditos, a proposta retira a segunda divisão, feita hoje pelo
+número de exercícios do catálogo associados à habilidade. Assim, incluir
+outras maneiras de praticar o mesmo talento preserva a taxa de XP dos
+próximos treinos. Os créditos de habilidades já gravados mantêm seus valores.
+Uma missão sem talentos vinculados rende XP nas fichas a que pertence. Para
+o piloto de desenho, mapear os vínculos das missões do calendário com os
+talentos e as disciplinas do fluxograma antes de aplicar a regra aos novos
+treinos. As 10.000 horas de um talento são horas **creditadas** a ele. Se
+toda missão divide a duração entre três talentos, cada um chega a Mestre
+após 30.000 horas de prática conjunta.
+
+### Níveis e patentes de maestria
+
+O custo de cada avanço cresce à medida que o nível sobe. O nível `n` exige
+`n² ÷ 4` horas acumuladas, equivalentes a `25 × n²` XP. O primeiro avanço
+leva 15 minutos. O avanço do nível 199 ao 200 leva 99 h 45 min. O sistema
+atribui o maior nível de 0 a 200 cujo limiar foi atingido, comparando com
+`900 × n²` segundos. Entre duas patentes, o número do nível segue subindo.
+
+| Patente | Nível inicial | Horas acumuladas | XP acumulado |
+| --- | ---: | ---: | ---: |
+| Recruta | 0 | 0 | 0 |
+| Aprendiz | 1 | 0 h 15 min | 25 |
+| Escudeiro | 5 | 6 h 15 min | 625 |
+| Aventureiro | 10 | 25 h | 2.500 |
+| Adepto | 25 | 156 h 15 min | 15.625 |
+| Veterano | 50 | 625 h | 62.500 |
+| Campeão | 100 | 2.500 h | 250.000 |
+| Herói | 150 | 5.625 h | 562.500 |
+| **Mestre** | **200** | **10.000 h** | **1.000.000** |
+
+O nível para em 200. O tempo e o XP continuam acumulando. A mesma escala
+permite comparar dedicação em cada ficha. Um jogador pode chegar a Mestre
+em Desenho enquanto seus talentos e missões estão em patentes diferentes.
+
+### Aprendizagem e experiência no Forge
+
+Ao concluir uma missão, **Hoje** mostra o XP recebido e qualquer subida de
+nível. O **Perfil** mostra a ficha do personagem e seus talentos. O
+**Fluxograma** mostra níveis de classes, trilhas e missões. Cada ficha tem
+patente, nível, XP acumulado e uma barra com o tempo até o próximo nível ou
+a indicação de nível máximo.
+
+O agente propõe substituir a indicação de habilidade adquirida no nível 1
+pela patente **Aprendiz**. Para avaliar uma habilidade, sugere um
+**Desafio de Maestria** opcional, com um critério observável e uma tentativa
+depois de um intervalo ou em uma situação nova.
+Em perspectiva, por exemplo, verificar quantas elipses mantêm os eixos
+alinhados ao aplicar o recurso a objetos em ângulos inéditos. O resultado
+fica na ficha do talento e ajuda a escolher a próxima missão. O XP segue a
+duração da tentativa e os pré-requisitos do fluxograma seguem suas regras.
+[Aprendizagem e retenção](aprendizagem.md) · [Soderstrom e Bjork](https://pubmed.ncbi.nlm.nih.gov/25910388/)
+
+### Adoção e piloto
+
+1. Converter o histórico com duração registrada na taxa proposta. Dias sem
+   duração permanecem no histórico de consistência. Os 100 XP fixos por dia
+   dão lugar ao XP por tempo, e o crédito histórico de cada habilidade vem
+   dos segundos gravados na sessão.
+2. Validar a curva e os saldos com o calendário de desenho. Se as 24
+   sessões forem praticadas nas durações estimadas, o personagem e o tópico
+   Desenho acumulam 10 h 40 min, 1.066⅔ XP e chegam ao nível 6. Uma missão de
+   uma hora chega ao nível 2. Uma missão de dez minutos fica a cinco minutos
+   do nível 1. Conferir os segundos imediatamente antes e no momento dos
+   limiares de Aprendiz e Mestre, a soma de créditos fracionários, a
+   preservação dos créditos antigos e a contagem única de sessões repetidas
+   ou vinculadas a mais de uma disciplina da grade.
+3. No piloto, observar se a barra informa o avanço em treinos de 10 minutos,
+   se as trilhas agrupam as missões esperadas e se as revisões do calendário
+   fornecem evidências úteis para decidir a prática seguinte. A curva, os
+   títulos e o ritmo de recompensas são escolhas de produto para testar.
+
 ## Decisões de produto
 
 Cada exercício tem níveis próprios. O tempo de prática acumulado no exercício
