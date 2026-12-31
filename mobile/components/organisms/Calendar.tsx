@@ -17,6 +17,7 @@ import {
   drawingStudyTime,
   exerciseTitleForDate,
   calendarReward,
+  reviewSummary,
 } from '../../practice';
 
 export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
@@ -33,6 +34,8 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
   const [offset, setOffset] = useState(0);
 
   const study = selected ? day.schedule?.[selected] : undefined;
+  const suggestion = selected ? day.reviewPlan?.[selected] : undefined;
+  const feedback = selected ? day.reviews?.[selected] : undefined;
   const selectedTitle = selected
     ? exerciseTitleForDate(day, selected)
     : undefined;
@@ -85,6 +88,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
           const done = completed.has(date);
           const planned = !!day.schedule?.[date];
           const title = exerciseTitleForDate(day, date);
+          const suggested = !!day.reviewPlan?.[date];
           function hover({ nativeEvent }: PointerEvent) {
             if (!title || nativeEvent.pointerType === 'touch') return;
             const { clientX, clientY, offsetX, offsetY } = nativeEvent;
@@ -95,7 +99,8 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
             format(date) +
             (date === today ? ', hoje' : '') +
             (done ? ', treino concluído' : '') +
-            (planned ? ', estudo planejado' : '');
+            (planned ? ', estudo planejado' : '') +
+            (suggested ? ', revisão sugerida' : '');
           const number = (
             <Text
               style={[
@@ -124,6 +129,7 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                   style={style}
                 >
                   {number}
+                  {suggested && <View style={s.suggested} />}
                 </Pressable>
               ) : (
                 <View
@@ -133,7 +139,10 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                   onPointerEnter={hover}
                   onPointerLeave={() => setSelected(undefined)}
                 >
-                  <View style={style}>{number}</View>
+                  <View style={style}>
+                    {number}
+                    {suggested && <View style={s.suggested} />}
+                  </View>
                   {selected === date && (
                     <View
                       testID="day-preview"
@@ -192,6 +201,14 @@ export function Calendar({ day, onOpen }: { day: Day; onOpen?: () => void }) {
                   </Text>
                   <Text style={s.number}>{study.instructions}</Text>
                 </View>
+              )}
+              {suggestion && (
+                <Text style={s.number}>
+                  Revisão sugerida · {suggestion.title}
+                </Text>
+              )}
+              {feedback && (
+                <Text style={s.number}>{reviewSummary(feedback)}</Text>
               )}
               {selectedTitle &&
                 (selected === today || completed.has(selected)) && (
@@ -272,6 +289,15 @@ const s = StyleSheet.create({
     borderRadius: 16,
   },
   number: { color: palette.ink },
+  suggested: {
+    position: 'absolute',
+    top: 1,
+    right: 0,
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: palette.gold,
+  },
   planned: { textDecorationLine: 'underline', fontWeight: '700' },
   study: { gap: 8 },
   past: { opacity: 0.6 },

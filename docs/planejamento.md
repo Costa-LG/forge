@@ -42,3 +42,30 @@ oferecem um Desafio de Maestria opcional.
 
 A [proposta para escolher a próxima missão](plataforma.md) descreve como
 testar o planejamento com regras simples antes de automatizá-lo.
+
+## Piloto de avaliação após práticas curtas
+
+Ao concluir uma prática de desenho de 10 minutos do calendário, a aba Hoje
+pergunta como foi o desafio (de Muito difícil a Muito fácil, com Na medida no
+centro) e se você atingiu o critério do exercício na primeira tentativa.
+Use o que o enunciado pede para conferir. A avaliação é opcional. As respostas
+salvas aparecem nos detalhes do dia no Calendário. O XP segue os minutos de prática.
+
+- Se você precisou de ajuda ou ficou abaixo do critério, o Forge procura um
+  horário curto disponível entre 2 e 7 dias para retomar o trecho que deu trabalho.
+- Se você marcou Fácil ou Muito fácil e atingiu o critério sem ajuda, o Forge
+  também confere sua última avaliação do mesmo exercício. Se você já o fez
+  sem ajuda há pelo menos dois dias, ele procura um horário entre 7 e 14 dias
+  para variar o objeto, o ângulo ou o motivo.
+- Nos demais casos, siga a prática prevista para a próxima data.
+
+A sugestão aparece no Calendário e pode ser escolhida em Hoje na data
+indicada. O treino original continua disponível nesse horário. O Forge
+reserva no máximo uma sugestão por data e procura vagas entre as práticas
+curtas do ciclo, respeitando os Desafios de Maestria. Se não houver vaga na
+janela, basta seguir o cronograma.
+
+Após duas a quatro semanas, compare a nota inicial com o resultado de um
+reteste em tempo e condições semelhantes. Se a nota pouco ajudar a prever
+onde o erro reaparece, use-a para calibrar o desafio. Os intervalos são
+hipóteses deste piloto pessoal. [Aprendizagem e retenção](aprendizagem.md)

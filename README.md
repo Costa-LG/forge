@@ -76,6 +76,15 @@ planejado para o dia. Em dias livres, chamadas diretas de conclusão ainda
 podem usar o padrão histórico de cilindros.
 Há uma conclusão por dia no total, independentemente do tópico.
 
+Após concluir uma prática curta de desenho do calendário, registre a avaliação
+opcional com `PUT /api/days/AAAA-MM-DD/review` na data atual. Envie
+`{"difficulty":4,"result":"with_help"}` com dificuldade entre 1 e 5 e resultado
+`without_help`, `with_help` ou `not_yet`. Para dispensar a avaliação, envie
+`{"skip":true}`. A primeira resposta registrada vale para o dia. A API sinaliza
+a pergunta pendente em `reviewPending`, retorna as respostas em `reviews` e as
+sugestões por data em `reviewPlan`. O [piloto no calendário](docs/planejamento.md#piloto-de-avaliação-após-práticas-curtas)
+detalha como as sugestões são escolhidas.
+
 O servidor escuta apenas em loopback e usa o dia local do computador.
 Na primeira execução cria o [banco SQLite](docs/banco.md) vazio de treinos
 em `backend/data/forge.db`. As pastas de teste em `backend/data/days/`

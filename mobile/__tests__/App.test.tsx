@@ -558,3 +558,61 @@ it('abre a mesma constelação de um talento compartilhado pelo Perfil e pelo Fl
   expect(screen.getByText('Mestre · Nível 200 · 1.000.000 XP')).toBeVisible();
   expect(screen.getByText('Nível máximo')).toBeVisible();
 });
+
+it('oferece avaliação opcional após a prática e mostra a revisão sugerida', async () => {
+  const date = '2027-01-09';
+  const study = {
+    id: 'fruta',
+    title: 'Proporções da fruta',
+    minutes: 10,
+    instructions: 'Confira a relação entre largura e altura.',
+  };
+  const planned: Day = {
+    ...today,
+    date,
+    schedule: { [date]: study, '2027-01-12': testSchedule['2027-02-04'] },
+  };
+  const done = { ...planned, done: true, history: [date], reviewPending: true };
+  request
+    .mockResolvedValueOnce(reply(planned))
+    .mockResolvedValueOnce(reply(done))
+    .mockResolvedValueOnce(
+      reply({
+        ...done,
+        reviewPending: false,
+        reviews: {
+          [date]: {
+            difficulty: 4,
+            result: 'with_help',
+            nextDate: '2027-01-12',
+          },
+        },
+        reviewPlan: { '2027-01-12': { ...study, mode: 'retry' } },
+      }),
+    );
+  render(<App />);
+  fireEvent.press(await screen.findByText('Concluir missão'));
+  expect(await screen.findByText('Como foi o desafio?')).toBeVisible();
+  expect(screen.getByText('Pular avaliação')).toBeVisible();
+  expect(screen.getByText('Salvar avaliação')).toBeDisabled();
+  fireEvent.press(screen.getByRole('radio', { name: 'Fácil' }));
+  fireEvent.press(screen.getByRole('radio', { name: 'Só com ajuda' }));
+  fireEvent.press(screen.getByText('Salvar avaliação'));
+  expect(
+    await screen.findByText(/Revisão sugerida para 12\/01\/2027/),
+  ).toBeVisible();
+  expect(request).toHaveBeenLastCalledWith(
+    expect.stringContaining('/api/days/2027-01-09/review'),
+    expect.objectContaining({
+      method: 'PUT',
+      body: '{"difficulty":4,"result":"with_help"}',
+    }),
+  );
+  fireEvent.press(screen.getByRole('button', { name: 'Abrir calendário' }));
+  fireEvent.press(
+    screen.getByLabelText('12/01/2027, estudo planejado, revisão sugerida'),
+  );
+  expect(
+    screen.getByText('Revisão sugerida · Proporções da fruta'),
+  ).toBeVisible();
+});

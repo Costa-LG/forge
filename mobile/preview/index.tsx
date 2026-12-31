@@ -57,7 +57,7 @@ function sectionFromAddress(): Section {
 }
 
 function Forge() {
-  const { day, busy, error, load, choose, choice } = usePractice();
+  const { day, busy, error, load, saveReview, choose, choice } = usePractice();
   const [section, setSection] = useState(sectionFromAddress);
   const [open, setOpen] = useState(false);
   const [show, setShow] = useState(
@@ -110,6 +110,8 @@ function Forge() {
           choice={choice}
           onTalent={openTalent}
           onCancel={() => choose()}
+          onChoose={choose}
+          onReview={review => saveReview(day.date, review)}
           day={day}
           show={show}
           disabled={busy || error}

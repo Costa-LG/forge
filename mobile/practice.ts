@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 export const sections = [
   'Hoje',
@@ -59,7 +59,45 @@ export type PracticeChoice = {
   criterion?: string | null;
 };
 type PlannedStudy = PracticeChoice & { minutes: number };
+export const difficulties = [
+  'Muito difícil',
+  'Difícil',
+  'Na medida',
+  'Fácil',
+  'Muito fácil',
+];
+export const reviewResults = {
+  without_help: 'Sim, sem ajuda',
+  with_help: 'Só com ajuda',
+  not_yet: 'Ainda não',
+};
+type ReviewResult = keyof typeof reviewResults;
+type ReviewAnswers = { difficulty: number; result: ReviewResult };
+export type ReviewInput = ReviewAnswers | { skip: true };
+type SuggestedReview = PlannedStudy & { mode: 'retry' | 'vary' };
+
+function reviewInstructions(review: SuggestedReview) {
+  const focus =
+    review.mode === 'retry'
+      ? 'Refaça o trecho que deu mais trabalho antes de olhar o estudo anterior. Depois confira e corrija.'
+      : 'Aplique o mesmo critério a outro objeto, ângulo ou motivo. Confira o resultado antes de olhar o estudo anterior.';
+  return (
+    focus +
+    '\n\nUse o exercício original para identificar o que conferir. ' +
+    review.instructions
+  );
+}
+
+export function reviewSummary(review: ReviewAnswers) {
+  return `Avaliação · ${difficulties[review.difficulty - 1]} · ${
+    reviewResults[review.result]
+  }`;
+}
+
 export type Day = {
+  reviewPending?: boolean;
+  reviews?: Record<string, (ReviewAnswers & { nextDate?: string }) | undefined>;
+  reviewPlan?: Record<string, SuggestedReview | undefined>;
   history: string[];
   historyTitles?: Record<string, string>;
   historyXP: Record<string, number>;
@@ -90,49 +128,63 @@ export function usePractice() {
   function choose(mission?: PracticeChoice) {
     setSelected(day && mission ? { date: day.date, mission } : undefined);
   }
-  async function load(
+  function load(
     date?: string,
     minutes?: number,
     masteryResult?: string,
     exerciseId?: string,
   ) {
-    setBusy(true);
-    setError(false);
-    try {
-      const response = date
-        ? await fetch(base + '/api/days/' + date, {
+    return request(
+      date ? '/api/days/' + date : '/api/today',
+      date
+        ? {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body:
               minutes === undefined && !exerciseId
                 ? undefined
-                : JSON.stringify({
-                    minutes,
-                    exerciseId,
-                    masteryResult,
-                  }),
-          })
-        : await fetch(base + '/api/today');
-      if (!response.ok) {
-        throw new Error();
-      }
-      setDay(await response.json());
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
+                : JSON.stringify({ minutes, exerciseId, masteryResult }),
+          }
+        : undefined,
+    );
   }
+  function saveReview(date: string, review: ReviewInput) {
+    return request('/api/days/' + date + '/review', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(review),
+    });
+  }
+  const request = useCallback(
+    async (pathname: string, options?: RequestInit) => {
+      setBusy(true);
+      setError(false);
+      try {
+        const response = options
+          ? await fetch(base + pathname, options)
+          : await fetch(base + pathname);
+        if (!response.ok) {
+          throw new Error();
+        }
+        setDay(await response.json());
+      } catch {
+        setError(true);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [],
+  );
   useEffect(() => {
-    load();
+    request('/api/today');
     const listener = AppState.addEventListener('change', state => {
       if (state === 'active') {
-        load();
+        request('/api/today');
       }
     });
     return () => listener.remove();
-  }, []);
-  return { day, busy, error, load, choose, choice };
+  }, [request]);
+  return { day, busy, error, load, saveReview, choose, choice };
 }
 
 export function calendarReward(day: Day, date?: string) {
@@ -148,15 +200,24 @@ export function formatXP(xp: number) {
 
 export function currentMission(day: Day, choice?: PracticeChoice) {
   const study = day.schedule?.[day.date];
-  const known = choice ?? study;
+  const review = day.reviewPlan?.[day.date];
+  const chosenReview = review && review.id === (choice?.id ?? day.todayMission);
+  const known = chosenReview ? review : choice ?? study;
   const title = choice?.title ?? exerciseTitleForDate(day, day.date);
   const id = day.todayMission ?? known?.id;
   return {
     title,
-    instructions: known?.title === title ? known?.instructions : undefined,
+    instructions: chosenReview
+      ? reviewInstructions(review)
+      : known?.title === title
+      ? known?.instructions
+      : undefined,
     criterion: known?.title === title ? known?.criterion : undefined,
-    plannedMinutes:
-      !choice && study?.title === title ? study?.minutes : undefined,
+    plannedMinutes: chosenReview
+      ? review.minutes
+      : !choice && study?.title === title
+      ? study?.minutes
+      : undefined,
     rank: id ? day.rpg.missions[id] : undefined,
   };
 }

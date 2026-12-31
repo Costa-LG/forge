@@ -64,19 +64,44 @@ func api(db *sql.DB, today func() string) http.Handler {
 				return
 			}
 		}
-		state, err := loadProgress(db, day)
-		if err != nil {
-			http.Error(w, "Falha ao carregar o histórico", 500)
+		writeProgress(w, db, day)
+	}
+	mux.HandleFunc("PUT /api/days/{date}/review", func(w http.ResponseWriter, r *http.Request) {
+		day := today()
+		if r.PathValue("date") != day {
+			http.Error(w, "Dia encerrado", http.StatusConflict)
 			return
 		}
-		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("Cache-Control", "no-store")
-		json.NewEncoder(w).Encode(state)
-	}
+		body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 4096))
+		var input reviewInput
+		if err != nil || json.Unmarshal(body, &input) != nil || !input.valid() {
+			http.Error(w, "Avaliação de treino inválida", http.StatusBadRequest)
+			return
+		}
+		if err := saveReview(db, day, input); errors.Is(err, errReviewUnavailable) {
+			http.Error(w, err.Error(), http.StatusConflict)
+			return
+		} else if err != nil {
+			http.Error(w, "Falha ao registrar a avaliação", http.StatusInternalServerError)
+			return
+		}
+		writeProgress(w, db, day)
+	})
 	catalogRoutes(mux, db)
 	mux.HandleFunc("GET /api/today", mission)
 	mux.HandleFunc("PUT /api/days/{date}", mission)
 	return mux
+}
+
+func writeProgress(w http.ResponseWriter, db *sql.DB, day string) {
+	state, err := loadProgress(db, day)
+	if err != nil {
+		http.Error(w, "Falha ao carregar o histórico", 500)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	json.NewEncoder(w).Encode(state)
 }
 
 func main() {

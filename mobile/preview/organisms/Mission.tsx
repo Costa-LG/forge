@@ -1,4 +1,5 @@
 import React from 'react';
+import { PracticeReview } from '../../components/molecules/PracticeReview';
 import { InputTextarea } from 'primereact/inputtextarea';
 import { LevelUps, RPGProgress } from '../../components/molecules/RPGProgress';
 import { InputText } from 'primereact/inputtext';
@@ -9,6 +10,7 @@ import { Tag } from 'primereact/tag';
 import { Sketch } from '../../components/atoms/Sketch';
 import {
   type Day,
+  type ReviewInput,
   useDuration,
   path,
   instructions,
@@ -26,6 +28,8 @@ export function Mission({
   choice,
   onCancel,
   onTalent,
+  onChoose,
+  onReview,
   disabled,
 }: {
   day: Day;
@@ -34,6 +38,8 @@ export function Mission({
   disabled: boolean;
   choice?: PracticeChoice;
   onCancel: () => void;
+  onChoose: (choice: PracticeChoice) => void;
+  onReview: (review: ReviewInput) => void;
   onTalent?: (id: string) => void;
 }) {
   const duration = useDuration();
@@ -50,6 +56,15 @@ export function Mission({
   const xpLabel =
     day.done || xp > 0 ? `+${formatXP(xp)} XP` : '100 XP por hora';
   const cylinders = title === path[2];
+  const reviewPanel = (
+    <PracticeReview
+      day={day}
+      choice={choice}
+      disabled={disabled}
+      onChoose={onChoose}
+      onReview={onReview}
+    />
+  );
   return (
     <Card className="mission">
       <div className="row">
@@ -94,6 +109,7 @@ export function Mission({
             </>
           ) : (
             <>
+              {reviewPanel}
               <label className="row">
                 Tempo de prática (minutos)
                 <InputText
@@ -137,6 +153,7 @@ export function Mission({
               />
             </>
           )}
+          {day.done && reviewPanel}
         </>
       )}
     </Card>

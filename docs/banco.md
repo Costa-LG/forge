@@ -21,6 +21,7 @@ JSON fica fora do banco.
 | `training_sessions` | Uma conclusão por data local, com exercício, duração opcional em segundos e resultado opcional de Desafio de Maestria. |
 | `session_credits` | Segundos creditados por sessão e habilidade no momento da conclusão. |
 | `study_schedule` | Data local e exercício planejado para a missão do dia. |
+| `session_reviews` | Avaliação opcional por sessão curta, com dificuldade, resultado e data sugerida. Uma linha sem respostas registra a escolha de pular. |
 
 A sessão referencia o exercício, que determina o tópico. O backend
 divide o tempo entre os talentos vinculados ao exercício e grava
@@ -42,7 +43,8 @@ entre as sessões principais. A versão 8 acrescenta os campos de Desafio de
 Maestria e [vincula os exercícios do calendário](../backend/drawing_links.sql)
 ao catálogo de desenho. A importação do catálogo também aplica esses
 vínculos. A versão 9 acrescenta as [revisões de sábado e domingo](../backend/study_weekends.sql)
-ao calendário de desenho. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
+ao calendário de desenho. A versão 10 cria a [tabela de avaliações](../backend/review.sql).
+Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste
 `TestPracticeAcrossTopics` demonstra esse fluxo com leitura em Línguas.

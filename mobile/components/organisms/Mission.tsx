@@ -1,10 +1,12 @@
 import React from 'react';
+import { PracticeReview } from '../molecules/PracticeReview';
 import { Text, View, StyleSheet, TextInput } from 'react-native';
 import { ActionButton } from '../atoms/ActionButton';
 import { LevelUps, RPGProgress } from '../molecules/RPGProgress';
 import { Sketch } from '../atoms/Sketch';
 import {
   type Day,
+  type ReviewInput,
   useDuration,
   format,
   path,
@@ -23,12 +25,16 @@ export function Mission({
   choice,
   onCancel,
   onTalent,
+  onChoose,
+  onReview,
 }: {
   day: Day;
   illustration: boolean;
   onComplete?: (minutes?: number, mastery?: string) => void;
   choice?: PracticeChoice;
   onCancel: () => void;
+  onChoose: (choice: PracticeChoice) => void;
+  onReview: (review: ReviewInput) => void;
   onTalent?: (id: string) => void;
 }) {
   const duration = useDuration();
@@ -45,6 +51,15 @@ export function Mission({
   const xpLabel =
     day.done || xp > 0 ? `+${formatXP(xp)} XP` : '100 XP por hora';
   const cylinders = title === path[2];
+  const reviewPanel = (
+    <PracticeReview
+      day={day}
+      choice={choice}
+      disabled={!onComplete}
+      onChoose={onChoose}
+      onReview={onReview}
+    />
+  );
   return (
     <>
       <View style={shared.row}>
@@ -92,6 +107,7 @@ export function Mission({
             </View>
           ) : (
             <>
+              {reviewPanel}
               <View style={shared.row}>
                 <Text style={shared.body}>Tempo de prática (minutos)</Text>
                 <TextInput
@@ -144,6 +160,7 @@ export function Mission({
               )}
             </>
           )}
+          {day.done && reviewPanel}
         </>
       )}
     </>

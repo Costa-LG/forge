@@ -113,7 +113,12 @@ func initialize(db *sql.DB) error {
 		if _, err := tx.Exec(studyWeekendsSchema); err != nil {
 			return err
 		}
+		fallthrough
 	case 9:
+		if _, err := tx.Exec(reviewSchema); err != nil {
+			return err
+		}
+	case 10:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}
@@ -142,7 +147,9 @@ func saveDay(db *sql.DB, day, exercise string, minutes int, mastery string) erro
  JOIN curricula c ON c.id=s.curriculum_id JOIN subject_access p ON p.id=s.id
  WHERE e.exercise_id=? AND c.kind='forge' AND c.archived=0
  AND NOT EXISTS(SELECT 1 FROM study_schedule WHERE exercise_id=? AND study_date=?)
- AND NOT EXISTS(SELECT 1 FROM training_sessions WHERE training_date=?)`, id, id, day, day).Scan(&locked); err != nil {
+ AND NOT EXISTS(SELECT 1 FROM session_reviews r JOIN training_sessions s ON s.id=r.session_id
+                WHERE r.next_date=? AND s.exercise_id=?)
+ AND NOT EXISTS(SELECT 1 FROM training_sessions WHERE training_date=?)`, id, id, day, day, id, day).Scan(&locked); err != nil {
 		return err
 	}
 	if locked {
@@ -187,19 +194,22 @@ type plannedStudy struct {
 }
 
 type progress struct {
-	Date          string                  `json:"date"`
-	Done          bool                    `json:"done"`
-	History       []string                `json:"history"`
-	HistoryTitles map[string]string       `json:"historyTitles"`
-	HistoryXP     map[string]float64      `json:"historyXP"`
-	Schedule      map[string]plannedStudy `json:"schedule"`
-	TodayMission  string                  `json:"todayMission,omitempty"`
-	XP            float64                 `json:"xp"`
-	Reward        float64                 `json:"reward"`
-	Minutes       int                     `json:"minutes"`
-	Streak        int                     `json:"streak"`
-	SkillSeconds  map[string]float64      `json:"skillSeconds"`
-	RPG           rpgProgress             `json:"rpg"`
+	ReviewPending bool                       `json:"reviewPending,omitempty"`
+	Reviews       map[string]sessionReview   `json:"reviews,omitempty"`
+	ReviewPlan    map[string]suggestedReview `json:"reviewPlan,omitempty"`
+	Date          string                     `json:"date"`
+	Done          bool                       `json:"done"`
+	History       []string                   `json:"history"`
+	HistoryTitles map[string]string          `json:"historyTitles"`
+	HistoryXP     map[string]float64         `json:"historyXP"`
+	Schedule      map[string]plannedStudy    `json:"schedule"`
+	TodayMission  string                     `json:"todayMission,omitempty"`
+	XP            float64                    `json:"xp"`
+	Reward        float64                    `json:"reward"`
+	Minutes       int                        `json:"minutes"`
+	Streak        int                        `json:"streak"`
+	SkillSeconds  map[string]float64         `json:"skillSeconds"`
+	RPG           rpgProgress                `json:"rpg"`
 }
 
 func loadProgress(db *sql.DB, day string) (progress, error) {
@@ -259,6 +269,9 @@ func loadProgress(db *sql.DB, day string) (progress, error) {
 		return p, err
 	}
 	if err := p.loadRPG(tx, totalSeconds, todaySeconds); err != nil {
+		return p, err
+	}
+	if err := p.loadReviews(tx); err != nil {
 		return p, err
 	}
 	return p, tx.Commit()

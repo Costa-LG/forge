@@ -10,6 +10,7 @@ import {
   drawingStudyTime,
   exerciseTitleForDate,
   calendarReward,
+  reviewSummary,
 } from '../../practice';
 
 function asDate(iso: string) {
@@ -44,6 +45,8 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
   const [selected, setSelected] = useState<string>();
   const [view, setView] = useState(asDate(day.date));
   const study = selected ? day.schedule?.[selected] : undefined;
+  const suggestion = selected ? day.reviewPlan?.[selected] : undefined;
+  const feedback = selected ? day.reviews?.[selected] : undefined;
   const selectedTitle = selected
     ? exerciseTitleForDate(day, selected)
     : undefined;
@@ -58,6 +61,7 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
     const done = day.history.includes(date);
     const planned = !!day.schedule?.[date];
     const title = exerciseTitleForDate(day, date);
+    const suggested = !!day.reviewPlan?.[date];
     return (
       <>
         <span
@@ -71,7 +75,16 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
               : undefined
           }
         >
-          <span className={planned ? 'study-date' : undefined}>{d.day}</span>
+          <span
+            className={[planned && 'study-date', suggested && 'suggested-date']
+              .filter(Boolean)
+              .join(' ')}
+          >
+            {d.day}
+          </span>
+          {suggested && (
+            <span className="p-hidden-accessible">, revisão sugerida</span>
+          )}
           {planned && (
             <span className="p-hidden-accessible">, estudo planejado</span>
           )}
@@ -154,6 +167,8 @@ export function History({ day, onOpen, onCalendar }: HistoryProps) {
               <p>{study.instructions}</p>
             </>
           )}
+          {suggestion && <p>Revisão sugerida · {suggestion.title}</p>}
+          {feedback && <p>{reviewSummary(feedback)}</p>}
           {selected &&
             selectedTitle &&
             (selected === day.date || day.history.includes(selected)) && (

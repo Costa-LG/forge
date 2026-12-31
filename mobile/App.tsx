@@ -10,7 +10,7 @@ import { Settings } from './components/pages/Settings';
 import { Flow } from './components/pages/Flow';
 
 export default function App() {
-  const { day, busy, error, load, choose, choice } = usePractice();
+  const { day, busy, error, load, saveReview, choose, choice } = usePractice();
   const [section, select] = React.useState<Section>('Hoje');
   const [menu, setMenu] = React.useState(false);
   const [illustration, setIllustration] = React.useState(true);
@@ -46,6 +46,8 @@ export default function App() {
           choice={choice}
           onTalent={openTalent}
           onCancel={() => choose()}
+          onChoose={choose}
+          onReview={review => saveReview(day.date, review)}
           day={day}
           illustration={illustration}
           onCalendar={() => go('Calendário')}

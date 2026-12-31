@@ -130,6 +130,7 @@ func TestUpgradeKeepsStoredTalentCredit(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, err = db.Exec(`
+ DROP TABLE session_reviews;
  ALTER TABLE exercises DROP COLUMN mastery_criterion;
  ALTER TABLE training_sessions DROP COLUMN mastery_result;
  PRAGMA user_version = 7;

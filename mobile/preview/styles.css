@@ -331,6 +331,19 @@ p {
   text-decoration: underline;
   font-weight: 700;
 }
+.history .suggested-date {
+  position: relative;
+}
+.history .suggested-date::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold, #f2c887);
+}
 .day-preview {
   display: none;
   position: fixed;
