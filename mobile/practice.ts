@@ -12,8 +12,14 @@ export const path = ['Desenho', 'Estudo de forma', 'Cilindros em perspectiva'];
 export const instructions =
   'Desenhe cilindros em diferentes inclinações. Trace o eixo central e alinhe as elipses das duas extremidades.';
 export const format = (date: string) => date.split('-').reverse().join('/');
+export const drawingStudyTime = '19h';
 export type Day = {
   history: string[];
+  historyTitles?: Record<string, string>;
+  schedule?: Record<
+    string,
+    { title: string; minutes: number; instructions: string } | undefined
+  >;
   minutes: number;
   skillSeconds: Record<string, number>;
   date: string;
@@ -65,6 +71,28 @@ export function usePractice() {
 export function calendarReward(day: Day, date?: string) {
   const earned = !!date && day.history.includes(date);
   return { earned, label: `${earned ? '' : '+'}${day.reward} XP` };
+}
+
+export function exerciseTitleForDate(day: Day, date: string) {
+  return (
+    day.historyTitles?.[date] ??
+    day.schedule?.[date]?.title ??
+    (!day.schedule && (date === day.date || day.history.includes(date))
+      ? path[2]
+      : undefined)
+  );
+}
+
+export function nextStudyLabel(day: Day) {
+  const date = Object.keys(day.schedule ?? {})
+    .sort()
+    .find(candidate => candidate > day.date);
+  const study = date ? day.schedule?.[date] : undefined;
+  if (date && study)
+    return `Próximo estudo em ${format(date)}, às ${drawingStudyTime} · ${
+      study.title
+    }`;
+  return 'Fim do cronograma de desenho.';
 }
 
 export function useDuration() {

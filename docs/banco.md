@@ -20,14 +20,15 @@ JSON fica fora do banco.
 | `skill_relations` | Links direcionados entre habilidades do catálogo. No seed de Desenho, a seta sugere onde reaplicar uma habilidade na prática e a referência explica a escolha. |
 | `training_sessions` | Uma conclusão por data local, com exercício e duração opcional em segundos. |
 | `session_credits` | Segundos creditados por sessão e habilidade no momento da conclusão. |
+| `study_schedule` | Data local e exercício planejado para a missão do dia. |
 
 A sessão referencia o exercício, que determina o tópico. Para uma habilidade
 compartilhada, o [cálculo dos créditos](progressao.md) conta exercícios de todos
 os tópicos. A sessão e os créditos são gravados juntos. Uma nova tentativa
 no mesmo dia preserva o primeiro registro. XP e totais são derivados dos dados.
 
-A interface continua com a missão de cilindros em Desenho. Línguas começa
-sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
+A versão 6 instala o [primeiro cronograma de desenho](../backend/study_schedule.sql)
+com seus exercícios. Línguas começa sem exercícios. Para registrar outro treino pela [API](../README.md#dados),
 o exercício precisa estar cadastrado em `exercises`. Vincule as habilidades em
 `skill_exercises` para que o tempo informado gere créditos. O teste
 `TestPracticeAcrossTopics` demonstra esse fluxo com leitura em Línguas.

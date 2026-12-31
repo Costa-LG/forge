@@ -67,6 +67,39 @@ func TestDailyMission(t *testing.T) {
 	request("PUT", "/api/days/"+day, 200, 200, true)
 }
 
+func TestScheduledMission(t *testing.T) {
+	db := testDatabase(t, t.TempDir())
+	day := "2027-01-04"
+	handler := api(db, func() string { return day })
+	request := func(method, path, body string) progress {
+		t.Helper()
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, httptest.NewRequest(method, path, strings.NewReader(body)))
+		if w.Code != 200 {
+			t.Fatalf("%s: %d %s", path, w.Code, w.Body)
+		}
+		var state progress
+		if err := json.Unmarshal(w.Body.Bytes(), &state); err != nil {
+			t.Fatal(err)
+		}
+		return state
+	}
+	before := request("GET", "/api/today", "")
+	if before.Schedule[day].Title != "Observação e contorno" || len(before.Schedule) != 9 {
+		t.Fatalf("cronograma ausente: %+v", before.Schedule)
+	}
+	if state := request("PUT", "/api/days/"+day, `{"minutes":45}`); state.XP != 100 || state.Minutes != 45 {
+		t.Fatalf("treino inválido: %+v", state)
+	}
+	if state := request("PUT", "/api/days/"+day, `{"exerciseId":"cilindros","minutes":60}`); state.HistoryTitles[day] != "Observação e contorno" || state.Minutes != 45 {
+		t.Fatalf("primeiro treino sobrescrito: %+v", state)
+	}
+	day = "2027-02-04"
+	if state := request("PUT", "/api/days/"+day, ""); state.HistoryTitles[day] != "Revisão e transferência" || state.XP != 200 || state.Minutes != 45 {
+		t.Fatalf("revisão registrada incorretamente: %+v", state)
+	}
+}
+
 func TestPracticeCredits(t *testing.T) {
 	dir := t.TempDir()
 	day := "2026-12-25"

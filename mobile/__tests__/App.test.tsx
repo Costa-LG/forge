@@ -1,15 +1,28 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import App from '../App';
+import { type Day } from '../practice';
 
-const today = {
+const today: Day = {
   date: '2026-12-25',
   xp: 0,
   minutes: 0,
   skillSeconds: {},
   done: false,
   reward: 100,
-  history: [] as string[],
+  history: [],
+};
+const testSchedule = {
+  '2027-01-04': {
+    title: 'Observação e contorno',
+    minutes: 60,
+    instructions: 'Desenhe uma fruta.',
+  },
+  '2027-02-04': {
+    title: 'Revisão e transferência',
+    minutes: 10,
+    instructions: 'Aplique o recurso a outro tema.',
+  },
 };
 const reply = (body: typeof today) => ({ ok: true, json: async () => body });
 const request = jest.fn();
@@ -98,9 +111,6 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   expect(screen.queryByText('Fechar')).toBeNull();
   fireEvent.press(screen.getByLabelText('25/12/2026, hoje'));
   expect(screen.getByText('+100 XP')).toBeVisible();
-  fireEvent.press(screen.getByText('Fechar'));
-  fireEvent.press(screen.getByLabelText('26/12/2026'));
-  expect(screen.getByText('+100 XP')).toBeVisible();
   fireEvent.press(
     screen.getByRole('link', { name: 'Cilindros em perspectiva' }),
   );
@@ -145,12 +155,39 @@ it('em Hoje mostra o treino só no hover e abre o calendário pelo ícone', asyn
   expect(screen.getByText('Fechar')).toBeVisible();
 });
 
-it('abre estudos planejados no calendário sem registrar prática', async () => {
-  request.mockResolvedValueOnce(reply({ ...today, date: '2027-01-05' }));
-  render(<App />);
-  fireEvent.press(
-    await screen.findByRole('button', { name: 'Abrir calendário' }),
+it('mostra o estudo do cronograma como missão do dia', async () => {
+  const scheduled = { ...today, date: '2027-01-04', schedule: testSchedule };
+  request.mockResolvedValueOnce(reply(scheduled)).mockResolvedValueOnce(
+    reply({
+      ...scheduled,
+      done: true,
+      history: [scheduled.date],
+      historyTitles: { [scheduled.date]: 'Observação e contorno' },
+      xp: 100,
+    }),
   );
+  render(<App />);
+  expect(await screen.findByText('Observação e contorno')).toBeVisible();
+  expect(screen.getByText('Desenhe uma fruta.')).toBeVisible();
+  expect(screen.queryByText('Cilindros em perspectiva')).toBeNull();
+  fireEvent.press(screen.getByText('Concluir missão'));
+  expect(await screen.findByText('✓ Missão concluída')).toBeVisible();
+  expect(screen.getByText('Observação e contorno')).toBeVisible();
+});
+
+it('abre estudos planejados no calendário sem registrar prática', async () => {
+  request.mockResolvedValueOnce(
+    reply({ ...today, date: '2027-01-05', schedule: testSchedule }),
+  );
+  render(<App />);
+  expect(
+    await screen.findByText('Sem estudo planejado para hoje'),
+  ).toBeVisible();
+  expect(
+    screen.getByText(/04\/02\/2027.*Revisão e transferência/),
+  ).toBeVisible();
+  fireEvent.press(screen.getByRole('button', { name: 'Abrir calendário' }));
+  expect(screen.getByLabelText('06/01/2027')).toBeDisabled();
   fireEvent.press(screen.getByLabelText('04/01/2027, estudo planejado'));
   expect(screen.getByText('Observação e contorno')).toBeVisible();
   expect(screen.getByText('19h · 60 min · horário de Brasília')).toBeVisible();

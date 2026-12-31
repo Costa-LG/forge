@@ -17,6 +17,9 @@ var schema string
 //go:embed catalog.sql
 var catalogSchema string
 
+//go:embed study_schedule.sql
+var studyScheduleSchema string
+
 func openDatabase(path string) (*sql.DB, error) {
 	absolute, err := filepath.Abs(path)
 	if err != nil {
@@ -77,7 +80,12 @@ func initialize(db *sql.DB) error {
 			PRAGMA user_version=5;`); err != nil {
 			return err
 		}
+		fallthrough
 	case 5:
+		if _, err := tx.Exec(studyScheduleSchema); err != nil {
+			return err
+		}
+	case 6:
 	default:
 		return fmt.Errorf("versão desconhecida do banco: %d", version)
 	}
@@ -93,7 +101,8 @@ func saveDay(db *sql.DB, day, exercise string, minutes int) error {
 	}
 	defer tx.Rollback()
 	var id string
-	if err := tx.QueryRow("SELECT id FROM exercises WHERE id=? AND archived=0", exercise).Scan(&id); err != nil {
+	if err := tx.QueryRow(`SELECT id FROM exercises WHERE archived=0 AND id=COALESCE(
+ NULLIF(?, ''), (SELECT exercise_id FROM study_schedule WHERE study_date=?), 'cilindros')`, exercise, day).Scan(&id); err != nil {
 		return err
 	}
 	var locked bool
@@ -135,35 +144,48 @@ func saveDay(db *sql.DB, day, exercise string, minutes int) error {
 	return tx.Commit()
 }
 
+type plannedStudy struct {
+	Title        string `json:"title"`
+	Minutes      int    `json:"minutes"`
+	Instructions string `json:"instructions"`
+}
+
 type progress struct {
-	Date         string             `json:"date"`
-	Done         bool               `json:"done"`
-	History      []string           `json:"history"`
-	XP           int                `json:"xp"`
-	Reward       int                `json:"reward"`
-	Minutes      int                `json:"minutes"`
-	SkillSeconds map[string]float64 `json:"skillSeconds"`
+	Date          string                  `json:"date"`
+	Done          bool                    `json:"done"`
+	History       []string                `json:"history"`
+	HistoryTitles map[string]string       `json:"historyTitles"`
+	Schedule      map[string]plannedStudy `json:"schedule"`
+	XP            int                     `json:"xp"`
+	Reward        int                     `json:"reward"`
+	Minutes       int                     `json:"minutes"`
+	SkillSeconds  map[string]float64      `json:"skillSeconds"`
 }
 
 func loadProgress(db *sql.DB, day string) (progress, error) {
-	p := progress{Date: day, History: []string{}, Reward: 100, SkillSeconds: map[string]float64{}}
+	p := progress{
+		Date: day, History: []string{}, HistoryTitles: map[string]string{},
+		Schedule: map[string]plannedStudy{}, Reward: 100, SkillSeconds: map[string]float64{},
+	}
 	tx, err := db.Begin()
 	if err != nil {
 		return p, err
 	}
 	defer tx.Rollback()
-	rows, err := tx.Query("SELECT training_date, COALESCE(duration_seconds,0)/60 FROM training_sessions ORDER BY training_date")
+	rows, err := tx.Query(`SELECT s.training_date, COALESCE(s.duration_seconds,0)/60, e.name
+ FROM training_sessions s JOIN exercises e ON e.id=s.exercise_id ORDER BY s.training_date`)
 	if err != nil {
 		return p, err
 	}
 	defer rows.Close()
 	for rows.Next() {
-		var date string
+		var date, title string
 		var minutes int
-		if err := rows.Scan(&date, &minutes); err != nil {
+		if err := rows.Scan(&date, &minutes, &title); err != nil {
 			return p, err
 		}
 		p.History = append(p.History, date)
+		p.HistoryTitles[date] = title
 		p.Done = p.Done || date == day
 		p.Minutes += minutes
 	}
@@ -171,6 +193,23 @@ func loadProgress(db *sql.DB, day string) (progress, error) {
 		return p, err
 	}
 	p.XP = len(p.History) * p.Reward
+	studies, err := tx.Query(`SELECT s.study_date, e.name, e.estimated_minutes, e.description
+ FROM study_schedule s JOIN exercises e ON e.id=s.exercise_id`)
+	if err != nil {
+		return p, err
+	}
+	defer studies.Close()
+	for studies.Next() {
+		var date string
+		var study plannedStudy
+		if err := studies.Scan(&date, &study.Title, &study.Minutes, &study.Instructions); err != nil {
+			return p, err
+		}
+		p.Schedule[date] = study
+	}
+	if err := studies.Err(); err != nil {
+		return p, err
+	}
 	credits, err := tx.Query(`
         SELECT CASE WHEN skills.legacy_name IS NOT NULL AND
                 NOT EXISTS (SELECT 1 FROM skills curated WHERE curated.name=skills.legacy_name)

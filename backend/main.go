@@ -31,9 +31,6 @@ func api(db *sql.DB, today func() string) http.Handler {
 				http.Error(w, "Informe de 1 a 1440 minutos", 400)
 				return
 			}
-			if input.ExerciseID == "" {
-				input.ExerciseID = "cilindros"
-			}
 			if err := saveDay(db, day, input.ExerciseID, input.Minutes); errors.Is(err, sql.ErrNoRows) {
 				http.Error(w, "Exercício desconhecido", 400)
 				return

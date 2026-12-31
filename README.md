@@ -1,8 +1,8 @@
 # Forge
 
-Prática pessoal de desenho com uma missão diária. A primeira versão repete o
-estudo de dez páginas de cilindros. Cada dia concluído vale 100 XP, uma única
-vez. Estes valores são provisórios. A conclusão é autodeclarada.
+Prática pessoal de desenho com uma missão nas datas do cronograma. Cada dia
+concluído vale 100 XP, uma única vez. Estes valores são provisórios. A conclusão
+é autodeclarada.
 
 ## Testar no navegador
 
@@ -19,11 +19,10 @@ PrimeIcons e o tema gratuito Lara Light Teal. A lógica do treino e o desenho
 dos cilindros são compartilhados com o app nativo. No navegador, React Native
 Web renderiza a ilustração. Android e iOS usam controles do React Native.
 
-Antes de concluir, informe o tempo de prática em minutos, se desejar.
-Com 60 minutos de cilindros, o Perfil mostra 60 minutos de prática e 20 de
-[crédito por habilidade](docs/progressao.md) para cada uma das três habilidades.
-Conclua a missão e recarregue a página.
-O saldo deve permanecer em 100 XP no primeiro dia. Para encerrar, use Ctrl+C.
+Em uma data planejada, conclua a missão e recarregue a página. O saldo deve
+aumentar apenas uma vez. Se informar o tempo praticado, confira o total no
+Perfil. Em um dia livre, confira a data do próximo estudo em Hoje e abra a
+sessão pelo Calendário. Para encerrar, use Ctrl+C.
 Execute `make dev` novamente após alterar o código.
 
 ## Navegação
@@ -33,9 +32,9 @@ no topo. Em Hoje, a missão e o calendário ficam lado a lado a partir de 1090 p
 Em Seu ritmo, passe o ponteiro sobre uma data para ver o exercício e o XP.
 As datas em Hoje não aceitam cliques. O ícone à direita de Seu ritmo abre
 a tela Calendário. O círculo cheio indica hoje e os vazados indicam treinos anteriores.
-Datas passadas sem treino ou estudo planejado ficam desativadas. Toque nas demais
-para ver os detalhes do dia. Um ✓ verde indica XP adquirido. O link do treino abre
-a missão em Hoje. As datas sublinhadas no Calendário abrem os estudos
+Datas com treino realizado ou estudo planejado abrem os detalhes do dia.
+Um ✓ verde indica XP adquirido. O link do treino de hoje abre a missão.
+As datas sublinhadas no Calendário abrem os estudos
 planejados do [primeiro ciclo de desenho](docs/planejamento.md), com horário,
 duração e instruções. Perfil mostra o total de dias e o
 último treino. Fluxograma apresenta as grades importadas e suas disciplinas. Configurações
@@ -56,10 +55,13 @@ Para iniciar só a API, execute `cd backend && go run .`. Consulte
 usando a data retornada. O corpo opcional `{"minutes":60}` aceita de 1 a
 1.440 minutos inteiros. A primeira conclusão é definitiva. O envio sem corpo
 registra apenas o dia para o XP, sem atribuir tempo. As duas rotas retornam
-os totais acumulados `minutes` e `skillSeconds` (segundos por habilidade).
+os totais acumulados `minutes` e `skillSeconds` (segundos por habilidade), o
+cronograma em `schedule` e os títulos dos treinos concluídos em `historyTitles`.
 
 A API aceita também `{"exerciseId":"cilindros","minutes":60}`. O identificador
-deve existir no catálogo. Sem ele, a missão continua sendo cilindros.
+deve existir no catálogo. Com o campo omitido, a API usa o exercício
+planejado para o dia. Em dias livres, chamadas diretas de conclusão ainda
+podem usar o padrão histórico de cilindros.
 Há uma conclusão por dia no total, independentemente do tópico.
 
 O servidor escuta apenas em loopback e usa o dia local do computador.
