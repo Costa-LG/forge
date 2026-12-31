@@ -1,43 +1,46 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { formatXP, type Rank } from '../../practice';
-import { palette, shared } from '../styles';
-import { selectionProps } from '../selectionProps';
+import { formatXP, type ConstellationBranch, type Rank } from '../../practice';
+import { mono, palette, shared } from '../styles';
+import { StarChart } from '../molecules/Constellation';
+
+export type AtlasEntry = {
+  id: string;
+  rank: Rank;
+  kind: 'Talento' | 'Trilha';
+  branches: ConstellationBranch[];
+};
 
 export function Talents({
   entries,
-  compact,
-  selected,
   onSelect,
 }: {
-  entries: [string, Rank][];
-  compact?: boolean;
-  selected?: string;
-  onSelect: (id: string) => void;
+  entries: AtlasEntry[];
+  onSelect: (entry: AtlasEntry) => void;
 }) {
   return (
-    <View style={[s.list, compact && s.strip]}>
-      {entries.map(([id, talent]) => (
+    <View style={s.grid}>
+      {entries.map(entry => (
         <Pressable
-          key={id}
+          key={entry.id}
           accessibilityRole="button"
-          accessibilityLabel={'Talento ' + talent.name}
-          {...selectionProps(selected === id)}
-          onPress={() => onSelect(id)}
-          style={({ pressed }) => [
-            s.item,
-            compact && s.tile,
-            selected === id && s.selected,
-            pressed && shared.pressed,
-          ]}
+          accessibilityLabel={entry.kind + ' ' + entry.rank.name}
+          accessibilityHint={
+            'Nível ' + entry.rank.level + ', ' + formatXP(entry.rank.xp) + ' XP'
+          }
+          onPress={() => onSelect(entry)}
+          style={({ pressed }) => [s.tile, pressed && shared.pressed]}
         >
-          <Text style={s.mark} aria-hidden>
-            {selected === id ? '◆' : '◇'}
-          </Text>
-          <View style={s.info}>
-            <Text style={s.name}>{talent.name}</Text>
-            <Text style={s.rank}>
-              Nível {talent.level} · {formatXP(talent.xp)} XP
+          <StarChart
+            id={entry.id}
+            level={entry.rank.level}
+            branches={entry.branches}
+            compact
+          />
+          <View style={s.caption}>
+            <Text style={s.name}>{entry.rank.name}</Text>
+            <Text style={s.level}>
+              NÍVEL {entry.rank.level} · {formatXP(entry.rank.xp)} XP
             </Text>
           </View>
         </Pressable>
@@ -47,26 +50,22 @@ export function Talents({
 }
 
 const s = StyleSheet.create({
-  list: { gap: 5 },
-  strip: { flexDirection: 'row', paddingBottom: 6 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tile: {
-    width: 168,
-    alignItems: 'flex-start',
-    backgroundColor: palette.paperInset,
-    borderColor: palette.paperInset,
-  },
-  item: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    minHeight: 52,
-    padding: 9,
-    gap: 9,
+    flexGrow: 1,
+    flexBasis: 138,
+    maxWidth: 238,
     borderWidth: 1,
-    borderColor: 'transparent',
+    borderColor: palette.nightEdge,
+    backgroundColor: palette.canvas,
   },
-  selected: { backgroundColor: palette.paperInset, borderColor: palette.edge },
-  info: { flex: 1, gap: 2 },
-  mark: { color: palette.rust, fontSize: 15 },
-  name: { color: palette.ink, fontSize: 15, fontWeight: '600' },
-  rank: { color: palette.muted, fontSize: 12 },
+  caption: {
+    padding: 10,
+    gap: 5,
+    borderTopWidth: 1,
+    borderColor: palette.nightEdge,
+    flex: 1,
+  },
+  name: { color: palette.ink, fontWeight: '700', fontSize: 15 },
+  level: { color: palette.gold, fontFamily: mono, fontSize: 10.5 },
 });

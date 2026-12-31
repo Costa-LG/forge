@@ -138,16 +138,18 @@ export function Flow({
   return (
     <Card>
       <Text style={shared.heading}>{grade?.name ?? 'Grade de estudo'}</Text>
-      {busy && <Text>Carregando…</Text>}
+      {busy && <Text style={shared.body}>Carregando…</Text>}
       {!!error && (
         <>
-          <Text accessibilityRole="alert">{error}</Text>
+          <Text accessibilityRole="alert" style={shared.body}>
+            {error}
+          </Text>
           <ActionButton label="Recarregar grade" onPress={() => refresh()} />
         </>
       )}
       {!busy && !error && !grade && (
         <>
-          <Text>Nenhuma grade cadastrada.</Text>
+          <Text style={shared.body}>Nenhuma grade cadastrada.</Text>
           <ActionButton label="Abrir missão" onPress={() => onOpen()} />
         </>
       )}
@@ -164,7 +166,7 @@ export function Flow({
                   onPress={() => openGrade(g.id)}
                   style={[s.option, g.id === grade.id && s.selected]}
                 >
-                  <Text>
+                  <Text style={shared.body}>
                     {g.kind === 'forge'
                       ? g.topic + ' · Forge'
                       : g.institution ?? g.name}
@@ -273,12 +275,18 @@ export function Flow({
                     />
                   </View>
                   <ScrollView key={subject.id} contentContainerStyle={s.detail}>
-                    {!!error && <Text accessibilityRole="alert">{error}</Text>}
+                    {!!error && (
+                      <Text accessibilityRole="alert" style={shared.body}>
+                        {error}
+                      </Text>
+                    )}
                     <RPGProgress
                       label="Trilha · Disciplina"
                       rank={rpg?.trails[subject.id]}
                     />
-                    {subject.description && <Text>{subject.description}</Text>}
+                    {subject.description && (
+                      <Text style={shared.body}>{subject.description}</Text>
+                    )}
                     {grade.kind === 'source' && (
                       <Citation value={subject.source} />
                     )}
@@ -293,7 +301,7 @@ export function Flow({
                             {r.complete ? 'Concluído' : 'Requer'} · {r.name}
                           </Text>
                         </Pressable>
-                        <Text>
+                        <Text style={shared.body}>
                           {r.author} · {r.reason}
                         </Text>
                         <Citation value={r.source} />
@@ -348,7 +356,7 @@ export function Flow({
                           label="Missão"
                           rank={rpg?.missions[a.id]}
                         />
-                        <Text>{a.description}</Text>
+                        <Text style={shared.body}>{a.description}</Text>
                         {a.skills.map(k =>
                           rpg?.talents[k.id] && onTalent ? (
                             <Pressable
@@ -398,7 +406,7 @@ export function Flow({
                         )}
                         {grade.kind === 'forge' && (
                           <>
-                            <Text>
+                            <Text style={shared.body}>
                               {a.required ? 'Obrigatória' : 'Complementar'}
                             </Text>
                             <ActionButton
@@ -423,7 +431,7 @@ export function Flow({
                     {subject.assessment && (
                       <View>
                         <Text style={s.title}>Critério de aprovação</Text>
-                        <Text>{subject.assessment}</Text>
+                        <Text style={shared.body}>{subject.assessment}</Text>
                         <Citation value={subject.assessmentSource} />
                         {grade.kind === 'forge' && (
                           <ActionButton
@@ -460,11 +468,12 @@ const s = StyleSheet.create({
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   option: {
     padding: 10,
+    maxWidth: '100%',
     borderWidth: 1,
     borderColor: palette.edge,
     borderRadius: 8,
   },
-  selected: { backgroundColor: palette.paperInset },
+  selected: { backgroundColor: palette.nightRaised, borderColor: palette.gold },
   map: { position: 'relative', paddingVertical: 8 },
   spine: {
     position: 'absolute',
@@ -509,7 +518,7 @@ const s = StyleSheet.create({
   status: { color: palette.forest, fontSize: 12, fontWeight: '700' },
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(25,45,51,0.44)',
+    backgroundColor: '#060410dc',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 12,
@@ -519,7 +528,8 @@ const s = StyleSheet.create({
     maxWidth: 600,
     maxHeight: '90%',
     backgroundColor: palette.paper,
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: palette.edge,
     padding: 18,
     flexShrink: 1,
   },

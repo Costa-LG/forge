@@ -41,7 +41,25 @@ type masteryEvidence struct {
 	Result    string `json:"result"`
 }
 
+type atlasBranch struct {
+	ID    string  `json:"id"`
+	Level int     `json:"level"`
+	XP    float64 `json:"xp"`
+}
+
+type atlasTrail struct {
+	TopicID  string        `json:"topicId"`
+	Branches []atlasBranch `json:"branches"`
+}
+
+type constellationAtlas struct {
+	Talents map[string][]atlasBranch `json:"talents"`
+	Trails  map[string]atlasTrail    `json:"trails"`
+	Classes map[string][]string      `json:"classes"`
+}
+
 type rpgProgress struct {
+	Atlas     constellationAtlas         `json:"atlas"`
 	Character rank                       `json:"character"`
 	Classes   map[string]rank            `json:"classes"`
 	Missions  map[string]rank            `json:"missions"`
@@ -137,5 +155,45 @@ func (p *progress) loadRPG(tx *sql.Tx, total, today int) error {
 			r.Mastery[id] = entry
 		}
 	}
-	return evidence.Err()
+	if err := evidence.Err(); err != nil {
+		return err
+	}
+	return r.loadAtlas(tx)
+}
+
+//go:embed atlas.sql
+var atlasQuery string
+
+func (r *rpgProgress) loadAtlas(tx *sql.Tx) error {
+	r.Atlas = constellationAtlas{
+		Talents: make(map[string][]atlasBranch),
+		Trails:  make(map[string]atlasTrail),
+		Classes: make(map[string][]string),
+	}
+	rows, err := tx.Query(atlasQuery)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var kind, owner, item, topic string
+		var seconds float64
+		if err := rows.Scan(&kind, &owner, &item, &topic, &seconds); err != nil {
+			return err
+		}
+		switch kind {
+		case "talent":
+			rank := rankAt("", seconds)
+			r.Atlas.Talents[owner] = append(r.Atlas.Talents[owner], atlasBranch{ID: item, Level: rank.Level, XP: rank.XP})
+		case "class":
+			r.Atlas.Classes[owner] = append(r.Atlas.Classes[owner], item)
+		case "trail":
+			rank := r.Missions[item]
+			trail := r.Atlas.Trails[owner]
+			trail.TopicID = topic
+			trail.Branches = append(trail.Branches, atlasBranch{ID: item, Level: rank.Level, XP: rank.XP})
+			r.Atlas.Trails[owner] = trail
+		}
+	}
+	return rows.Err()
 }

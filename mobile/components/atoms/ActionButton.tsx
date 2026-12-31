@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet } from 'react-native';
-import { shared, rust } from '../styles';
+import { shared, rust, palette, mono } from '../styles';
 
 export function ActionButton({
   label,
@@ -32,11 +32,13 @@ const s = StyleSheet.create({
   button: {
     backgroundColor: rust,
     padding: 17,
-    borderRadius: 3,
+    borderBottomWidth: 3,
+    borderBottomColor: palette.nightRaised,
     marginTop: 10,
   },
   action: {
-    color: 'white',
+    color: palette.canvas,
+    fontFamily: mono,
     fontSize: 18,
     fontWeight: '700',
     textAlign: 'center',

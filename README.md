@@ -15,7 +15,7 @@ make dev
 ```
 
 Abra [o Forge local](http://127.0.0.1:8787). A interface web usa PrimeReact 10,
-PrimeIcons e o tema Lara Light Teal com as cores do Forge. A lógica do treino,
+PrimeIcons e o tema Lara Dark Purple com as cores do Forge. A lógica do treino,
 o Perfil, as constelações e o desenho dos cilindros são compartilhados com o app
 nativo e renderizados na prévia pelo React Native Web.
 
@@ -36,10 +36,11 @@ Datas com treino realizado ou estudo planejado abrem os detalhes do dia.
 Um ✓ verde indica um treino registrado. O link do treino de hoje abre a missão.
 As datas sublinhadas no Calendário abrem os estudos
 planejados do [primeiro ciclo de desenho](docs/planejamento.md), com horário,
-duração e instruções. Em **Perfil**, abra uma Classe e selecione um Talento
-para ver suas estrelas de patente, seu XP e o tempo para o próximo nível.
-**Todos os talentos** também lista habilidades de treinos antigos. O mesmo
-detalhe abre pelos Talentos de uma Trilha ou Missão no **Fluxograma** e pelo
+duração e instruções. Em **Perfil**, cada Classe tem uma imagem própria.
+A **Constelação universal** reúne as habilidades e trilhas com seus níveis.
+Abra uma carta e selecione um exercício para ver seu ramo, XP e marcos
+alcançados. O mesmo detalhe de habilidade abre pelos Talentos de uma Trilha
+ou Missão no **Fluxograma** e pelo
 aviso de subida de nível em **Hoje**. A ação **Registrar prática** abre uma
 atividade em Hoje. Configurações permite ocultar o desenho da missão.
 A escolha fica salva no navegador e vale durante a sessão no app nativo.

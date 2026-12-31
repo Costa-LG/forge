@@ -27,7 +27,16 @@ export type MasteryEvidence = {
   criterion: string;
   result: string;
 };
+export type ConstellationBranch = { id: string; level: number; xp: number };
 export type RPG = {
+  atlas?: {
+    talents: Record<string, ConstellationBranch[]>;
+    trails: Record<
+      string,
+      { topicId: string; branches: ConstellationBranch[] }
+    >;
+    classes: Record<string, string[]>;
+  };
   character: Rank;
   classes: Record<string, Rank>;
   grades: Record<string, Rank>;

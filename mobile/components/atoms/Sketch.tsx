@@ -34,7 +34,7 @@ export function Sketch() {
 }
 const s = StyleSheet.create({
   sketch: {
-    backgroundColor: '#163844',
+    backgroundColor: '#100d20',
     borderRadius: 20,
     height: 190,
     flexDirection: 'row',
@@ -49,14 +49,14 @@ const s = StyleSheet.create({
     left: 0,
     width: 1,
     height: 190,
-    backgroundColor: '#204752',
+    backgroundColor: '#241931',
   },
   horizontal: { width: '100%', height: 1 },
   cylinder: { width: 78, height: 114 },
   wall: {
     position: 'absolute',
     top: 17,
-    borderColor: '#dfede9',
+    borderColor: '#e5cac3',
     borderLeftWidth: 2,
     borderRightWidth: 2,
     width: 78,
@@ -70,7 +70,7 @@ const s = StyleSheet.create({
     transform: [{ scaleY: 34 / 78 }],
     borderRadius: 50,
     borderWidth: 2,
-    borderColor: '#dfede9',
+    borderColor: '#e5cac3',
   },
   guide: { opacity: 0.45, borderWidth: 1 },
   axis: {
@@ -79,6 +79,6 @@ const s = StyleSheet.create({
     top: -20,
     width: 2,
     height: 154,
-    backgroundColor: '#ff975e',
+    backgroundColor: '#f2c887',
   },
 });

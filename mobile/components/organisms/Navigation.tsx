@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, Platform, StyleSheet } from 'react-native';
 import { sections, type Section } from '../../practice';
-import { palette, serif, shared } from '../styles';
+import { palette, serif, shared, mono } from '../styles';
 import { selectionProps } from '../selectionProps';
 
 export function Navigation({
@@ -69,19 +69,35 @@ const s = StyleSheet.create({
     padding: 18,
     paddingTop: Platform.OS === 'ios' ? 56 : 18,
   },
-  rail: { width: 224, paddingTop: 36 },
-  menu: { color: 'white', fontSize: 26 },
+  rail: {
+    width: 218,
+    paddingTop: 36,
+    borderRightWidth: 1,
+    borderRightColor: palette.nightEdge,
+  },
+  menu: {
+    color: palette.gold,
+    fontSize: 26,
+    minWidth: 44,
+    textAlign: 'center',
+  },
   links: { gap: 6, marginTop: 24 },
   link: {
     flexDirection: 'row',
     gap: 12,
     alignItems: 'center',
     padding: 13,
-    borderRadius: 3,
+    borderWidth: 1,
+    borderColor: palette.nightEdge,
     borderLeftWidth: 2,
     borderLeftColor: 'transparent',
   },
-  linkText: { color: palette.dim, fontWeight: '600', fontSize: 16 },
+  linkText: {
+    color: palette.dim,
+    fontWeight: '600',
+    fontSize: 14,
+    fontFamily: mono,
+  },
   icon: { fontSize: 21, color: palette.dim, width: 24, textAlign: 'center' },
   light: { color: 'white' },
   active: {

@@ -53,25 +53,27 @@ export function AppLayout({
         {menu}
       </Sidebar>
       <main>
-        <Toolbar
-          start={
-            <>
-              <Button
-                className="hamburger"
-                text
-                icon="pi pi-bars"
-                aria-label="Abrir menu"
-                onClick={() => setOpen(true)}
-              />
-              <h1>{section}</h1>
-            </>
-          }
-          end={
-            xp !== undefined && (
-              <Tag rounded icon="pi pi-bolt" value={formatXP(xp) + ' XP'} />
-            )
-          }
-        />
+        <header className="section-banner" data-section={section}>
+          <Toolbar
+            start={
+              <>
+                <Button
+                  className="hamburger"
+                  text
+                  icon="pi pi-bars"
+                  aria-label="Abrir menu"
+                  onClick={() => setOpen(true)}
+                />
+                <h1>{section}</h1>
+              </>
+            }
+            end={
+              xp !== undefined && (
+                <Tag rounded icon="pi pi-bolt" value={formatXP(xp) + ' XP'} />
+              )
+            }
+          />
+        </header>
         {children}
       </main>
     </>

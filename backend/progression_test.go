@@ -67,6 +67,15 @@ func TestRPGProgression(t *testing.T) {
 	} {
 		assertRank(rpg[scope].(map[string]any)[id], 2, 100)
 	}
+	atlas, ok := rpg["atlas"].(map[string]any)
+	if !ok {
+		t.Fatalf("atlas ausente: %v", rpg["atlas"])
+	}
+	trails := atlas["trails"].(map[string]any)
+	design, ok := trails["des-mapa-personagens"].(map[string]any)
+	if !ok || design["topicId"] != "desenho" || len(design["branches"].([]any)) != 5 {
+		t.Fatalf("constelação de Design de personagens: %v", design)
+	}
 	day = "2027-01-05"
 	state = request("PUT", `{"minutes":10}`)
 	if math.Abs(state["xp"].(float64)-350.0/3) > 0.000001 {
@@ -144,5 +153,45 @@ func TestUpgradeKeepsStoredTalentCredit(t *testing.T) {
 		len(state.History) != 2 || state.Streak != 2 || state.XP != 100 ||
 		state.HistoryXP["2026-12-26"] != 0 || state.SkillSeconds["Perspectiva"] != 400 {
 		t.Fatalf("histórico após migração: %d %s", w.Code, w.Body)
+	}
+}
+
+func TestAtlasCreditsByTalentAndExercise(t *testing.T) {
+	db := testDatabase(t, t.TempDir())
+	if _, err := db.Exec(`
+ INSERT INTO exercises (id, topic_id, name) VALUES ('leitura', 'linguas', 'Leitura'), ('copia', 'desenho', 'Cópia');
+ INSERT INTO skill_exercises (exercise_id, skill_id) VALUES ('leitura', 1), ('copia', 1);
+ INSERT INTO training_sessions (id, training_date, exercise_id, duration_seconds) VALUES
+  (1,'2026-12-24','cilindros',3600), (2,'2026-12-25','leitura',3600);
+ INSERT INTO session_credits (session_id, skill_id, credited_seconds) VALUES (1,1,1800), (1,2,1800), (2,1,3600);
+ DELETE FROM skill_exercises WHERE exercise_id='cilindros' AND skill_id=1;
+ `); err != nil {
+		t.Fatal(err)
+	}
+	w := httptest.NewRecorder()
+	api(db, func() string { return "2026-12-27" }).ServeHTTP(w, httptest.NewRequest("GET", "/api/today", nil))
+	var result struct {
+		RPG struct {
+			Atlas struct {
+				Talents map[string][]struct {
+					ID    string
+					XP    float64
+					Level int
+				}
+				Classes map[string][]string
+			}
+		}
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil || w.Code != 200 {
+		t.Fatalf("GET /api/today: %d %s", w.Code, w.Body)
+	}
+	atlas := result.RPG.Atlas
+	got := atlas.Talents["1"]
+	if len(got) != 3 || got[0].ID != "cilindros" || got[0].XP != 50 || got[0].Level != 1 ||
+		got[1].ID != "copia" || got[1].XP != 0 || got[2].ID != "leitura" || got[2].XP != 100 || got[2].Level != 2 {
+		t.Fatalf("ramos do talento: %+v", got)
+	}
+	if len(atlas.Classes["linguas"]) != 1 || atlas.Classes["linguas"][0] != "1" {
+		t.Fatalf("talentos de Línguas: %v", atlas.Classes["linguas"])
 	}
 }

@@ -29,6 +29,13 @@ primeiro registro. As [fichas de RPG](progressao.md) derivam XP e níveis dos
 segundos da sessão e dos créditos armazenados. Cada grade soma a sessão
 uma vez, mesmo quando duas disciplinas contêm o mesmo exercício.
 
+O Atlas, retornado em `rpg.atlas` por `GET /api/today` e pela conclusão
+do dia, agrupa os créditos salvos por habilidade e exercício. Ele também
+inclui ramos sem prática a partir do catálogo e preserva ramos de
+habilidades cujo vínculo foi removido depois do treino. Nas trilhas,
+o ramo usa o nível e XP integrais da missão. As fichas são derivadas do
+esquema da versão 8.
+
 A versão 6 instala o [primeiro cronograma de desenho](../backend/study_schedule.sql)
 com seus exercícios. A versão 7 acrescenta as [práticas curtas](../backend/study_practice.sql)
 entre as sessões principais. A versão 8 acrescenta os campos de Desafio de

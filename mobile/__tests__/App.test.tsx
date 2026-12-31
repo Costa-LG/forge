@@ -135,7 +135,7 @@ it('mostra o resultado de cada dia e abre o exercício sem registrar treino', as
   fireEvent.press(screen.getByText('Calendário'));
   fireEvent.press(screen.getByLabelText('11/12/2026, treino concluído'));
   expect(screen.queryByText('11/12/2026')).toBeNull();
-  expect(screen.getByText('✓ 37,5 XP')).toHaveStyle({ color: '#167348' });
+  expect(screen.getByText('✓ 37,5 XP')).toHaveStyle({ color: '#b2d397' });
   fireEvent.press(screen.getByText('Fechar'));
   const missed = screen.getByLabelText('24/12/2026');
   expect(missed).toBeDisabled();
@@ -294,6 +294,9 @@ it('registra minutos e mostra os créditos confirmados no perfil', async () => {
   if (menu) fireEvent.press(menu);
   fireEvent.press(screen.getByText('Perfil'));
   expect(screen.getByText(/60 min/)).toBeVisible();
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Talento Coordenação motora' }),
+  );
   expect(
     screen.getByRole('header', { name: 'Coordenação motora' }),
   ).toBeVisible();
@@ -452,6 +455,22 @@ it('abre a mesma constelação de um talento compartilhado pelo Perfil e pelo Fl
         pintura: { ...recruit, name: 'Pintura' },
         escultura: { ...recruit, name: 'Escultura' },
       },
+      atlas: {
+        classes: { desenho: ['42'], pintura: ['42'] },
+        talents: { 42: [{ id: 'cubos', xp: 50, level: 1 }] },
+        trails: {
+          design: {
+            topicId: 'desenho',
+            branches: [{ id: 'cubos', xp: 100, level: 2 }],
+          },
+        },
+      },
+      trails: {
+        design: { ...recruit, name: 'Design de personagens', level: 2 },
+      },
+      missions: {
+        cubos: { ...recruit, name: 'Desenhar cubos', xp: 100, level: 2 },
+      },
       talents: {
         mestre: {
           ...recruit,
@@ -487,14 +506,29 @@ it('abre a mesma constelação de um talento compartilhado pelo Perfil e pelo Fl
     fireEvent.press(screen.getByRole('button', { name }));
   }
   open('Perfil');
+  expect(
+    screen.getByRole('header', { name: 'Constelação universal' }),
+  ).toBeVisible();
   fireEvent.press(
-    await screen.findByRole('button', { name: 'Classe Desenho' }),
+    screen.getByRole('button', { name: 'Trilha Design de personagens' }),
   );
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Desenhar cubos, 100 XP' }),
+  );
+  expect(screen.getByLabelText('25 XP, alcançado')).toBeVisible();
+  fireEvent.press(screen.getByRole('button', { name: 'Fechar constelação' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Classe Desenho' }));
   expect(
     await screen.findAllByRole('button', { name: 'Talento Perspectiva' }),
   ).toHaveLength(1);
   fireEvent.press(screen.getByRole('button', { name: 'Talento Perspectiva' }));
   expect(screen.getByText('Aprendiz · Nível 1 · 50 XP')).toBeVisible();
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Desenhar cubos, 50 XP' }),
+  );
+  expect(screen.getByLabelText('25 XP, alcançado')).toBeVisible();
+  expect(screen.getByLabelText('625 XP, pendente')).toBeVisible();
+  fireEvent.press(screen.getByRole('button', { name: 'Fechar constelação' }));
   fireEvent.press(screen.getByRole('button', { name: 'Classe Escultura' }));
   expect(
     screen.getByText('Nenhum talento vinculado a esta classe.'),
@@ -503,12 +537,14 @@ it('abre a mesma constelação de um talento compartilhado pelo Perfil e pelo Fl
   fireEvent.press(screen.getByRole('button', { name: 'Talento Perspectiva' }));
   expect(screen.getByText('Aprendiz · Nível 1 · 50 XP')).toBeVisible();
 
+  fireEvent.press(screen.getByRole('button', { name: 'Fechar constelação' }));
   open('Fluxograma');
   fireEvent.press(await screen.findByRole('button', { name: /Volume/ }));
   fireEvent.press(
     screen.getByRole('button', { name: 'Abrir constelação de Perspectiva' }),
   );
   expect(await screen.findByText('Aprendiz · Nível 1 · 50 XP')).toBeVisible();
+  fireEvent.press(screen.getByRole('button', { name: 'Fechar constelação' }));
   expect(screen.getByRole('button', { name: 'Classe Desenho' })).toHaveProp(
     'accessibilityState',
     { selected: true },
@@ -516,7 +552,6 @@ it('abre a mesma constelação de um talento compartilhado pelo Perfil e pelo Fl
   open('Perfil');
   expect(screen.getByRole('header', { name: 'Personagem' })).toBeVisible();
   await screen.findByRole('button', { name: 'Talento Perspectiva' });
-  fireEvent.press(screen.getByRole('button', { name: 'Todos os talentos' }));
   fireEvent.press(
     screen.getByRole('button', { name: 'Talento Gesto arquivado' }),
   );

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   View,
+  Image,
   Text,
   ScrollView,
   StatusBar,
@@ -8,10 +9,12 @@ import {
   useWindowDimensions,
   StyleSheet,
 } from 'react-native';
+import { sectionArt } from '../art';
+import { PixelBrush } from '../atoms/PixelBrush';
 import { Navigation } from '../organisms/Navigation';
 import type { Section } from '../../practice';
 import { formatXP } from '../../practice';
-import { shared, palette, serif, ink } from '../styles';
+import { shared, palette, serif, mono, ink } from '../styles';
 
 export function AppLayout({
   section,
@@ -31,9 +34,7 @@ export function AppLayout({
   const wide = width >= 800;
   return (
     <View style={[s.page, wide && s.desktop]}>
-      <StatusBar
-        barStyle={Platform.OS === 'ios' ? 'light-content' : 'dark-content'}
-      />
+      <StatusBar barStyle="light-content" />
       <Navigation
         section={section}
         go={go}
@@ -45,8 +46,16 @@ export function AppLayout({
         key={section}
         contentContainerStyle={[s.content, wide && s.roomy]}
       >
-        <View style={shared.row}>
-          <Text style={s.title}>{section}</Text>
+        <View style={[shared.row, s.banner]}>
+          <Image
+            source={sectionArt(section)}
+            style={s.background}
+            resizeMode="cover"
+          />
+          <PixelBrush />
+          <Text style={s.title} accessibilityRole="header">
+            {section}
+          </Text>
           {xp !== undefined && <Text style={s.xp}>{formatXP(xp)} XP</Text>}
         </View>
         {children}
@@ -71,9 +80,24 @@ const s = StyleSheet.create({
     paddingBottom: 54,
     gap: 18,
   },
+  banner: {
+    minHeight: 135,
+    backgroundColor: palette.canvas,
+    borderColor: palette.edge,
+    borderWidth: 1,
+    overflow: 'hidden',
+    padding: 14,
+  },
+  background: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    opacity: 0.65,
+  },
   xp: {
-    color: palette.rust,
-    fontSize: 15,
+    color: palette.gold,
+    fontSize: 14,
+    fontFamily: mono,
     fontWeight: '800',
     backgroundColor: palette.paper,
     paddingHorizontal: 15,

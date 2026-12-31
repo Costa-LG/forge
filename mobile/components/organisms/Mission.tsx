@@ -96,6 +96,7 @@ export function Mission({
                 <Text style={shared.body}>Tempo de prática (minutos)</Text>
                 <TextInput
                   accessibilityLabel="Tempo de prática (minutos)"
+                  placeholderTextColor={palette.dim}
                   keyboardType="number-pad"
                   placeholder="Opcional"
                   style={[shared.body, s.input]}
@@ -117,6 +118,7 @@ export function Mission({
                   <Text style={shared.body}>{mission.criterion}</Text>
                   <TextInput
                     accessibilityLabel="Resultado do Desafio de Maestria"
+                    placeholderTextColor={palette.dim}
                     placeholder="Registre o que observou"
                     maxLength={240}
                     multiline
@@ -153,7 +155,7 @@ const s = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: palette.edge,
-    borderRadius: 3,
+    backgroundColor: palette.canvas,
     padding: 10,
     minWidth: 108,
   },

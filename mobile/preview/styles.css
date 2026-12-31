@@ -1,15 +1,18 @@
 :root {
-  --canvas: #e0d6bf;
-  --paper: #f2ead7;
-  --paper-inset: #e9dfc7;
-  --edge: #ab9b79;
-  --ink: #25271f;
-  --muted: #555344;
-  --rust: #74412c;
-  --night: #191f1b;
-  --night-raised: #2b342b;
-  --dim: #ded6bd;
-  --gold: #e8b66e;
+  --canvas: #0e0c17;
+  --paper: #1a1725;
+  --paper-inset: #242034;
+  --edge: #534664;
+  --ink: #f2e6db;
+  --muted: #c5b6ce;
+  --rust: #d28c61;
+  --night: #120f1e;
+  --night-raised: #302440;
+  --dim: #c5b6ce;
+  --gold: #f2c887;
+  --moss: #b2d397;
+  --mono: ui-monospace, monospace;
+  color-scheme: dark;
   --serif: Georgia, serif;
 }
 html {
@@ -18,8 +21,8 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: radial-gradient(ellipse at 65% 0, #f0e7d2, var(--canvas) 72%)
-    fixed;
+  background: linear-gradient(#0e0c1777, #0e0c17cc) fixed,
+    url('../components/assets/pincel.png') repeat fixed, var(--canvas);
   font-family: var(--font-family);
 }
 #root {
@@ -27,8 +30,8 @@ body {
 }
 aside,
 .drawer.p-sidebar {
-  background: var(--night);
-  color: white;
+  background: url('../components/assets/pincel.png') repeat, var(--night);
+  color: var(--ink);
   width: 235px;
 }
 aside {
@@ -36,7 +39,8 @@ aside {
   top: 0;
   flex-shrink: 0;
   height: 100dvh;
-  padding: 36px 16px;
+  padding: 32px 16px;
+  border-right: 1px solid var(--edge);
   overflow: auto;
 }
 .logo {
@@ -65,6 +69,9 @@ aside {
 .p-menu .p-menuitem .p-menuitem-link :is(.p-menuitem-icon, .p-menuitem-text) {
   color: var(--dim);
   font-weight: 500;
+}
+.p-menu .p-menuitem-text {
+  font-family: var(--mono);
 }
 .p-menu .p-menuitem.current > .p-menuitem-content {
   border-left-color: var(--gold);
@@ -109,16 +116,35 @@ p {
   border: none;
   background: none;
   padding: 0;
-  margin-bottom: 30px;
+  min-height: 135px;
+  gap: 8px;
+}
+.section-banner {
+  --scene: url('../components/assets/ceu.jpg');
+  margin-bottom: 20px;
+  border: 1px solid var(--edge);
+  border-top: 2px solid var(--rust);
+  padding: 0 20px;
+  background: url('../components/assets/pincel.png') repeat,
+    linear-gradient(90deg, #0e0c17e8, #0e0c1745),
+    var(--scene) center 36% / cover;
+}
+.section-banner[data-section='Hoje'] {
+  --scene: url('../components/assets/atelier.jpg');
+}
+.section-banner[data-section='Configurações'] {
+  --scene: url('../components/assets/arquivo.jpg');
 }
 .p-toolbar .hamburger {
   display: none;
 }
 .p-tag {
   padding: 8px 14px;
-  color: var(--rust);
+  color: var(--gold);
   background: var(--paper-inset);
-  font-size: 0.9rem;
+  font: 700 0.82rem var(--mono);
+  border: 1px solid var(--edge);
+  border-radius: 0;
 }
 .panels {
   display: grid;
@@ -128,8 +154,9 @@ p {
 }
 .p-card {
   border-radius: 0;
-  background: var(--paper);
-  box-shadow: none;
+  background: linear-gradient(#1a172544, #1a1725b0),
+    url('../components/assets/pincel.png') repeat, var(--paper);
+  box-shadow: inset 2px 2px 0 #89719c47;
   border: 1px solid var(--edge);
   color: inherit;
   min-width: 0;
@@ -153,11 +180,14 @@ p {
 .p-button:not(.p-button-text) {
   background: var(--rust);
   border-color: var(--rust);
-  border-radius: 3px;
+  border-radius: 0;
+  color: var(--canvas);
+  font-family: var(--mono);
   justify-content: center;
 }
 .p-button:not(.p-button-text):hover {
-  background: #56301f;
+  background: var(--gold);
+  color: var(--canvas);
 }
 .p-inline-message {
   padding: 16px;
@@ -201,7 +231,7 @@ p {
 }
 .history td .current {
   background: var(--rust);
-  color: white;
+  color: var(--canvas);
   font-weight: 700;
 }
 .training {
@@ -223,8 +253,8 @@ p {
   flex-shrink: 0;
 }
 .exercise-row .earned {
-  color: #167348;
-  background: #dcfce7;
+  color: var(--moss);
+  background: var(--paper-inset);
 }
 .exercise-row .p-button {
   padding: 0;
@@ -251,10 +281,13 @@ p {
   }
   .p-toolbar .hamburger {
     display: inline-flex;
-    color: var(--night);
+    color: var(--gold);
+  }
+  .section-banner {
+    padding: 0 8px;
   }
   .p-toolbar {
-    margin-bottom: 18px;
+    min-height: 108px;
   }
   h1 {
     font-size: 1.45rem;
@@ -307,7 +340,7 @@ p {
   border-radius: 12px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 3px 16px #18393f26;
+  box-shadow: 0 4px 18px #050314b0;
   pointer-events: none;
 }
 @media (hover: hover) {
@@ -329,7 +362,7 @@ p {
   border-color: var(--edge);
 }
 .p-inputswitch.p-highlight .p-inputswitch-slider {
-  background: #3c4a37;
+  background: #4d7153;
 }
 .p-button-text {
   color: var(--rust);
@@ -340,4 +373,19 @@ p {
 }
 :where(aside, .drawer) :focus-visible {
   outline-color: var(--gold);
+}
+
+.p-inline-message-success {
+  color: var(--moss);
+  background: #253528;
+}
+.p-inline-message-error,
+.p-message-error {
+  color: #ffd0be;
+  background: #48283a;
+}
+.p-datepicker table td > span:focus,
+.p-button:focus,
+.p-inputtext:enabled:focus {
+  box-shadow: 0 0 0 1px var(--gold);
 }
