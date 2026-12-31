@@ -14,7 +14,7 @@ import {
   formatXP,
   nextStudyLabel,
 } from '../../practice';
-import { shared, rust } from '../styles';
+import { palette, shared, rust } from '../styles';
 
 export function Mission({
   day,
@@ -22,12 +22,14 @@ export function Mission({
   onComplete,
   choice,
   onCancel,
+  onTalent,
 }: {
   day: Day;
   illustration: boolean;
   onComplete?: (minutes?: number, mastery?: string) => void;
   choice?: PracticeChoice;
   onCancel: () => void;
+  onTalent?: (id: string) => void;
 }) {
   const duration = useDuration();
   const [result, setResult] = React.useState('');
@@ -83,7 +85,7 @@ export function Mission({
           {day.done ? (
             <View style={s.success}>
               <Text style={s.confirmed}>✓ Missão concluída</Text>
-              <LevelUps entries={day.rpg.levelUps} />
+              <LevelUps entries={day.rpg.levelUps} onTalent={onTalent} />
               <Text style={shared.body}>
                 {day.schedule ? nextStudyLabel(day) : 'Treino registrado.'}
               </Text>
@@ -150,17 +152,18 @@ const s = StyleSheet.create({
   challenge: { gap: 6 },
   input: {
     borderWidth: 1,
-    borderColor: '#879799',
-    borderRadius: 8,
+    borderColor: palette.edge,
+    borderRadius: 3,
     padding: 10,
     minWidth: 108,
   },
   reward: { color: rust, fontWeight: '800', fontSize: 15 },
   success: {
-    backgroundColor: '#deefe4',
+    backgroundColor: palette.paperInset,
     padding: 17,
-    borderRadius: 16,
+    borderLeftColor: palette.forest,
+    borderLeftWidth: 2,
     gap: 4,
   },
-  confirmed: { color: '#165b43', fontWeight: '700', fontSize: 19 },
+  confirmed: { color: palette.forest, fontWeight: '700', fontSize: 19 },
 });

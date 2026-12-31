@@ -15,7 +15,7 @@ import { PracticeStatus } from './molecules/PracticeStatus';
 import { History } from './organisms/History';
 import { AppLayout } from './templates/AppLayout';
 import { Today } from './pages/Today';
-import { Profile } from './pages/Profile';
+import { Profile } from '../components/pages/Profile';
 import { Settings } from './pages/Settings';
 import { Flow } from '../components/pages/Flow';
 
@@ -72,7 +72,12 @@ function Forge() {
     return () => window.removeEventListener('hashchange', syncSection);
   }, []);
 
+  const [profileFocus, setProfileFocus] = React.useState<{
+    id: string;
+    topicId?: string;
+  }>();
   function go(label: Section) {
+    setProfileFocus(undefined);
     window.location.hash = label.toLowerCase();
     setOpen(false);
     window.scrollTo(0, 0);
@@ -81,6 +86,10 @@ function Forge() {
   function changeIllustration(value: boolean) {
     window.localStorage.setItem('illustration', String(value));
     setShow(value);
+  }
+  function openTalent(id: string, topicId?: string) {
+    go('Perfil');
+    setProfileFocus({ id, topicId });
   }
   function openMission(mission?: PracticeChoice) {
     choose(mission);
@@ -99,6 +108,7 @@ function Forge() {
         <Today
           key={day.date + ':' + (choice?.id ?? '')}
           choice={choice}
+          onTalent={openTalent}
           onCancel={() => choose()}
           day={day}
           show={show}
@@ -112,8 +122,12 @@ function Forge() {
       {day && section === 'Calendário' && (
         <History day={day} onOpen={openMission} />
       )}
-      {section === 'Fluxograma' && <Flow onOpen={openMission} day={day} />}
-      {day && section === 'Perfil' && <Profile day={day} />}
+      {section === 'Fluxograma' && (
+        <Flow onOpen={openMission} day={day} onTalent={openTalent} />
+      )}
+      {day && section === 'Perfil' && (
+        <Profile key={profileFocus?.id} day={day} focus={profileFocus} />
+      )}
       {section === 'Configurações' && (
         <Settings show={show} onChange={changeIllustration} />
       )}

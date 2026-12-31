@@ -32,7 +32,7 @@ const s = StyleSheet.create({
   button: {
     backgroundColor: rust,
     padding: 17,
-    borderRadius: 16,
+    borderRadius: 3,
     marginTop: 10,
   },
   action: {

@@ -13,7 +13,8 @@ import { base, type Day, type PracticeChoice } from '../../practice';
 import { Card } from '../atoms/Card';
 import { ActionButton } from '../atoms/ActionButton';
 import { MasteryNote, RPGProgress } from '../molecules/RPGProgress';
-import { shared } from '../styles';
+import { palette, serif, shared } from '../styles';
+import { selectionProps } from '../selectionProps';
 
 type Reference = { name: string; source: string | null };
 type Skill = Reference & { id: number; imageUrl: string | null };
@@ -46,7 +47,7 @@ type Subject = Reference & {
     done: number;
   })[];
 };
-type Grade = Reference & {
+export type Grade = Reference & {
   id: string;
   kind: 'forge' | 'source';
   topic: string;
@@ -84,9 +85,11 @@ function Citation({ value }: { value?: string | null }) {
 export function Flow({
   onOpen,
   day,
+  onTalent,
 }: {
   onOpen: (mission?: PracticeChoice) => void;
   day?: Day;
+  onTalent?: (id: string, topicId: string) => void;
 }) {
   const [grades, setGrades] = useState<Grade[]>([]);
   const [gradeId, selectGrade] = useState('');
@@ -157,7 +160,7 @@ export function Flow({
                 <Pressable
                   key={g.id}
                   accessibilityRole="button"
-                  accessibilityState={{ selected: g.id === grade.id }}
+                  {...selectionProps(g.id === grade.id)}
                   onPress={() => openGrade(g.id)}
                   style={[s.option, g.id === grade.id && s.selected]}
                 >
@@ -281,13 +284,15 @@ export function Flow({
                     )}
                     {subject.requires.map(r => (
                       <View key={r.id}>
-                        <Text
+                        <Pressable
                           accessibilityRole="button"
-                          style={s.link}
+                          style={s.detailAction}
                           onPress={() => selectSubject(r.id)}
                         >
-                          {r.complete ? 'Concluído' : 'Requer'} · {r.name}
-                        </Text>
+                          <Text style={s.link}>
+                            {r.complete ? 'Concluído' : 'Requer'} · {r.name}
+                          </Text>
+                        </Pressable>
                         <Text>
                           {r.author} · {r.reason}
                         </Text>
@@ -311,13 +316,28 @@ export function Flow({
                       </Pressable>
                     ))}
                     {subject.skills.map(k => (
-                      <View key={k.name}>
+                      <View key={k.id ?? k.name}>
                         <Text style={s.title}>{k.name}</Text>
                         <RPGProgress
                           label="Talento"
                           rank={rpg?.talents[k.id]}
                         />
                         <MasteryNote evidence={rpg?.mastery[k.id]} />
+                        {rpg?.talents[k.id] && onTalent && (
+                          <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel={
+                              'Abrir constelação de ' + k.name
+                            }
+                            onPress={() => {
+                              selectSubject('');
+                              onTalent(String(k.id), grade.topicId);
+                            }}
+                            style={s.detailAction}
+                          >
+                            <Text style={s.link}>Ver constelação</Text>
+                          </Pressable>
+                        )}
                         <Citation value={k.source} />
                       </View>
                     ))}
@@ -329,11 +349,25 @@ export function Flow({
                           rank={rpg?.missions[a.id]}
                         />
                         <Text>{a.description}</Text>
-                        {a.skills.map(k => (
-                          <Text key={k.name} style={s.source}>
-                            Habilidade · {k.name}
-                          </Text>
-                        ))}
+                        {a.skills.map(k =>
+                          rpg?.talents[k.id] && onTalent ? (
+                            <Pressable
+                              key={k.id}
+                              accessibilityRole="button"
+                              onPress={() => {
+                                selectSubject('');
+                                onTalent(String(k.id), grade.topicId);
+                              }}
+                              style={s.detailAction}
+                            >
+                              <Text style={s.link}>Constelação · {k.name}</Text>
+                            </Pressable>
+                          ) : (
+                            <Text key={k.id ?? k.name} style={s.source}>
+                              Habilidade · {k.name}
+                            </Text>
+                          ),
+                        )}
                         <Citation value={a.source} />
                         {a.reference !== a.source && (
                           <Citation value={a.reference} />
@@ -417,15 +451,20 @@ export function Flow({
   );
 }
 const s = StyleSheet.create({
+  detailAction: {
+    minHeight: 44,
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+  },
   ranks: { gap: 10 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   option: {
     padding: 10,
     borderWidth: 1,
-    borderColor: '#bccdc9',
+    borderColor: palette.edge,
     borderRadius: 8,
   },
-  selected: { backgroundColor: '#e3efed' },
+  selected: { backgroundColor: palette.paperInset },
   map: { position: 'relative', paddingVertical: 8 },
   spine: {
     position: 'absolute',
@@ -433,13 +472,13 @@ const s = StyleSheet.create({
     bottom: 0,
     left: 8,
     width: 2,
-    backgroundColor: '#42655b',
+    backgroundColor: palette.edge,
   },
   centerSpine: { left: '50%' },
   stageRow: { alignItems: 'flex-start', paddingVertical: 12 },
   centerStage: { alignItems: 'center' },
   stage: {
-    backgroundColor: '#24483d',
+    backgroundColor: palette.night,
     color: 'white',
     fontWeight: '700',
     fontSize: 16,
@@ -456,18 +495,18 @@ const s = StyleSheet.create({
   wideRow: { width: '50%', marginLeft: 0 },
   rightRow: { alignSelf: 'flex-end' },
   leftRow: { flexDirection: 'row-reverse' },
-  branch: { width: 24, height: 2, backgroundColor: '#42655b' },
+  branch: { width: 24, height: 2, backgroundColor: palette.edge },
   topic: {
     flex: 1,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#b5a068',
+    borderColor: palette.edge,
     borderRadius: 6,
-    backgroundColor: '#fff4cd',
+    backgroundColor: palette.paperInset,
     gap: 4,
   },
-  caption: { color: '#40554f', lineHeight: 19 },
-  status: { color: '#274c42', fontSize: 12, fontWeight: '700' },
+  caption: { color: palette.muted, lineHeight: 19 },
+  status: { color: palette.forest, fontSize: 12, fontWeight: '700' },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(25,45,51,0.44)',
@@ -479,7 +518,7 @@ const s = StyleSheet.create({
     width: '100%',
     maxWidth: 600,
     maxHeight: '90%',
-    backgroundColor: '#fff',
+    backgroundColor: palette.paper,
     borderRadius: 12,
     padding: 18,
     flexShrink: 1,
@@ -491,10 +530,21 @@ const s = StyleSheet.create({
     gap: 8,
     paddingBottom: 12,
   },
-  detailTitle: { flex: 1, fontSize: 20, fontWeight: '700', color: '#192d33' },
+  detailTitle: {
+    flex: 1,
+    fontFamily: serif,
+    fontSize: 20,
+    fontWeight: '700',
+    color: palette.ink,
+  },
   detail: { gap: 12, paddingBottom: 12 },
-  title: { fontSize: 17, fontWeight: '600', color: '#192d33' },
-  source: { color: '#526469', fontSize: 13 },
-  link: { color: '#166654', textDecorationLine: 'underline' },
+  title: {
+    fontFamily: serif,
+    fontSize: 17,
+    fontWeight: '600',
+    color: palette.ink,
+  },
+  source: { color: palette.muted, fontSize: 13 },
+  link: { color: palette.rust, textDecorationLine: 'underline' },
   activity: { gap: 6, paddingVertical: 8 },
 });

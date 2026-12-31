@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, type ViewProps, StyleSheet } from 'react-native';
+import { palette } from '../styles';
 
 export function Card({
   style,
@@ -11,10 +12,10 @@ export function Card({
 const s = StyleSheet.create({
   card: {
     padding: 20,
-    borderRadius: 20,
-    borderColor: '#e6e2da',
+
+    borderColor: palette.edge,
     borderWidth: 1,
-    backgroundColor: '#fff',
+    backgroundColor: palette.paper,
     gap: 16,
   },
 });

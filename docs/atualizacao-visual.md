@@ -14,12 +14,16 @@ da [progressão atual](progressao.md).
 - **Morrowind** inspira a ficha que reúne classe, nível e habilidades.
   **Baldur’s Gate** inspira a leitura de atributos em painéis de ficha e
   de acontecimentos em diário. [Manual de Morrowind, seção Stats Menu](https://steamcdn-a.akamaihd.net/steam/apps/22320/manuals/mwgoty_pcmanual.pdf?t=1498138106#page=10) · [Manual de Baldur’s Gate, seção Character Record](https://forums.beamdog.com/uploads/FileUpload/05/81c68bc0f572253a76ca721cb81f6a.pdf#page=47)
+- **Vermis**, de Plastiboo, inspira o aspecto de guia antigo, com papel
+  envelhecido, molduras finas e gravuras escuras de fantasia. A abertura do
+  Perfil traz uma gravura original de um observatório em ruínas, com uma
+  esfera armilar, traços em latão e fundo verde-carvão. [Vermis I, Hollow Press](https://hollow-press.net/collections/lore-game-books/products/vermis-i)
 
-Usar azul-tinta para o céu, marfim para o texto e cobre para estrelas e
-ações em destaque. Reservar a tipografia serifada para títulos e usar uma
-fonte sem serifa para instruções e números. Adotar molduras finas e textura
-discreta de papel nas telas de prática e histórico. Ilustrações, símbolos e
-composição seguem a identidade do Forge.
+Usar verde-carvão para o céu, marfim para o texto, latão para estrelas e
+cobre para ações em destaque. Reservar a tipografia serifada para títulos e
+usar uma fonte sem serifa para instruções e números. A cor de papel aparece
+nas telas de prática e histórico. Ilustrações, símbolos e composição seguem
+a identidade do Forge.
 
 ## Como ler uma constelação
 
@@ -27,7 +31,7 @@ composição seguem a identidade do Forge.
 | --- | --- |
 | Estrelas conectadas | Uma estrela para cada uma das nove patentes, de Recruta a Mestre, com traçado próprio do Talento. |
 | Estrela preenchida ou vazada | Patente alcançada ou futura. A patente atual também recebe um anel e um rótulo. |
-| Medidor junto ao nível | Fração de XP entre o nível atual e o próximo, inclusive quando os dois níveis estão na mesma patente. |
+| Pontos ao redor da estrela atual e medidor junto ao nível | Fração de XP entre o nível atual e o próximo, inclusive quando os dois níveis estão na mesma patente. |
 | Detalhe do Talento | Nome, nível, patente, XP acumulado, tempo até o próximo nível e último resultado autodeclarado de maestria, quando houver. |
 
 No nível 0, a ficha mostra **Recruta · 0 XP** e indica que faltam 15 minutos
@@ -88,3 +92,15 @@ que já não aparecem nas trilhas ativas. Os dados de maestria vêm de
   teclado no preview web e VoiceOver e TalkBack no app.
 - Rodar `make check` e conferir visualmente Perfil, Fluxograma e o retorno
   de Hoje no preview web e em tela pequena no app.
+
+## Ilustração do Perfil
+
+A gravura do [observatório](../mobile/components/assets/observatorio.jpg)
+foi gerada com o ImageGen integrado e redimensionada para uso no app.
+
+<details>
+<summary>Prompt da ilustração</summary>
+
+> Create an original horizontal feature illustration for Forge, a skill practice app with the atmosphere of an old dark fantasy dungeon guide. Antique copperplate wood engraving printed in faded brass ink on nearly black green charcoal paper. At the center-right a lone abandoned stone observatory with a gigantic open armillary sphere, rooted in a crag with ruined stairs, sparse cypress silhouettes and faint celestial sparks. Heavy hatching and ink grain, restrained olive and antique ochre only, grim and quiet. Left half and corners recede into dark near black green so interface text can overlap, no text or lettering, no borders, no logos. Original landscape and architecture, wide crop. Precise, atmospheric editorial illustration.
+
+</details>

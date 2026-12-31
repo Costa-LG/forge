@@ -11,7 +11,7 @@ import {
 import { Navigation } from '../organisms/Navigation';
 import type { Section } from '../../practice';
 import { formatXP } from '../../practice';
-import { shared, rust, ink } from '../styles';
+import { shared, palette, serif, ink } from '../styles';
 
 export function AppLayout({
   section,
@@ -31,7 +31,9 @@ export function AppLayout({
   const wide = width >= 800;
   return (
     <View style={[s.page, wide && s.desktop]}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar
+        barStyle={Platform.OS === 'ios' ? 'light-content' : 'dark-content'}
+      />
       <Navigation
         section={section}
         go={go}
@@ -58,7 +60,7 @@ const s = StyleSheet.create({
   roomy: { padding: 42, gap: 32 },
   page: {
     flex: 1,
-    backgroundColor: '#fbf9f3',
+    backgroundColor: palette.canvas,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
   content: {
@@ -70,18 +72,20 @@ const s = StyleSheet.create({
     gap: 18,
   },
   xp: {
-    color: rust,
+    color: palette.rust,
     fontSize: 15,
     fontWeight: '800',
-    backgroundColor: '#fce6d7',
+    backgroundColor: palette.paper,
     paddingHorizontal: 15,
     paddingVertical: 8,
-    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: palette.edge,
   },
   title: {
+    fontFamily: serif,
     fontSize: 36,
     fontWeight: '800',
     color: ink,
-    letterSpacing: -1.2,
+    letterSpacing: -0.4,
   },
 });

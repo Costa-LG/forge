@@ -294,7 +294,9 @@ it('registra minutos e mostra os créditos confirmados no perfil', async () => {
   if (menu) fireEvent.press(menu);
   fireEvent.press(screen.getByText('Perfil'));
   expect(screen.getByText(/60 min/)).toBeVisible();
-  expect(screen.getByText(/Coordenação motora/)).toBeVisible();
+  expect(
+    screen.getByRole('header', { name: 'Coordenação motora' }),
+  ).toBeVisible();
   expect(screen.getByText(/Nível 1 em 8 min 20 s/)).toBeVisible();
   expect(screen.getByText(/Aprendiz · Nível 2 · 100 XP/)).toBeVisible();
 });
@@ -418,4 +420,106 @@ it('registra a prática escolhida no fluxograma com o desafio opcional', async (
       }),
     }),
   );
+});
+
+it('abre a mesma constelação de um talento compartilhado pelo Perfil e pelo Fluxograma', async () => {
+  const talent = { id: 42, name: 'Perspectiva' };
+  const subject = {
+    id: 'volume',
+    name: 'Volume',
+    period: 'Fundamentos',
+    available: 1,
+    complete: 0,
+    requires: [],
+    origins: [],
+    skills: [talent],
+    activities: [{ id: 'cubos', name: 'Cubos', skills: [talent] }],
+  };
+  const grades = ['desenho', 'pintura'].map(topicId => ({
+    id: topicId,
+    topicId,
+    topic: topicId === 'desenho' ? 'Desenho' : 'Pintura',
+    name: 'Grade de ' + topicId,
+    kind: 'forge',
+    subjects: [subject],
+  }));
+  const day = {
+    ...today,
+    rpg: {
+      ...today.rpg,
+      classes: {
+        desenho: { ...recruit, name: 'Desenho' },
+        pintura: { ...recruit, name: 'Pintura' },
+        escultura: { ...recruit, name: 'Escultura' },
+      },
+      talents: {
+        mestre: {
+          ...recruit,
+          name: 'Gesto arquivado',
+          level: 200,
+          title: 'Mestre',
+          xp: 1_000_000,
+          remaining: 0,
+          fraction: 1,
+        },
+        42: {
+          ...recruit,
+          name: talent.name,
+          level: 1,
+          title: 'Aprendiz',
+          xp: 50,
+          remaining: 1800,
+          fraction: 1 / 3,
+        },
+      },
+    },
+  };
+  request.mockImplementation(async (url: string) =>
+    url.endsWith('/api/curricula')
+      ? { ok: true, json: async () => grades }
+      : reply(day),
+  );
+  render(<App />);
+  await screen.findByText('Concluir missão');
+  function open(name: string) {
+    const menu = screen.queryByLabelText('Abrir menu');
+    if (menu) fireEvent.press(menu);
+    fireEvent.press(screen.getByRole('button', { name }));
+  }
+  open('Perfil');
+  fireEvent.press(
+    await screen.findByRole('button', { name: 'Classe Desenho' }),
+  );
+  expect(
+    await screen.findAllByRole('button', { name: 'Talento Perspectiva' }),
+  ).toHaveLength(1);
+  fireEvent.press(screen.getByRole('button', { name: 'Talento Perspectiva' }));
+  expect(screen.getByText('Aprendiz · Nível 1 · 50 XP')).toBeVisible();
+  fireEvent.press(screen.getByRole('button', { name: 'Classe Escultura' }));
+  expect(
+    screen.getByText('Nenhum talento vinculado a esta classe.'),
+  ).toBeVisible();
+  fireEvent.press(screen.getByRole('button', { name: 'Classe Pintura' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Talento Perspectiva' }));
+  expect(screen.getByText('Aprendiz · Nível 1 · 50 XP')).toBeVisible();
+
+  open('Fluxograma');
+  fireEvent.press(await screen.findByRole('button', { name: /Volume/ }));
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Abrir constelação de Perspectiva' }),
+  );
+  expect(await screen.findByText('Aprendiz · Nível 1 · 50 XP')).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Classe Desenho' })).toHaveProp(
+    'accessibilityState',
+    { selected: true },
+  );
+  open('Perfil');
+  expect(screen.getByRole('header', { name: 'Personagem' })).toBeVisible();
+  await screen.findByRole('button', { name: 'Talento Perspectiva' });
+  fireEvent.press(screen.getByRole('button', { name: 'Todos os talentos' }));
+  fireEvent.press(
+    screen.getByRole('button', { name: 'Talento Gesto arquivado' }),
+  );
+  expect(screen.getByText('Mestre · Nível 200 · 1.000.000 XP')).toBeVisible();
+  expect(screen.getByText('Nível máximo')).toBeVisible();
 });

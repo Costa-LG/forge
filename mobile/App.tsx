@@ -14,9 +14,18 @@ export default function App() {
   const [section, select] = React.useState<Section>('Hoje');
   const [menu, setMenu] = React.useState(false);
   const [illustration, setIllustration] = React.useState(true);
+  const [profileFocus, setProfileFocus] = React.useState<{
+    id: string;
+    topicId?: string;
+  }>();
   function go(target: Section) {
+    setProfileFocus(undefined);
     select(target);
     setMenu(false);
+  }
+  function openTalent(id: string, topicId?: string) {
+    go('Perfil');
+    setProfileFocus({ id, topicId });
   }
   function openMission(mission?: PracticeChoice) {
     choose(mission);
@@ -35,6 +44,7 @@ export default function App() {
         <Today
           key={day.date + ':' + (choice?.id ?? '')}
           choice={choice}
+          onTalent={openTalent}
           onCancel={() => choose()}
           day={day}
           illustration={illustration}
@@ -52,11 +62,15 @@ export default function App() {
           <Calendar day={day} onOpen={openMission} />
         </Card>
       )}
-      {day && section === 'Perfil' && <Profile day={day} />}
+      {day && section === 'Perfil' && (
+        <Profile key={profileFocus?.id} day={day} focus={profileFocus} />
+      )}
       {section === 'Configurações' && (
         <Settings illustration={illustration} onChange={setIllustration} />
       )}
-      {section === 'Fluxograma' && <Flow onOpen={openMission} day={day} />}
+      {section === 'Fluxograma' && (
+        <Flow onOpen={openMission} day={day} onTalent={openTalent} />
+      )}
     </AppLayout>
   );
 }

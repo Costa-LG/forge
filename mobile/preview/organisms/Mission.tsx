@@ -25,6 +25,7 @@ export function Mission({
   onComplete,
   choice,
   onCancel,
+  onTalent,
   disabled,
 }: {
   day: Day;
@@ -33,6 +34,7 @@ export function Mission({
   disabled: boolean;
   choice?: PracticeChoice;
   onCancel: () => void;
+  onTalent?: (id: string) => void;
 }) {
   const duration = useDuration();
   const [result, setResult] = React.useState('');
@@ -87,7 +89,7 @@ export function Mission({
           {day.done ? (
             <>
               <Message severity="success" text="Missão concluída." />
-              <LevelUps entries={day.rpg.levelUps} />
+              <LevelUps entries={day.rpg.levelUps} onTalent={onTalent} />
               {day.schedule && <p>{nextStudyLabel(day)}</p>}
             </>
           ) : (

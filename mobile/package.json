@@ -9,7 +9,7 @@
     "start": "react-native start",
     "test": "jest",
     "check": "prettier --check \"*.tsx\" practice.ts components __tests__ preview && eslint \"*.tsx\" practice.ts \"{components,__tests__,preview}/**/*.{ts,tsx}\" && tsc --noEmit && tsc -p preview && jest --runInBand",
-    "preview": "esbuild preview/index.tsx --bundle --alias:react-native=react-native-web --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --loader:.eot=file --loader:.svg=file --outfile=dist/app.js && cp preview/index.html dist/"
+    "preview": "esbuild preview/index.tsx --bundle --alias:react-native=react-native-web --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --loader:.eot=file --loader:.svg=file --loader:.jpg=file --outfile=dist/app.js && cp preview/index.html dist/"
   },
   "dependencies": {
     "react": "19.2.3",

@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, Pressable, Platform, StyleSheet } from 'react-native';
 import { sections, type Section } from '../../practice';
-import { shared } from '../styles';
+import { palette, serif, shared } from '../styles';
+import { selectionProps } from '../selectionProps';
 
 export function Navigation({
   section,
@@ -22,7 +23,8 @@ export function Navigation({
         <Pressable
           key={title}
           accessibilityRole="button"
-          accessibilityState={{ selected: title === section }}
+          accessibilityLabel={title}
+          {...selectionProps(title === section)}
           style={({ pressed }) => [
             s.link,
             section === title && s.active,
@@ -63,7 +65,7 @@ export function Navigation({
 
 const s = StyleSheet.create({
   sidebar: {
-    backgroundColor: '#133640',
+    backgroundColor: palette.night,
     padding: 18,
     paddingTop: Platform.OS === 'ios' ? 56 : 18,
   },
@@ -75,18 +77,24 @@ const s = StyleSheet.create({
     gap: 12,
     alignItems: 'center',
     padding: 13,
-    borderRadius: 12,
+    borderRadius: 3,
+    borderLeftWidth: 2,
+    borderLeftColor: 'transparent',
   },
-  linkText: { color: '#d2e2e2', fontWeight: '600', fontSize: 16 },
-  icon: { fontSize: 21, color: '#99c4c8', width: 24, textAlign: 'center' },
+  linkText: { color: palette.dim, fontWeight: '600', fontSize: 16 },
+  icon: { fontSize: 21, color: palette.dim, width: 24, textAlign: 'center' },
   light: { color: 'white' },
-  active: { backgroundColor: '#28505b' },
-  dot: { color: '#ff975e' },
+  active: {
+    backgroundColor: palette.nightRaised,
+    borderLeftColor: palette.gold,
+  },
+  dot: { color: palette.gold },
   logo: {
     paddingLeft: 10,
     color: 'white',
-    fontWeight: '900',
+    fontWeight: '700',
+    fontFamily: serif,
     fontSize: 31,
-    letterSpacing: -1.5,
+    letterSpacing: -0.4,
   },
 });

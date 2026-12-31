@@ -15,9 +15,9 @@ make dev
 ```
 
 Abra [o Forge local](http://127.0.0.1:8787). A interface web usa PrimeReact 10,
-PrimeIcons e o tema gratuito Lara Light Teal. A lógica do treino e o desenho
-dos cilindros são compartilhados com o app nativo. No navegador, React Native
-Web renderiza a ilustração. Android e iOS usam controles do React Native.
+PrimeIcons e o tema Lara Light Teal com as cores do Forge. A lógica do treino,
+o Perfil, as constelações e o desenho dos cilindros são compartilhados com o app
+nativo e renderizados na prévia pelo React Native Web.
 
 Em uma data planejada, conclua a missão e recarregue a página. O saldo deve
 aumentar apenas uma vez. Se informar o tempo praticado, confira o total no
@@ -36,11 +36,18 @@ Datas com treino realizado ou estudo planejado abrem os detalhes do dia.
 Um ✓ verde indica um treino registrado. O link do treino de hoje abre a missão.
 As datas sublinhadas no Calendário abrem os estudos
 planejados do [primeiro ciclo de desenho](docs/planejamento.md), com horário,
-duração e instruções. Perfil mostra o nível do Personagem, os Talentos e a
-sequência de dias. Fluxograma apresenta as Classes, Trilhas e Missões.
-A ação **Registrar prática** abre uma atividade em Hoje. Configurações
-permite ocultar a ilustração. A escolha fica salva no navegador e vale durante
-a sessão no aplicativo nativo.
+duração e instruções. Em **Perfil**, abra uma Classe e selecione um Talento
+para ver suas estrelas de patente, seu XP e o tempo para o próximo nível.
+**Todos os talentos** também lista habilidades de treinos antigos. O mesmo
+detalhe abre pelos Talentos de uma Trilha ou Missão no **Fluxograma** e pelo
+aviso de subida de nível em **Hoje**. A ação **Registrar prática** abre uma
+atividade em Hoje. Configurações permite ocultar o desenho da missão.
+A escolha fica salva no navegador e vale durante a sessão no app nativo.
+
+Use `make check` para conferir as rotas de progressão e os fluxos de
+interface. Para revisar o [tema visual](docs/atualizacao-visual.md), abra
+Perfil, Fluxograma, Hoje, Calendário e Configurações na prévia e em uma tela
+pequena no app.
 
 ## Aplicativo nativo
 
